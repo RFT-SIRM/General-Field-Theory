@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite it using the metadata below."
+title: "RFT Field Theory"
+type: software
+authors:
+  - family-names: "Zaprudnov"
+    given-names: "Evgeny"
+    affiliation: "RFT-SIRM"
+    orcid: "https://orcid.org/0009-0007-8052-390X"
+url: "https://github.com/RFT-SIRM/RFT-Field-Theory"
+repository-code: "https://github.com/RFT-SIRM/RFT-Field-Theory"
+license: Apache-2.0
+abstract: >-
+  Foundation of a field theory on the Sierpiński-type graphs of the RFT-SIRM
+  programme: definitions, rules, a first proposition on the effective action
+  of a charged two-component field, and open problems. No physical claim is
+  made.
+keywords:
+  - "lattice field theory"
+  - "effective action"
+  - "Sierpiński gasket"
+  - "SU(2) connections"
+  - "spectral graph theory"

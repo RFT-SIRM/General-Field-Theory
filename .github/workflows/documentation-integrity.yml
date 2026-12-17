@@ -1,0 +1,36 @@
+name: Documentation and numerical audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out this repository
+        uses: actions/checkout@v4
+      - name: Check out the pinned upstream operators
+        uses: actions/checkout@v4
+        with:
+          repository: RFT-SIRM/Evgeny-Theorem
+          ref: 7763e6101351876400d062036f69cc4bc56f0a07
+          path: external/Evgeny-Theorem
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install numpy
+      - name: Documentation integrity
+        run: python scripts/check_docs.py
+      - name: Numerical check of the effective-action expansion
+        run: python computational/check_effective_action.py
+      - name: Repository tests
+        run: python -m unittest discover -s tests -v

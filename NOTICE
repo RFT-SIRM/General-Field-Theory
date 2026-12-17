@@ -1,0 +1,21 @@
+# NOTICE
+
+Copyright 2026 RFT-SIRM
+
+The original documentation, scripts and configuration in this repository are
+licensed under the Apache License 2.0 unless a file or directory states
+otherwise.
+
+## Upstream projects
+
+This repository references, and its CI checks out at a pinned revision,
+separate upstream projects:
+
+- https://github.com/RFT-SIRM/Evgeny-Theorem
+- https://github.com/RFT-SIRM/Phi-Genesis
+- https://github.com/RFT-SIRM/RFT-Cosmology-Genesis
+- https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything
+
+Those repositories are separate works with their own licenses and notices.
+A scientific claim inherited from an upstream project is identified as such;
+citation or linkage does not mean this repository proves it independently.
