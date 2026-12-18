@@ -21,6 +21,10 @@
 | Δ_3 = 0 on the gasket | EXACT for m ≤ 6 (exhaustive check of Statement T) | For every m it depends on Statement T, which is not proved here |
 | Large-μ expansion of the effective action difference | EXACT | Standard series; convergence for μ above the norm |
 | Normalized limits of the even moments up to order 12 | LEAN-CHECKED (imported) | RFT-Cosmology-Genesis; starting levels and boundaries as recorded there |
-| Odd defects Δ_k for k ≥ 5 | OPEN | Not computed |
+| Δ_k < 0 for k = 5, …, 10 | NUMERICALLY REPRODUCED | Levels 1 to 3, θ = 0.7 and 2.0; no proof |
+| Δ_k(m + 1) − 3Δ_k(m) is constant in m for k = 5 (m ≥ 1) and k = 7 (m ≥ 2) | NUMERICALLY REPRODUCED | Levels up to 5, θ = 0.7 and 2.0; no proof; odd moments are not treated upstream |
+| Closed forms of the normalized limits I_k(θ) for k = 5, …, 8 (NORMALIZED_LIMITS.md) | NUMERICALLY REPRODUCED | Reconstructed from fits; checked at four independent angles to 10⁻⁷; k = 4 is the imported theorem; no proof for k = 5, 7 |
+| A term odd in sin(θ/2) appears in I_7 and I_8 | NUMERICALLY REPRODUCED | Same checks; the explanation in NORMALIZED_LIMITS.md is a heuristic |
+| Normalized limits for k ≥ 9 | OPEN | |
 | A field theory with physical content | NOT ESTABLISHED | |
 | Link between the SU(2) and signed-flux operators | NOT ESTABLISHED | |

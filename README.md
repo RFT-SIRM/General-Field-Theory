@@ -26,6 +26,7 @@ On the Sierpiński-gasket graph of level m, a two-component complex field ψ liv
 |---|---|
 | [CHARTER.md](CHARTER.md) | Scope, rules and what counts as a result |
 | [MATHEMATICAL_SETTING.md](MATHEMATICAL_SETTING.md) | Definitions and the first proposition |
+| [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, for orders 4 to 8 |
 | [LOW_ORDER_DEFECTS.md](LOW_ORDER_DEFECTS.md) | Proof that the defects of orders 1 and 2 vanish, and the reduction of order 3 to triangles |
 | [ROADMAP.md](ROADMAP.md) | Phases with acceptance criteria |
 | [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) | Precisely stated questions |
