@@ -18,7 +18,8 @@
 | H is positive semidefinite | EXACT | Unitary edge matrices, degree matrix as D |
 | Δ_1 = Δ_2 = 0 for any two unitary connections on a simple graph | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1; tested on random graphs |
 | Δ_3 reduces to the holonomy traces of triangles | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b) |
-| Δ_3 = 0 on the gasket | EXACT for m ≤ 6 (exhaustive check of Statement T) | For every m it depends on Statement T, which is not proved here |
+| Statement T: every triangle of the gasket graph contains exactly one flux edge | EXACT | LOW_ORDER_DEFECTS.md, Theorem 3; flux placement as in sg_graph.py of the pinned Evgeny-Theorem; also checked for m ≤ 6 |
+| Δ_3 = 0 on the gasket for every level | EXACT | Theorem 1(b), Corollary 2 and Theorem 3; same flux placement |
 | Large-μ expansion of the effective action difference | EXACT | Standard series; convergence for μ above the norm |
 | Normalized limits of the even moments up to order 12 | LEAN-CHECKED (imported) | RFT-Cosmology-Genesis; starting levels and boundaries as recorded there |
 | Δ_k < 0 for k = 5, …, 10 | NUMERICALLY REPRODUCED | Levels 1 to 3, θ = 0.7 and 2.0; no proof |

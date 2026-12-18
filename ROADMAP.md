@@ -9,7 +9,7 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 
 ## Phase 1 — the effective action at finite level
 
-- Proposition 4.1: Δ_1 = Δ_2 = 0 proved for every graph; Δ_3 reduced to triangles and checked on the gasket for m ≤ 6. Remaining: Statement T for every level.
+- Proposition 4.1 and Theorem 3: Δ_1 = Δ_2 = Δ_3 = 0 proved for every level of the gasket (Statement T proved).
 - Odd moments: the defects k = 5 to 10 are numerically nonzero, and k = 5, 7 follow the level recurrence of the even moments (recorded). Next: proofs and closed forms in m.
 - Acceptance: a written proof or a counterexample for each k, with reproducible computations.
 

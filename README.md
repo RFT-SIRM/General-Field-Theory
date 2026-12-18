@@ -1,6 +1,6 @@
 # General Field Theory
 
-**Status: foundation stage.** This repository defines the objects, rules and first questions of a field theory built on the graphs and operators of the RFT-SIRM programme. It contains no theorem of its own yet. Every statement is marked with its evidence status, and results inherited from other repositories are marked as imported.
+**Status: foundation stage.** This repository defines the objects, rules and first questions of a field theory built on the graphs and operators of the RFT-SIRM programme. Its first theorem of its own is Statement T, with the consequence that the defects of orders 1, 2 and 3 vanish at every level (LOW_ORDER_DEFECTS.md). Every statement is marked with its evidence status, and results inherited from other repositories are marked as imported.
 
 ## The RFT-SIRM research programme
 
@@ -27,7 +27,7 @@ On the Sierpiński-gasket graph of level m, a two-component complex field ψ liv
 | [CHARTER.md](CHARTER.md) | Scope, rules and what counts as a result |
 | [MATHEMATICAL_SETTING.md](MATHEMATICAL_SETTING.md) | Definitions and the first proposition |
 | [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, for orders 4 to 8 |
-| [LOW_ORDER_DEFECTS.md](LOW_ORDER_DEFECTS.md) | Proof that the defects of orders 1 and 2 vanish, and the reduction of order 3 to triangles |
+| [LOW_ORDER_DEFECTS.md](LOW_ORDER_DEFECTS.md) | Proof that the defects of orders 1, 2 and 3 vanish (Statement T), with the reduction of order 3 to triangles |
 | [ROADMAP.md](ROADMAP.md) | Phases with acceptance criteria |
 | [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) | Precisely stated questions |
 | [CLAIMS_AND_EVIDENCE.md](CLAIMS_AND_EVIDENCE.md) | Claim ledger |
