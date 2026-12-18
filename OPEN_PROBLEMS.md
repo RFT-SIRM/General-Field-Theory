@@ -2,7 +2,7 @@
 
 **FT-1.** Prove that the defects Δ_1, Δ_2, Δ_3 vanish for every level, every angle and every diagonal D (Proposition 4.1). Numerical status: true for m ≤ 4 with D the degree matrix.
 
-**FT-2.** Decide whether Δ_k vanishes for odd k ≥ 5. Not computed.
+**FT-2.** Prove, and find closed forms for, the level behaviour of Δ_k for k ≥ 5. Numerically Δ_k is negative for k = 4, …, 8 and Δ_k(m + 1) − 3Δ_k(m) is constant for m ≥ 1 (k = 4, 5) and for m ≥ 2 (k = 6, 7, 8), at θ = 0.7 and 2.0 and levels up to 5. For k = 4, 6, 8 this agrees with the upstream theorems; k = 5 and 7 are new observations without proof.
 
 **FT-3.** Does (Γ_m − Γ_m^C)/N_m converge as m → ∞ at fixed μ above the norm bound, and what is the limit as a function of μ and θ?
 

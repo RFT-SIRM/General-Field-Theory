@@ -19,6 +19,8 @@
 | Δ_1 = Δ_2 = Δ_3 = 0 | NUMERICALLY REPRODUCED | m ≤ 4, θ = 0.7; proof outline in MATHEMATICAL_SETTING.md |
 | Large-μ expansion of the effective action difference | EXACT | Standard series; convergence for μ above the norm |
 | Normalized limits of the even moments up to order 12 | LEAN-CHECKED (imported) | RFT-Cosmology-Genesis; starting levels and boundaries as recorded there |
-| Odd defects Δ_k for k ≥ 5 | OPEN | Not computed |
+| Δ_k < 0 for k = 5, …, 10 | NUMERICALLY REPRODUCED | Levels 1 to 3, θ = 0.7 and 2.0; no proof |
+| Δ_k(m + 1) − 3Δ_k(m) is constant in m for k = 5 (m ≥ 1) and k = 7 (m ≥ 2) | NUMERICALLY REPRODUCED | Levels up to 5, θ = 0.7 and 2.0; no proof; odd moments are not treated upstream |
+| Closed forms of Δ_k for k ≥ 5 | OPEN | |
 | A field theory with physical content | NOT ESTABLISHED | |
 | Link between the SU(2) and signed-flux operators | NOT ESTABLISHED | |
