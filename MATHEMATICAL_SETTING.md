@@ -63,7 +63,7 @@ Therefore
 
 *Proof outline.* The series is the expansion of log(μ + H) in powers of H/μ, which converges when μ exceeds the norm; the norm is at most the largest degree plus the norm of A, hence at most 8. Tr H is the sum of the degrees for both connections. Tr H² also agrees, because the edge matrices are unitary. Tr H³ differs only through the traces of triangle holonomies, and each triangle carries one non-trivial rotation, whose trace does not depend on its axis. The value of Δ_4 is the theorem of Evgeny-Theorem.
 
-*Status:* the value of Δ_4 is **imported** (Lean-checked upstream). The vanishing for k = 1, 2, 3 is checked numerically for m ≤ 4 in `computational/check_effective_action.py`; its proof is written above in outline and is to be completed in Phase 1. The series statement is a standard expansion.
+*Status:* the value of Δ_4 is **imported** (Lean-checked upstream). Δ_1 = Δ_2 = 0 is proved for every graph and every unitary connection in [LOW_ORDER_DEFECTS.md](LOW_ORDER_DEFECTS.md), Theorem 1. Δ_3 reduces there to the holonomy traces of triangles and vanishes on the gasket for m ≤ 6, because every triangle has exactly one flux edge (Statement T, exhaustive check); for larger m this depends on Statement T. The series statement is a standard expansion.
 
 ## 5. Per-site normalization
 

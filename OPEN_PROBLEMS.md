@@ -1,6 +1,6 @@
 # Open problems
 
-**FT-1.** Prove that the defects Δ_1, Δ_2, Δ_3 vanish for every level, every angle and every diagonal D (Proposition 4.1). Numerical status: true for m ≤ 4 with D the degree matrix.
+**FT-1.** Prove Statement T for every level: every triangle of the gasket graph contains exactly one flux edge. Then Δ_3 = 0 for every level (LOW_ORDER_DEFECTS.md). Verified for m ≤ 6. (Δ_1 = Δ_2 = 0 is proved for every graph.)
 
 **FT-2.** Decide whether Δ_k vanishes for odd k ≥ 5. Not computed.
 
