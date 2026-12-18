@@ -75,4 +75,4 @@ Dividing by the dimension N_m, the fourth-order coefficient of the normalized ef
 
 The limits of the normalized sixth, eighth, tenth and twelfth moments are Lean-checked in RFT-Cosmology-Genesis, with the starting levels and boundaries recorded there. This is the first place where the programme's results enter a field-theoretic quantity: the large-μ expansion of the effective action per degree of freedom, up to order 12 in the even terms.
 
-*Status:* **imported.** Whether the odd terms k = 5, 7, … vanish is not known to this repository.
+*Status:* **imported** for the even moments. The odd defects k = 5, 7 do not vanish and numerically satisfy the same level recurrence as the even ones (`computational/check_level_recurrence.py`); this is an observation without proof.

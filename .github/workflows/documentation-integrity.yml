@@ -34,5 +34,9 @@ jobs:
         run: python computational/check_effective_action.py
       - name: Check the triangle structure of the gasket (Statement T)
         run: python computational/check_triangles.py
+      - name: Level behaviour of the defects (numerical)
+        run: python computational/check_level_recurrence.py
+      - name: Closed forms of the normalized limits (numerical)
+        run: python computational/check_limit_formulas.py
       - name: Repository tests
         run: python -m unittest discover -s tests -v
