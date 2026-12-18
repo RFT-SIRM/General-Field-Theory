@@ -60,8 +60,20 @@ and the two values differ unless sin φ = 0. So Δ_3 = 0 is a property of the pl
 
 On the level-m gasket graph of Evgeny-Theorem, with one flux edge per face, the triangles are of two kinds: the 3^m faces and the 3^(m−1) triangles formed by the three midpoints of each level-1 block, which are not faces.
 
-**Statement T.** Every triangle of the gasket graph contains exactly one flux edge.
+**Theorem 3 (Statement T).** For every m ≥ 1, every triangle of the gasket graph SG(m) contains exactly one flux edge.
 
-*Status.* Statement T is verified by exhaustive enumeration for m = 1, …, 6 (`computational/check_triangles.py`, run by CI against the pinned Evgeny-Theorem). A proof for every m depends on the vertex numbering that fixes the flux edges and is **not** given here. The upstream Lean development proves the locality of triangles within a block for the simplex model.
+Here SG(m) and its faces are those of `src/graph/sg_graph.py` in the pinned Evgeny-Theorem, and the flux edge of a face (a, b, c) is the edge {a, b}, the first two vertices of the face, as in `computational/check_triangles.py`. Off the flux edges the matrices are the identity.
 
-**Consequence.** By Corollary 2, Δ_3 = 0 on the gasket for m ≤ 6 for every choice of diagonal D, and for every m if Statement T holds. Δ_1 = Δ_2 = 0 holds for every m by Theorem 1.
+*Proof.* Write h = 2^(−m).
+
+*Step 1: the edges have three directions.* The vertices of SG(m) are points of the plane. Level 0 has the vertices (0,0), (1,0), (0,1) and the three edges between them, with the vectors (1,0), (−1,1), (0,1). Level m + 1 is the union of the three images of level m under x ↦ x/2 + o with o in {(0,0), (1/2,0), (0,1/2)}; vertices with equal coordinates are identified. These maps halve lengths and preserve directions. By induction, every edge of SG(m) has length h and its vector is ±h(1,0), ±h(0,1) or ±h(1,−1). We call these edges horizontal, vertical and diagonal.
+
+*Step 2: the flux edges are exactly the horizontal edges.* The faces of level 1 are the images (m[0], m[1], m[2]) of the vertices (0,0), (1,0), (0,1), and a face of level m + 1 is the image of a face of level m with the order of its vertices kept. By induction, every face of SG(m) is (p, p + (h,0), p + (0,h)) in this order. So the flux edge of a face is its horizontal edge, and it is the only horizontal edge of the face. Every edge of SG(m) lies in a face: at level 1 the edges are the images of the three edges of the base triangle and the faces are the images of the base triangle, and the property passes from level m to level m + 1 because edges and faces are mapped by the same three maps. Hence a horizontal edge lies in a face and is the flux edge of that face. The set of flux edges is the set of horizontal edges.
+
+*Step 3: an arithmetic lemma.* Let a = (1,0), b = (0,1), c = (1,−1) = a − b. If three vectors from {±a, ±b, ±c} add up to zero, then exactly one of them is ±a, one is ±b and one is ±c. Indeed, let α, β, γ be the sums of the signs of the chosen vectors of type a, b, c. Then αa + βb + γc = (α + γ, β − γ) = 0, so α = −γ and β = γ. Let n_a, n_b, n_c be the numbers of chosen vectors of each type. Then n_a + n_b + n_c = 3, and n_a ≥ |α|, n_b ≥ |β|, n_c ≥ |γ| with the same parities. If γ = 0, then α = β = γ = 0, all three numbers are even and cannot add up to 3. So |γ| ≥ 1, hence n_a, n_b, n_c ≥ 1, and the sum 3 forces n_a = n_b = n_c = 1.
+
+*Step 4: conclusion.* A triangle of SG(m) is a set of three distinct vertices p, q, r that are pairwise adjacent. The vectors q − p, r − q, p − r are edge vectors, so by Step 1 they are h times vectors from {±a, ±b, ±c}, and they add up to zero. By Step 3 exactly one of them is horizontal. By Step 2 the triangle contains exactly one flux edge. ∎
+
+**Remark.** The proof gives more: every triangle of SG(m), the 3^m faces as well as the 3^(m−1) triangles that are not faces, has exactly one edge in each of the three directions. The exhaustive check in `computational/check_triangles.py` (m ≤ 6) and the geometric test `tests/test_statement_t.py` agree with it. The proof concerns the flux placement of the pinned sg_graph.py; another placement needs its own argument.
+
+**Consequence.** By Corollary 2, Δ_3 = 0 on the gasket for every level m and for every choice of the diagonal D. Together with Theorem 1(a), Δ_1 = Δ_2 = Δ_3 = 0 for every m, so the first defect that can be non-zero is Δ_4.
