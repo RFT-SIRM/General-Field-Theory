@@ -23,8 +23,10 @@
 | Large-μ expansion of the effective action difference | EXACT | Standard series; convergence for μ above the norm |
 | Normalized limits of the even moments up to order 12 | LEAN-CHECKED (imported) | RFT-Cosmology-Genesis; starting levels and boundaries as recorded there |
 | Δ_k < 0 for k = 5, …, 10 | NUMERICALLY REPRODUCED | Levels 1 to 3, θ = 0.7 and 2.0; no proof |
-| Δ_k(m + 1) − 3Δ_k(m) is constant in m for k = 5 (m ≥ 1) and k = 7 (m ≥ 2) | NUMERICALLY REPRODUCED | Levels up to 5, θ = 0.7 and 2.0; no proof; odd moments are not treated upstream |
-| Closed forms of the normalized limits I_k(θ) for k = 5, …, 8 (NORMALIZED_LIMITS.md) | NUMERICALLY REPRODUCED | Reconstructed from fits; checked at four independent angles to 10⁻⁷; k = 4 is the imported theorem; no proof for k = 5, 7 |
+| Δ_k(m + 1) − 3Δ_k(m) = C_k(θ) for all m ≥ m₁(k) = min{m : 2^m > 2⌊k/2⌋}, for every k and every real θ | EXACT | LEVEL_RECURRENCE.md, Theorem 4; flux placement and numbering of the pinned sg_graph.py and operators.py; locality decomposition also checked numerically for k = 4, …, 12 |
+| The recurrence starts at m = 1 for k = 4, 5, at m = 2 for k = 6, …, 10, at m = 3 for k = 11, 12 | NUMERICALLY REPRODUCED | θ = 0.7 and 2.0, levels up to 5 (and 6 for k ≤ 12); the theorem gives only the larger sufficient level m₁(k); sharp values not proved |
+| The limits I_k(θ) exist for every k; for μ > 8 the limit of (Γ_m − Γ_m^C)/N_m exists and equals the series of the I_k | EXACT | LEVEL_RECURRENCE.md, Corollaries 5 and 6; the values of I_k for k ≥ 9 and the sum of the series are not obtained |
+| Closed forms of the normalized limits I_k(θ) for k = 5, …, 8 (NORMALIZED_LIMITS.md) | NUMERICALLY REPRODUCED | Reconstructed from fits; checked at four independent angles to 10⁻⁷; k = 4 is the imported theorem; the recurrence behind them is proved (LEVEL_RECURRENCE.md), the closed forms for k = 5, …, 8 are not |
 | A term odd in sin(θ/2) appears in I_7 and I_8 | NUMERICALLY REPRODUCED | Same checks; the explanation in NORMALIZED_LIMITS.md is a heuristic |
 | Normalized limits for k ≥ 9 | OPEN | |
 | A field theory with physical content | NOT ESTABLISHED | |

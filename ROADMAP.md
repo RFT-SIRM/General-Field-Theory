@@ -10,13 +10,13 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 ## Phase 1 — the effective action at finite level
 
 - Proposition 4.1 and Theorem 3: Δ_1 = Δ_2 = Δ_3 = 0 proved for every level of the gasket (Statement T proved).
-- Odd moments: the defects k = 5 to 10 are numerically nonzero, and k = 5, 7 follow the level recurrence of the even moments (recorded). Next: proofs and closed forms in m.
+- Level recurrence: proved for every k from the explicit level m₁(k) (LEVEL_RECURRENCE.md, Theorem 4). Odd moments: the defects k = 5 to 10 are numerically nonzero. Next: the sharp starting level m₀(k), the constants C_k and closed forms in m.
 - Acceptance: a written proof or a counterexample for each k, with reproducible computations.
 
 ## Phase 2 — the limit per degree of freedom
 
 - Study the normalized difference Γ_m − Γ_m^C divided by N_m as m grows, at fixed μ above the norm bound.
-- Combine the limits of the moments into the expansion of the limit. Done numerically for k = 4, …, 8 (NORMALIZED_LIMITS.md); the proof and the orders k ≥ 9 remain.
+- Combine the limits of the moments into the expansion of the limit. Done numerically for k = 4, …, 8 (NORMALIZED_LIMITS.md); the existence of every limit I_k and of the limit of the series for μ above the norm bound is proved (Corollaries 5 and 6); the closed forms for k ≥ 9 remain.
 - Acceptance: a precise statement of convergence, with the dependence on μ and θ, and its status.
 
 ## Phase 3 — smaller mass

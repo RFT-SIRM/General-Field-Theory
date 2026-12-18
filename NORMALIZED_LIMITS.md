@@ -16,7 +16,7 @@ I_k(\theta)=\frac{\Delta_k(m_0)+C_k/2}{3^{m_0+1}} .
 
 *Proof.* Induction gives Δ_k(m) + C_k/2 = 3^(m−m₀)(Δ_k(m₀) + C_k/2). Divide by 3^(m+1) + 3 and let m grow. ∎
 
-The recurrence is the observation of `computational/check_level_recurrence.py`: it holds for k = 4, 5 from m₀ = 1 and for k = 6, 7, 8 from m₀ = 2, with agreement to rounding error (θ = 0.7 and 2.0, levels up to 5). For k = 4, 6, 8 the recurrences are theorems or certified results of Evgeny-Theorem, within the ranges stated there. For k = 5 and 7 it is an observation without proof.
+The recurrence is proved for every k from the level m₁(k) = min{m : 2^m > 2⌊k/2⌋} in [LEVEL_RECURRENCE.md](LEVEL_RECURRENCE.md), Theorem 4; in particular every I_k exists. Numerically (`computational/check_level_recurrence.py`) it holds earlier: for k = 4, 5 from m₀ = 1 and for k = 6, 7, 8 from m₀ = 2, with agreement to rounding error (θ = 0.7 and 2.0, levels up to 5). For k = 4, 6, 8 the recurrences are also theorems or certified results of Evgeny-Theorem, within the ranges stated there.
 
 ## 2. Closed forms
 
@@ -40,7 +40,7 @@ At θ = π (c = 0, s = 1) these are −16/9, −320/9, −4112/9, −130312/27 a
 |---|---|
 | 4 | Imported theorem (Lean-checked upstream). The fit reproduces it to 10⁻¹³. |
 | 6, 8 | The recurrence is an upstream result; the closed form is reconstructed numerically and agrees with the upstream value at θ = π. |
-| 5, 7 | New observations; recurrence and closed form are numerical. |
+| 5, 7 | The recurrence is proved (LEVEL_RECURRENCE.md); the closed forms are numerical. |
 
 The closed forms for k = 5, …, 8 were reconstructed from numerical fits and then compared, by `computational/check_limit_formulas.py`, with the limits implied by the recurrence at four angles not used for the fit (agreement to 10⁻⁷ relative). This is evidence, not a proof.
 
@@ -63,6 +63,6 @@ provided each I_k exists. With the closed forms above, the first five terms (k =
 
 ## 5. What would prove this
 
-1. A proof of the level recurrence for k = 5 and k = 7, and of the claimed starting levels.
+1. A proof of the sharp starting levels m₀(k) (the recurrence itself is proved from m₁(k), LEVEL_RECURRENCE.md).
 2. A proof of the closed forms, for example from an exact count of cycles by length, flux-edge content and axis sequence.
 3. The general structure of I_k for k ≥ 9, including the order in which new angular terms appear.

@@ -10,7 +10,8 @@ REQUIRED = [
     "OPEN_PROBLEMS.md", "CLAIMS_AND_EVIDENCE.md", "references/SOURCE_REPOSITORIES.md",
     "LICENSE", "NOTICE", "CITATION.cff", "computational/check_effective_action.py",
     "computational/check_level_recurrence.py", "NORMALIZED_LIMITS.md", "computational/check_limit_formulas.py",
-    "LOW_ORDER_DEFECTS.md", "computational/check_triangles.py",
+    "LOW_ORDER_DEFECTS.md", "computational/check_triangles.py", "LEVEL_RECURRENCE.md",
+    "computational/check_copy_structure.py", "computational/check_locality_recurrence.py",
 ]
 
 
