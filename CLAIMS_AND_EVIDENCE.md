@@ -24,10 +24,10 @@
 | Normalized limits of the even moments up to order 12 | LEAN-CHECKED (imported) | RFT-Cosmology-Genesis; starting levels and boundaries as recorded there |
 | Δ_k < 0 for k = 5, …, 10 | NUMERICALLY REPRODUCED | Levels 1 to 3, θ = 0.7 and 2.0; no proof |
 | Δ_k(m + 1) − 3Δ_k(m) = C_k(θ) for all m ≥ m₁(k) = min{m : 2^m > 2⌊k/2⌋}, for every k and every real θ | EXACT | LEVEL_RECURRENCE.md, Theorem 4; flux placement and numbering of the pinned sg_graph.py and operators.py; locality decomposition also checked numerically for k = 4, …, 12 |
-| The recurrence starts at m = 1 for k = 4, 5, at m = 2 for k = 6, …, 10, at m = 3 for k = 11, 12 | NUMERICALLY REPRODUCED | θ = 0.7 and 2.0, levels up to 5 (and 6 for k ≤ 12); the theorem gives only the larger sufficient level m₁(k); sharp values not proved |
-| The limits I_k(θ) exist for every k; for μ > 8 the limit of (Γ_m − Γ_m^C)/N_m exists and equals the series of the I_k | EXACT | LEVEL_RECURRENCE.md, Corollaries 5 and 6; the values of I_k for k ≥ 9 and the sum of the series are not obtained |
-| Closed forms of the normalized limits I_k(θ) for k = 5, …, 8 (NORMALIZED_LIMITS.md) | NUMERICALLY REPRODUCED | Reconstructed from fits; checked at four independent angles to 10⁻⁷; k = 4 is the imported theorem; the recurrence behind them is proved (LEVEL_RECURRENCE.md), the closed forms for k = 5, …, 8 are not |
-| A term odd in sin(θ/2) appears in I_7 and I_8 | NUMERICALLY REPRODUCED | Same checks; the explanation in NORMALIZED_LIMITS.md is a heuristic |
-| Normalized limits for k ≥ 9 | OPEN | |
+| The recurrence starts exactly at m₀ = 1 for k = 4, 5, at m₀ = 2 for k = 6, …, 10, at m₀ = 3 for k = 11, 12 | EXACT | `computational/certify_closed_forms.py`: exact polynomials in sin(θ/2), cos(θ/2) for levels 1 to 5, with the step at m₀ − 1 different; constancy beyond level 4 by Theorem 4 of LEVEL_RECURRENCE.md |
+| The limits I_k(θ) exist for every k; for μ > 8 the limit of (Γ_m − Γ_m^C)/N_m exists and equals the series of the I_k | EXACT | LEVEL_RECURRENCE.md, Corollaries 5 and 6; the values of I_k for k ≥ 13 and the sum of the series are not obtained |
+| Closed forms of the constants C_k(θ) and of the normalized limits I_k(θ) for k = 4, …, 12 (NORMALIZED_LIMITS.md) | EXACT | Exact finite computation (integer arithmetic modulo primes, Chinese remainder theorem, rational solve from more points than unknowns) of Δ_k(m) for m ≤ 5, combined with Theorem 4 and Lemma 1; `computational/certify_closed_forms.py`. For k = 4 this is the imported theorem |
+| A term odd in sin(θ/2) first appears in I_7 (and then in I_8, …, I_12); Δ_k(m) itself has an odd term from k = 5 | EXACT | Same certificate. The explanation in NORMALIZED_LIMITS.md is a heuristic |
+| Normalized limits for k ≥ 13 | OPEN | |
 | A field theory with physical content | NOT ESTABLISHED | |
 | Link between the SU(2) and signed-flux operators | NOT ESTABLISHED | |

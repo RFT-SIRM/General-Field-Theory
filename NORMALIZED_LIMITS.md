@@ -20,7 +20,7 @@ The recurrence is proved for every k from the level m₁(k) = min{m : 2^m > 2⌊
 
 ## 2. Closed forms
 
-Applying Lemma 1, fitting the angular dependence and reconstructing the rational coefficients gives
+For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. `computational/exact_defect_polynomials.py` computes it exactly for m ≤ 5: the traces are evaluated at rational points of the unit circle with integer arithmetic modulo several primes, reconstructed by the Chinese remainder theorem, and the polynomial is solved for over the rationals from more points than unknowns. `computational/certify_closed_forms.py` then checks, for k = 4, …, 12, the sharp starting level m₀(k), the constant C_k and the limit I_k. Constancy of Δ_k(m + 1) − 3Δ_k(m) for m ≥ 4 is Theorem 4 of LEVEL_RECURRENCE.md (m₁(k) ≤ 4 for k ≤ 15), and Lemma 1 gives the limit.
 
 ```math
 \begin{aligned}
@@ -34,19 +34,46 @@ I_8&=\tfrac{1}{27}\,s^2\,\bigl(-1236736+282240\,c-2016\,c^2+s\,(1792-192\,c)\big
 
 At θ = π (c = 0, s = 1) these are −16/9, −320/9, −4112/9, −130312/27 and −1234944/27, that is about −1.78, −35.56, −456.89, −4826.37 and −45738.67.
 
+The certified constants and limits, as printed by the check (polynomials in s and c, with c² reduced to 1 − s²), are:
+
+```text
+k   m0   C_k(theta)
+4   1    32 s^2
+5   1    40 s^2 (s + 12)
+6   2    96 s^2 (2c + 8s + 47)
+7   2    56 s^2 (86c + 161s + 590)
+8   2    64 s^2 (-8cs + 1184c + 3s^2 + 1308s + 3025)
+9   2    -72 s^2 (-2cs^2 + 212cs - 13450c + 2s^3 - 164s^2 - 9371s - 10750)
+10  2    80 s^2 (4cs^3 + 24cs^2 - 3274cs + 137960c + 8s^4 - 40s^3 + 4137s^2 + 61592s - 9353)
+11  3    88 s^2 (-4cs^4 + 112cs^3 - 424cs^2 - 38536cs + 1331860c + 8s^5 + 288s^4 - 358s^3 + 73376s^2 + 377955s - 713180)
+12  3    64 s^2 (-6cs^5 - 240cs^4 + 2478cs^3 - 32658cs^2 - 573726cs + 18545742c + 6s^6 + 456s^5 + 8840s^4 - 294s^3 + 1594803s^2 + 3259506s - 14770716)
+
+k   I_k(theta)
+4   -16 s^2 / 9
+5   20 s^2 (c - 16) / 9
+6   16 s^2 (30c - 257) / 9
+7   28 s^2 (795c + 2s - 4656) / 27
+8   32 s^2 (-6cs + 8820c + 63s^2 + 56s - 38711) / 27
+9   4 s^2 (-42cs^2 - 192cs + 88624c + 2s^3 + 2016s^2 + 943s - 306912) / 3
+10  -80 s^2 (5cs^3 + 756cs^2 + 1818cs - 417888c + 8s^4 - 36s^3 - 19150s^2 - 6222s + 1184372) / 27
+11  -44 s^2 (-4cs^4 + 400cs^3 + 32458cs^2 + 53280cs - 7541825c + 8s^5 + 640s^4 - 1320s^3 - 564320s^2 - 142270s + 18014272) / 27
+12  32 s^2 (6cs^5 + 264cs^4 - 13488cs^3 - 811668cs^2 - 1003467cs + 98845890c + 6s^6 - 528s^5 - 23772s^4 + 23760s^3 + 10705366s^2 + 2223804s - 204009288) / 27
+```
+
+The forms for k = 4, …, 8 were first reconstructed from numerical fits; the exact computation confirms them term by term. The level behaviour is Δ_k(m) = A_k·3^m − C_k/2 for m ≥ m₀(k), with I_k = A_k/3.
+
 **Status of each line.**
 
 | k | Status |
 |---|---|
-| 4 | Imported theorem (Lean-checked upstream). The fit reproduces it to 10⁻¹³. |
-| 6, 8 | The recurrence is an upstream result; the closed form is reconstructed numerically and agrees with the upstream value at θ = π. |
-| 5, 7 | The recurrence is proved (LEVEL_RECURRENCE.md); the closed forms are numerical. |
+| 4 | Imported theorem (Lean-checked upstream); also confirmed by the exact computation. |
+| 5, …, 12 | Exact: finite exact computation together with Theorem 4 and Lemma 1. The recurrences of k = 6, 8, 10, 12 are also results of the upstream repositories within the ranges stated there. |
 
-The closed forms for k = 5, …, 8 were reconstructed from numerical fits and then compared, by `computational/check_limit_formulas.py`, with the limits implied by the recurrence at four angles not used for the fit (agreement to 10⁻⁷ relative). This is evidence, not a proof.
+The exact computation is a finite certificate, not a derivation: it does not explain why the coefficients are what they are.
 
 ## 3. A term odd in sin(θ/2)
 
-The terms for k = 7 and 8 contain a part that is odd in s = sin(θ/2): 56 s³/27 in I_7 and s³(1792 − 192c)/27 in I_8. It is absent for k ≤ 6. Under θ → −θ it changes sign, so the effective action is not symmetric under reversal of the flux.
+The terms for k = 7 and 8 contain a part that is odd in s = sin(θ/2): 56 s³/27 in I_7 and s³(1792 − 192c)/27 in I_8, and the later limits contain odd parts too. It is absent from I_k for k ≤ 6. The defects Δ_k(m) themselves already have an odd term from k = 5 (for k = 5 it is −20 s³ at every level, and it cancels in the limit). Under θ → −θ it changes sign, so the effective action is not symmetric under reversal of the flux.
 
 A possible origin, not verified here: for U_n = c·I − i s (n·σ), tr(U_x U_y U_z) = 2c³ − 2s³, whereas the reversed order gives 2c³ + 2s³. A cycle that carries rotations about three different axes in the cyclic order x, y, z of the connection is not equivalent to its mirror image. The first such cycles may appear at length 7, which would explain why the term starts at k = 7. This remains to be checked.
 
@@ -59,10 +86,10 @@ For μ above the norm bound, the series of Proposition 4.1 converges uniformly i
 =\sum_{k\ge4}\frac{(-1)^{k+1}}{k\,\mu^{k}}\,I_k(\theta),
 ```
 
-provided each I_k exists. With the closed forms above, the first five terms (k = 4, …, 8) are known, in the sense of the status table. All higher terms are open.
+provided each I_k exists. With the closed forms above, the first nine terms (k = 4, …, 12) are known exactly. All higher terms are open.
 
-## 5. What would prove this
+## 5. What remains
 
-1. A proof of the sharp starting levels m₀(k) (the recurrence itself is proved from m₁(k), LEVEL_RECURRENCE.md).
-2. A proof of the closed forms, for example from an exact count of cycles by length, flux-edge content and axis sequence.
-3. The general structure of I_k for k ≥ 9, including the order in which new angular terms appear.
+1. The sharp starting level m₀(k) for every k, and the next jump after k = 11.
+2. A derivation of the closed forms, for example from an exact count of cycles by length, flux-edge content and axis sequence, instead of a finite certificate.
+3. The general structure of I_k for k ≥ 13, including the order in which new angular terms appear.
