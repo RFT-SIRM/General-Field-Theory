@@ -26,7 +26,7 @@ On the Sierpiński-gasket graph of level m, a two-component complex field ψ liv
 |---|---|
 | [CHARTER.md](CHARTER.md) | Scope, rules and what counts as a result |
 | [MATHEMATICAL_SETTING.md](MATHEMATICAL_SETTING.md) | Definitions and the first proposition |
-| [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, for orders 4 to 8 |
+| [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, exact for orders 4 to 12 |
 | [LOW_ORDER_DEFECTS.md](LOW_ORDER_DEFECTS.md) | Proof that the defects of orders 1, 2 and 3 vanish (Statement T), with the reduction of order 3 to triangles |
 | [LEVEL_RECURRENCE.md](LEVEL_RECURRENCE.md) | Proof of the level recurrence Δ_k(m + 1) = 3Δ_k(m) + C_k for every order k, and the existence of the normalized limits |
 | [ROADMAP.md](ROADMAP.md) | Phases with acceptance criteria |
@@ -39,7 +39,7 @@ On the Sierpiński-gasket graph of level m, a two-component complex field ψ liv
 ```bash
 git clone https://github.com/RFT-SIRM/Evgeny-Theorem external/Evgeny-Theorem
 git -C external/Evgeny-Theorem checkout 7763e6101351876400d062036f69cc4bc56f0a07
-pip install numpy
+pip install numpy sympy
 python computational/check_effective_action.py
 python scripts/check_docs.py
 python -m unittest discover -s tests

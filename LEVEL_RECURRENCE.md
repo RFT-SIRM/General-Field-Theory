@@ -72,5 +72,5 @@ The proof is exact for every real θ and does not use the values of the matrices
 
 - For k = 4: C₄ = 32 sin²(θ/2), as the upstream formula Δ_4 = −16(3^(m−1) + 1) sin²(θ/2) gives; the check prints 3.762525 at θ = 0.7. The upstream formula holds from m = 1, earlier than m₁(4) = 3.
 - `computational/check_locality_recurrence.py` verifies, for k = 4, …, 12 at θ = 0.7 and 2.0, the locality of δ_k for far vertices (levels up to 5), the identity (1), the equality N_m = N_{m+1} for 2^m > 2r, and the constancy of Δ_k(m + 1) − 3Δ_k(m) from m₁(k) up to the level m + 1 = 6.
-- The starting levels observed in `computational/check_level_recurrence.py` are smaller than m₁(k): 1 for k = 4, 5; 2 for k = 6, …, 10; 3 for k = 11, 12. Their sharp value, and the reason for the jumps at k = 6 and k = 11, are not proved here.
-- The constants C_k(θ), hence the closed forms of I_k, are not obtained. The proof gives them as finite sums over the corner and glue regions, which is a finite computation for each k but not a closed form.
+- The sharp starting levels are smaller than m₁(k): 1 for k = 4, 5; 2 for k = 6, …, 10; 3 for k = 11, 12. For k ≤ 12 this is established exactly by `computational/certify_closed_forms.py` (NORMALIZED_LIMITS.md, Section 2). For larger k, and the reason for the jumps at k = 6 and k = 11, it is not proved.
+- The constants C_k(θ) are obtained for k ≤ 12 by an exact finite computation (NORMALIZED_LIMITS.md). A closed form for every k, or an explanation of their structure, is not obtained.
