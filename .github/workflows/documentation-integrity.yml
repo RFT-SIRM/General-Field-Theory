@@ -34,6 +34,10 @@ jobs:
         run: python computational/check_effective_action.py
       - name: Check the triangle structure of the gasket (Statement T)
         run: python computational/check_triangles.py
+      - name: Copy structure of the gasket levels
+        run: python computational/check_copy_structure.py
+      - name: Locality decomposition and level recurrence
+        run: python computational/check_locality_recurrence.py
       - name: Level behaviour of the defects (numerical)
         run: python computational/check_level_recurrence.py
       - name: Closed forms of the normalized limits (numerical)
