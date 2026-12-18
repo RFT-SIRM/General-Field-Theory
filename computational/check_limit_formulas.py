@@ -17,7 +17,7 @@ UPSTREAM = Path(os.environ.get("ET_PATH", ROOT / "external" / "Evgeny-Theorem"))
 sys.path[:0] = [str(UPSTREAM / "src"), str(UPSTREAM)]
 from operators.operators import build_su2_bundle  # noqa: E402
 
-ANGLES = (1.1, 2.7, 4.4, 5.5)
+ANGLES = (1.1, 2.7, 4.4, 5.5, 9.266, 10.566)
 FIRST_LEVEL = {4: 1, 5: 1, 6: 2, 7: 2, 8: 2}
 
 
