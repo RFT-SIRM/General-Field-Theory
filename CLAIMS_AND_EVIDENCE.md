@@ -16,7 +16,9 @@
 |---|---|---|
 | Δ_4 = −16 (3^(m−1) + 1) sin²(θ/2) on the gasket | LEAN-CHECKED (imported) | Evgeny-Theorem, pinned revision; specified operators |
 | H is positive semidefinite | EXACT | Unitary edge matrices, degree matrix as D |
-| Δ_1 = Δ_2 = Δ_3 = 0 | NUMERICALLY REPRODUCED | m ≤ 4, θ = 0.7; proof outline in MATHEMATICAL_SETTING.md |
+| Δ_1 = Δ_2 = 0 for any two unitary connections on a simple graph | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1; tested on random graphs |
+| Δ_3 reduces to the holonomy traces of triangles | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b) |
+| Δ_3 = 0 on the gasket | EXACT for m ≤ 6 (exhaustive check of Statement T) | For every m it depends on Statement T, which is not proved here |
 | Large-μ expansion of the effective action difference | EXACT | Standard series; convergence for μ above the norm |
 | Normalized limits of the even moments up to order 12 | LEAN-CHECKED (imported) | RFT-Cosmology-Genesis; starting levels and boundaries as recorded there |
 | Odd defects Δ_k for k ≥ 5 | OPEN | Not computed |

@@ -9,7 +9,7 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 
 ## Phase 1 — the effective action at finite level
 
-- Complete the proof of Proposition 4.1 (the vanishing of the terms k = 1, 2, 3).
+- Proposition 4.1: Δ_1 = Δ_2 = 0 proved for every graph; Δ_3 reduced to triangles and checked on the gasket for m ≤ 6. Remaining: Statement T for every level.
 - Compute the exact odd moments k = 5 and 7 for small levels and decide whether the defects vanish.
 - Acceptance: a written proof or a counterexample for each k, with reproducible computations.
 

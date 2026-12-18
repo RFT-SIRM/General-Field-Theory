@@ -9,6 +9,7 @@ REQUIRED = [
     "README.md", "CHARTER.md", "MATHEMATICAL_SETTING.md", "ROADMAP.md",
     "OPEN_PROBLEMS.md", "CLAIMS_AND_EVIDENCE.md", "references/SOURCE_REPOSITORIES.md",
     "LICENSE", "NOTICE", "CITATION.cff", "computational/check_effective_action.py",
+    "LOW_ORDER_DEFECTS.md", "computational/check_triangles.py",
 ]
 
 
