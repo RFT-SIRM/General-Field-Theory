@@ -4,7 +4,8 @@
 
 | Label | Meaning |
 |---|---|
-| LEAN-CHECKED (imported) | Proved in Lean in the cited upstream repository; not re-proved here |
+| LEAN-CHECKED (local) | Proved and built by Lean in this repository; source dependencies are pinned |
+| LEAN-CHECKED (imported) | Proved in Lean in the cited upstream repository; used through a pinned dependency and not re-proved here |
 | EXACT | An exact identity or computation with a written proof or reproducible code |
 | NUMERICALLY REPRODUCED | A computation at finite parameters; not a proof |
 | OPEN | A precisely stated question without an answer |
@@ -16,7 +17,8 @@
 |---|---|---|
 | Δ_4 = −16 (3^(m−1) + 1) sin²(θ/2) on the gasket | LEAN-CHECKED (imported) | Evgeny-Theorem, pinned revision; specified operators |
 | H is positive semidefinite | EXACT | Unitary edge matrices, degree matrix as D |
-| Δ_1 = Δ_2 = 0 for any two unitary connections on a simple graph | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1; tested on random graphs |
+| Δ_1 = Δ_2 = 0 for finite block connections with common diagonal and unitary reverse-edge transports | LEAN-CHECKED (local) | `UnitaryMoments.first_two_moment_defects_eq_zero`; symmetric adjacency, reverse transports are adjoints, off-edge blocks vanish, and edge transports are unitary |
+| First and second trace defects of the concrete `HC` and `HCprime` operators vanish for every level and angle | LEAN-CHECKED (local) | `ConcreteMoments.connectionOperatorWithAxis_first_trace_eq` and `connectionOperatorWithAxis_second_trace_eq`; graph/operator definitions are imported from pinned Evgeny-Theorem sources |
 | Δ_3 reduces to the holonomy traces of triangles | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b) |
 | Statement T: every triangle of the gasket graph contains exactly one flux edge | EXACT | LOW_ORDER_DEFECTS.md, Theorem 3; flux placement as in sg_graph.py of the pinned Evgeny-Theorem; also checked for m ≤ 6 |
 | Δ_3 = 0 on the gasket for every level | EXACT | Theorem 1(b), Corollary 2 and Theorem 3; same flux placement |

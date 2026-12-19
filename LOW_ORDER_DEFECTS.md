@@ -77,3 +77,9 @@ Here SG(m) and its faces are those of `src/graph/sg_graph.py` in the pinned Evge
 **Remark.** The proof gives more: every triangle of SG(m), the 3^m faces as well as the 3^(m−1) triangles that are not faces, has exactly one edge in each of the three directions. The exhaustive check in `computational/check_triangles.py` (m ≤ 6) and the geometric test `tests/test_statement_t.py` agree with it. The proof concerns the flux placement of the pinned sg_graph.py; another placement needs its own argument.
 
 **Consequence.** By Corollary 2, Δ_3 = 0 on the gasket for every level m and for every choice of the diagonal D. Together with Theorem 1(a), Δ_1 = Δ_2 = Δ_3 = 0 for every m, so the first defect that can be non-zero is Δ_4.
+
+## 6. Lean formalization boundary
+
+The local Lean project formalizes the generic first- and second-moment identities for finite block connections in `TraceMoments.lean` and `UnitaryMoments.lean`. `BlockFlattening.lean` proves that the block representation preserves matrix multiplication, powers and trace. `ConcreteMoments.lean` then proves that the first and second trace defects of the pinned non-commuting gasket operator and its commuting control vanish for every level and angle.
+
+The arguments in Theorem 1(b), Theorem 3 (Statement T), and the resulting third-moment cancellation remain written mathematical proofs in this document; they are not yet formalized in Lean. The local Lean result therefore validates the first two moments only and must not be cited as a machine-checked proof of Statement T.
