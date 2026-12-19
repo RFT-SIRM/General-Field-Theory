@@ -13,7 +13,7 @@ This dissertation studies a Gaussian field with two complex components on the Si
 
 The results are the following. The defects of orders 1 and 2 vanish for any two unitary connections on any simple graph, and the defect of order 3 reduces to holonomy traces of triangles. On the gasket, every triangle contains exactly one flux edge, for every level; hence the defect of order 3 vanishes at every level. For every order k and every angle, the defects satisfy a level recurrence Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) from an explicit level on. As a consequence, the normalized limits I_k = lim Δ_k/N_m exist for every k, and the normalized effective action has a limit for μ above the norm bound. An exact finite computation, with integer arithmetic modulo primes and the Chinese remainder theorem, determines the sharp starting levels, the constants C_k and the closed forms of I_k for k = 4, …, 20, and shows that Δ_k is negative for these k.
 
-The proofs are written proofs, accompanied by reproducible checks; none of the results of this repository is checked by a proof assistant. The closed forms are a certificate of values and do not explain the coefficients. No physical content of the field theory is established, and no bridge to the signed-flux operators of Phi-Genesis is claimed.
+The geometric and recurrence arguments are written proofs accompanied by reproducible checks. The accompanying Lean 4.33.1 project locally checks the generic first- and second-block trace-moment identities and their specialization to the pinned non-commuting SU(2) gasket operator and commuting control. It does not locally formalize Statement T and the third-moment cancellation, the graph-level all-order recurrence, or the finite certificates for orders 4 through 20. The fourth-moment identity remains an imported Lean theorem from Evgeny-Theorem, not a new proof of that theorem here. The closed forms are exact certificates of values and do not explain the coefficients. No physical content of the field theory is established, and no bridge to the signed-flux operators of Phi-Genesis is claimed.
 
 **Keywords:** effective action; Gaussian field; Sierpiński gasket; SU(2) connection; trace moments; level recurrence; Chinese remainder theorem.
 
@@ -25,7 +25,8 @@ Each statement carries one status.
 
 | Status | Meaning |
 |---|---|
-| LEAN-CHECKED (imported) | Proved in Lean in an upstream repository; not re-proved here |
+| LEAN-CHECKED (local) | Proved and built by Lean in this repository; source dependencies are pinned |
+| LEAN-CHECKED (imported) | Proved in Lean in an upstream repository; used through a pinned dependency and not re-proved here |
 | EXACT | A written proof, or an exact finite computation, with reproducible code |
 | NUMERICALLY REPRODUCED | A computation at finite parameters; not a proof |
 | OPEN | A precisely stated question without an answer |
@@ -128,7 +129,7 @@ The sharp starting levels jump at k = 6, 11 and 19. A pattern m₀(k) = ⌈k/5�
 - Nothing is proved for μ below the norm bound, where the series diverges.
 - The refinement index m is a graph index, not a time. No physical meaning is attached to it, and no continuum limit, gravity or Standard Model content is claimed.
 - No bridge between the SU(2) operators and the signed-flux operators of Phi-Genesis is claimed.
-- No result of this repository is checked by a proof assistant.
+- Local Lean coverage is limited to the generic first- and second-block trace moments and their concrete specialization. Statement T, the third-moment cancellation, the graph-level all-order recurrence and the finite certificates for orders 4 through 20 remain outside the Lean kernel in this repository.
 
 ## 7. Open problems
 
@@ -140,6 +141,15 @@ The sharp starting levels jump at k = 6, 11 and 19. A pattern m₀(k) = ⌈k/5�
 6. A field-theoretic meaning of the level index, and a precise map between the SU(2) operators and the signed-flux operators.
 
 ## 8. Reproduction
+
+The Lean build uses the toolchain and dependency revisions in `lean-toolchain` and `lake-manifest.json`:
+
+```bash
+lake exe cache get
+lake build GeneralFieldTheory
+```
+
+The following commands reproduce the Python and numerical checks using the separately pinned graph-builder revision:
 
 ```bash
 git clone https://github.com/RFT-SIRM/Evgeny-Theorem external/Evgeny-Theorem
@@ -159,28 +169,28 @@ The stored polynomials for k up to 20 and the levels 1 to 6 were produced with `
 
 ## Appendix A. Claim-status table
 
-| Claim | Status |
-|---|---|
-| H is positive semidefinite; traces are gauge invariant | EXACT |
-| Δ₁ = Δ₂ = 0 for any two unitary connections on a simple graph; Δ₃ reduces to triangle holonomies | EXACT |
-| Every triangle of the gasket graph has exactly one flux edge; Δ₃ = 0 at every level | EXACT (flux placement of the pinned builder) |
-| Δ₄ = −16(3^(m−1) + 1) sin²(θ/2) | LEAN-CHECKED (imported) |
-| Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) for m ≥ m₁(k), every k and θ | EXACT |
-| The limits I_k exist; the normalized effective action has a limit for μ > 8 | EXACT |
-| Sharp starting levels, C_k and I_k for k = 4, …, 20 | EXACT (finite certificate with Theorem 4) |
-| Δ_k(m) < 0 for k = 4, …, 20, all m ≥ 1, θ not a multiple of 2π; I_k < 0 | EXACT (finite certificate) |
-| λ_max(H) < λ_max(H_C) | NUMERICALLY REPRODUCED |
-| Closed forms for k ≥ 21; sharp starting levels and the sign of Δ_k for k ≥ 21 | OPEN |
-| A field theory with physical content | NOT ESTABLISHED |
-| Link between the SU(2) and signed-flux operators | NOT ESTABLISHED |
+| Claim | Status | Boundary |
+|---|---|---|
+| H is positive semidefinite; traces are gauge invariant | EXACT | Positivity identity and unitary gauge conjugation |
+| Δ₁ = Δ₂ = 0 for finite block connections with common diagonal and unitary reverse-edge transports | LEAN-CHECKED (local) | `UnitaryMoments.first_two_moment_defects_eq_zero`; symmetric adjacency, reverse transports are adjoints, off-edge blocks vanish, and edge transports are unitary |
+| First and second trace defects of the concrete `HC` and `HCprime` operators vanish for every level and angle | LEAN-CHECKED (local) | `ConcreteMoments.connectionOperatorWithAxis_first_trace_eq` and `connectionOperatorWithAxis_second_trace_eq`; graph/operator definitions are imported from pinned Evgeny-Theorem sources |
+| Δ₃ reduces to triangle holonomies | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b); written proof, not locally formalized |
+| Every triangle of the gasket graph has exactly one flux edge; Δ₃ = 0 at every level | EXACT (flux placement of the pinned builder) | LOW_ORDER_DEFECTS.md, Theorem 3; geometric proof for the pinned graph and flux placement |
+| Δ₄ = −16(3^(m−1) + 1) sin²(θ/2) | LEAN-CHECKED (imported) | Evgeny-Theorem, pinned Lean dependency; imported theorem, not re-proved here |
+| Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) for m ≥ m₁(k), every k and θ | EXACT | LEVEL_RECURRENCE.md, Theorem 4; written proof with reproducible locality and copy-structure checks |
+| The limits I_k exist; the normalized effective action has a limit for μ > 8 | EXACT | LEVEL_RECURRENCE.md, Corollaries 5 and 6 |
+| Sharp starting levels, C_k and I_k for k = 4, …, 20 | EXACT (finite certificate with Theorem 4) | NORMALIZED_LIMITS.md and `computational/certify_closed_forms.py`; finite exact certificates |
+| Δ_k(m) < 0 for k = 4, …, 20, all m ≥ 1, θ not a multiple of 2π; I_k < 0 | EXACT (finite certificate) | LEVEL_RECURRENCE.md, Theorem 7; exact real-root counting by Sturm sequences |
+| λ_max(H) < λ_max(H_C) | NUMERICALLY REPRODUCED | Levels 1 to 5 and eight angles; no proof |
+| Closed forms for k ≥ 21; sharp starting levels and the sign of Δ_k for k ≥ 21 | OPEN | No general certificate or proof is established |
+| A field theory with physical content | NOT ESTABLISHED | No physical derivation or phenomenological validation is claimed |
+| Link between the SU(2) and signed-flux operators | NOT ESTABLISHED | No proved correspondence between these operator families is claimed |
 
 ## References and research artifacts
 
-- Evgeny-Theorem, pinned revision 7763e6101351876400d062036f69cc4bc56f0a07: the operators, the graph builder and the fourth-moment theorem.
+- Evgeny-Theorem, revision f3f0442c2070d938d72a7487260d1a50784ab687: the Lean dependency used by the local formalization.
+- Evgeny-Theorem, revision 7763e6101351876400d062036f69cc4bc56f0a07: the Python graph builder and numerical checks; this revision is one upstream commit later and changes only the upstream README.
 - Phi-Genesis and RFT-Cosmology-Genesis: the signed-flux operators and the scalar invariant.
 - Evgeny-s-Theory-of-Everything: the synthesis of the programme.
 - This repository: LOW_ORDER_DEFECTS.md, LEVEL_RECURRENCE.md, NORMALIZED_LIMITS.md, CLAIMS_AND_EVIDENCE.md, OPEN_PROBLEMS.md and the checks in `computational/`.
 
-## Use of AI tools
-
-The research was carried out within the author’s RFT–SIRM framework. General-purpose large language model assistants were used during development as aids for writing code, for proof engineering, and for drafting and editing text. The author reviewed the results and takes full responsibility for the content of this document.
