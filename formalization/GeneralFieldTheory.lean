@@ -10,3 +10,4 @@ import GeneralFieldTheory.MatrixLocality
 import GeneralFieldTheory.BlockLocality
 import GeneralFieldTheory.GraphDistance
 import GeneralFieldTheory.ConcreteLocalDefect
+import GeneralFieldTheory.TransferLocality
