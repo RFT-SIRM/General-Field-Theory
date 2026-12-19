@@ -169,22 +169,22 @@ The stored polynomials for k up to 20 and the levels 1 to 6 were produced with `
 
 ## Appendix A. Claim-status table
 
-| Claim | Status |
-|---|---|
-| H is positive semidefinite; traces are gauge invariant | EXACT |
+| Claim | Status | Boundary |
+|---|---|---|
+| H is positive semidefinite; traces are gauge invariant | EXACT | Positivity identity and unitary gauge conjugation |
 | Δ₁ = Δ₂ = 0 for finite block connections with common diagonal and unitary reverse-edge transports | LEAN-CHECKED (local) | `UnitaryMoments.first_two_moment_defects_eq_zero`; symmetric adjacency, reverse transports are adjoints, off-edge blocks vanish, and edge transports are unitary |
 | First and second trace defects of the concrete `HC` and `HCprime` operators vanish for every level and angle | LEAN-CHECKED (local) | `ConcreteMoments.connectionOperatorWithAxis_first_trace_eq` and `connectionOperatorWithAxis_second_trace_eq`; graph/operator definitions are imported from pinned Evgeny-Theorem sources |
 | Δ₃ reduces to triangle holonomies | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b); written proof, not locally formalized |
-| Every triangle of the gasket graph has exactly one flux edge; Δ₃ = 0 at every level | EXACT (flux placement of the pinned builder) |
-| Δ₄ = −16(3^(m−1) + 1) sin²(θ/2) | LEAN-CHECKED (imported) |
-| Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) for m ≥ m₁(k), every k and θ | EXACT |
-| The limits I_k exist; the normalized effective action has a limit for μ > 8 | EXACT |
-| Sharp starting levels, C_k and I_k for k = 4, …, 20 | EXACT (finite certificate with Theorem 4) |
-| Δ_k(m) < 0 for k = 4, …, 20, all m ≥ 1, θ not a multiple of 2π; I_k < 0 | EXACT (finite certificate) |
-| λ_max(H) < λ_max(H_C) | NUMERICALLY REPRODUCED |
-| Closed forms for k ≥ 21; sharp starting levels and the sign of Δ_k for k ≥ 21 | OPEN |
-| A field theory with physical content | NOT ESTABLISHED |
-| Link between the SU(2) and signed-flux operators | NOT ESTABLISHED |
+| Every triangle of the gasket graph has exactly one flux edge; Δ₃ = 0 at every level | EXACT (flux placement of the pinned builder) | LOW_ORDER_DEFECTS.md, Theorem 3; geometric proof for the pinned graph and flux placement |
+| Δ₄ = −16(3^(m−1) + 1) sin²(θ/2) | LEAN-CHECKED (imported) | Evgeny-Theorem, pinned Lean dependency; imported theorem, not re-proved here |
+| Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) for m ≥ m₁(k), every k and θ | EXACT | LEVEL_RECURRENCE.md, Theorem 4; written proof with reproducible locality and copy-structure checks |
+| The limits I_k exist; the normalized effective action has a limit for μ > 8 | EXACT | LEVEL_RECURRENCE.md, Corollaries 5 and 6 |
+| Sharp starting levels, C_k and I_k for k = 4, …, 20 | EXACT (finite certificate with Theorem 4) | NORMALIZED_LIMITS.md and `computational/certify_closed_forms.py`; finite exact certificates |
+| Δ_k(m) < 0 for k = 4, …, 20, all m ≥ 1, θ not a multiple of 2π; I_k < 0 | EXACT (finite certificate) | LEVEL_RECURRENCE.md, Theorem 7; exact real-root counting by Sturm sequences |
+| λ_max(H) < λ_max(H_C) | NUMERICALLY REPRODUCED | Levels 1 to 5 and eight angles; no proof |
+| Closed forms for k ≥ 21; sharp starting levels and the sign of Δ_k for k ≥ 21 | OPEN | No general certificate or proof is established |
+| A field theory with physical content | NOT ESTABLISHED | No physical derivation or phenomenological validation is claimed |
+| Link between the SU(2) and signed-flux operators | NOT ESTABLISHED | No proved correspondence between these operator families is claimed |
 
 ## References and research artifacts
 
@@ -194,6 +194,3 @@ The stored polynomials for k up to 20 and the levels 1 to 6 were produced with `
 - Evgeny-s-Theory-of-Everything: the synthesis of the programme.
 - This repository: LOW_ORDER_DEFECTS.md, LEVEL_RECURRENCE.md, NORMALIZED_LIMITS.md, CLAIMS_AND_EVIDENCE.md, OPEN_PROBLEMS.md and the checks in `computational/`.
 
-## Use of AI tools
-
-The research was carried out within the author’s RFT–SIRM framework. General-purpose large language model assistants were used during development as aids for writing code, for proof engineering, and for drafting and editing text. The author reviewed the results and takes full responsibility for the content of this document.
