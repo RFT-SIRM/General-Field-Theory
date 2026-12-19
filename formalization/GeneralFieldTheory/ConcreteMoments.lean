@@ -31,6 +31,14 @@ theorem levelOrientation_anti (m : ℕ) :
     change vIdx m p ≤ vIdx m q
     exact (Nat.le_of_lt (Nat.lt_of_not_ge hnot))
 
+/-- Reindexing a matrix by a finite equivalence preserves its trace. -/
+theorem trace_reindex
+    {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
+    (e : α ≃ β) (M : Matrix β β ℂ) :
+    Matrix.trace M = Matrix.trace (M.submatrix e e) := by
+  simp only [Matrix.trace, Matrix.diag, Matrix.submatrix_apply]
+  exact (Equiv.sum_comp e (fun i => M i i)).symm
+
 /-- Reindexing a squared matrix by a finite equivalence preserves its trace. -/
 theorem trace_square_reindex
     {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
@@ -41,30 +49,125 @@ theorem trace_square_reindex
   simp only [Matrix.trace, Matrix.diag, Matrix.submatrix_apply]
   exact (Equiv.sum_comp e (fun i => (M * M) i i)).symm
 
+/-- Scalar diagonal used in the point/block representation of the gasket operator. -/
+def pointBlockDegree (m : ℕ) (p : Pt m) : ℂ :=
+  ((pdeg m p.1 : ℕ) : ℂ)
+
 /--
-The trace of the square of the point-level operator is independent of the
-axis assignment. The diagonal of the square is fixed by the degree and the
-unitary edge-pair identity, so no global spectrum comparison is needed.
+The off-diagonal transport block is the negative of the corresponding
+point-model block. blockConnection supplies the common minus sign, so
+its flattening is exactly pOpO.
 -/
-theorem pOpO_trace_square_axis_independent
-    (m : ℕ) (θ : ℝ) (ax₁ ax₂ : ℕ → Axis) :
-    Matrix.trace (pOpO m θ ax₁ (levelOrientation m) *
-        pOpO m θ ax₁ (levelOrientation m)) =
-      Matrix.trace (pOpO m θ ax₂ (levelOrientation m) *
-        pOpO m θ ax₂ (levelOrientation m)) := by
+noncomputable def pointBlockTransport
+    (m : ℕ) (θ : ℝ) (ax : ℕ → Axis)
+    (o : Point → Point → Prop) [DecidableRel o]
+    (p q : Pt m) : Matrix C2 C2 ℂ :=
+  -pHeO_spinBlock m θ ax o p.1 q.1
+
+/-- The point operator is precisely the flattening of the abstract block connection. -/
+theorem pOpO_eq_flattenBlocks_blockConnection
+    (m : ℕ) (θ : ℝ) (ax : ℕ → Axis)
+    (o : Point → Point → Prop) [DecidableRel o] :
+    pOpO m θ ax o =
+      flattenBlocks
+        (blockConnection (pointBlockDegree m)
+          (pointBlockTransport m θ ax o)) := by
   classical
-  have hanti := levelOrientation_anti m
-  simp only [Matrix.trace]
-  apply Finset.sum_congr rfl
-  intro z hz
-  rcases z with ⟨c, i⟩
-  change
-    (pOpO m θ ax₁ (levelOrientation m) *
-      pOpO m θ ax₁ (levelOrientation m)) (c, i) (c, i) =
-    (pOpO m θ ax₂ (levelOrientation m) *
-      pOpO m θ ax₂ (levelOrientation m)) (c, i) (c, i)
-  rw [pOpO_sq_diag m θ ax₁ (levelOrientation m) hanti c i i,
-      pOpO_sq_diag m θ ax₂ (levelOrientation m) hanti c i i]
+  ext ⟨p, i⟩ ⟨q, j⟩
+  by_cases hpq : p = q
+  · subst q
+    simp [pOpO, flattenBlocks, blockConnection, pointBlockDegree,
+      pHeO_spinBlock, pHeO_diag, Matrix.smul_apply, Matrix.one_apply]
+  · have hcoord : p.1 ≠ q.1 := fun h => hpq (Subtype.ext h)
+    simp [pOpO, flattenBlocks, blockConnection, pointBlockDegree,
+      pointBlockTransport, pHeO_spinBlock, pHeO, hcoord]
+
+/--
+For every pair of distinct gasket points, the product of a transport block
+and its reverse is independent of the axis assignment. On edges this is
+the upstream SU(2) pair-unitarity identity; off edges both blocks vanish.
+-/
+theorem pointBlockTransport_reverse_products_eq
+    (m : ℕ) (θ : ℝ) (ax₁ ax₂ : ℕ → Axis)
+    (o : Point → Point → Prop) [DecidableRel o]
+    (hanti : OAnti m o) (p q : Pt m) (hpq : p ≠ q) :
+    pointBlockTransport m θ ax₁ o p q *
+        pointBlockTransport m θ ax₁ o q p =
+      pointBlockTransport m θ ax₂ o p q *
+        pointBlockTransport m θ ax₂ o q p := by
+  classical
+  have hcoord : p.1 ≠ q.1 := fun h => hpq (Subtype.ext h)
+  have hp_mem : p.1 ∈ vertexOrder m := List.mem_toFinset.mp p.2
+  have hq_mem : q.1 ∈ vertexOrder m := List.mem_toFinset.mp q.2
+  have hanti' := hanti p.1 q.1 hp_mem hq_mem hcoord
+  by_cases hE : EdgeB m p.1.1 p.1.2 q.1.1 q.1.2 = true
+  · have h₁ : ∀ i j : C2,
+        (∑ k : C2, pHeO m θ ax₁ o p.1 q.1 i k *
+          pHeO m θ ax₁ o q.1 p.1 k j) = if i = j then 1 else 0 := by
+      intro i j
+      exact pHeO_edge_mul m θ ax₁ o hcoord hanti' hE i j
+    have h₂ : ∀ i j : C2,
+        (∑ k : C2, pHeO m θ ax₂ o p.1 q.1 i k *
+          pHeO m θ ax₂ o q.1 p.1 k j) = if i = j then 1 else 0 := by
+      intro i j
+      exact pHeO_edge_mul m θ ax₂ o hcoord hanti' hE i j
+    ext i j
+    simp only [Matrix.mul_apply, pointBlockTransport, pHeO_spinBlock, neg_mul_neg]
+    rw [h₁ i j, h₂ i j]
+  · have hE' : EdgeB m q.1.1 q.1.2 p.1.1 p.1.2 ≠ true := by
+      rw [EdgeB_symm m]
+      exact hE
+    have hzero₁ :
+        pointBlockTransport m θ ax₁ o p q = 0 := by
+      ext i j
+      change -pHeO m θ ax₁ o p.1 q.1 i j = 0
+      exact neg_eq_zero.mpr
+        (pHeO_zero_of_not_edge m θ ax₁ o hcoord hE i j)
+    have hzero₂ :
+        pointBlockTransport m θ ax₂ o p q = 0 := by
+      ext i j
+      change -pHeO m θ ax₂ o p.1 q.1 i j = 0
+      exact neg_eq_zero.mpr
+        (pHeO_zero_of_not_edge m θ ax₂ o hcoord hE i j)
+    have hzero₃ :
+        pointBlockTransport m θ ax₁ o q p = 0 := by
+      ext i j
+      change -pHeO m θ ax₁ o q.1 p.1 i j = 0
+      exact neg_eq_zero.mpr
+        (pHeO_zero_of_not_edge m θ ax₁ o hcoord.symm hE' i j)
+    have hzero₄ :
+        pointBlockTransport m θ ax₂ o q p = 0 := by
+      ext i j
+      change -pHeO m θ ax₂ o q.1 p.1 i j = 0
+      exact neg_eq_zero.mpr
+        (pHeO_zero_of_not_edge m θ ax₂ o hcoord.symm hE' i j)
+    simp [hzero₁, hzero₂, hzero₃, hzero₄]
+
+/-- The first point-model trace moment follows from the generic block theorem. -/
+theorem pOpO_first_trace_axis_independent
+    (m : ℕ) (θ : ℝ) (ax₁ ax₂ : ℕ → Axis)
+    (o : Point → Point → Prop) [DecidableRel o] :
+    Matrix.trace (pOpO m θ ax₁ o) = Matrix.trace (pOpO m θ ax₂ o) := by
+  rw [pOpO_eq_flattenBlocks_blockConnection m θ ax₁ o,
+      pOpO_eq_flattenBlocks_blockConnection m θ ax₂ o]
+  exact flattened_firstMoment_eq (pointBlockDegree m)
+    (pointBlockTransport m θ ax₁ o) (pointBlockTransport m θ ax₂ o)
+
+/-- The second point-model trace moment follows from the generic block theorem. -/
+theorem pOpO_trace_square_axis_independent
+    (m : ℕ) (θ : ℝ) (ax₁ ax₂ : ℕ → Axis)
+    (o : Point → Point → Prop) [DecidableRel o]
+    (hanti : OAnti m o) :
+    Matrix.trace (pOpO m θ ax₁ o * pOpO m θ ax₁ o) =
+      Matrix.trace (pOpO m θ ax₂ o * pOpO m θ ax₂ o) := by
+  rw [pOpO_eq_flattenBlocks_blockConnection m θ ax₁ o,
+      pOpO_eq_flattenBlocks_blockConnection m θ ax₂ o]
+  have hreverse := pointBlockTransport_reverse_products_eq
+    m θ ax₁ ax₂ o hanti
+  simpa only [pow_two] using
+    (flattened_secondMoment_eq (pointBlockDegree m)
+      (pointBlockTransport m θ ax₁ o)
+      (pointBlockTransport m θ ax₂ o) hreverse)
 
 /--
 Transfer of the squared trace from the HilbertIndex representation to
@@ -90,16 +193,23 @@ theorem connectionOperatorWithAxis_second_trace_eq
       pOp_eq_pOpO m θ (fun _ => 2)]
   exact pOpO_trace_square_axis_independent m θ faceAxis (fun _ => 2)
 
-/-- The concrete first trace is also independent of the axis assignment. -/
+/-- Transfer of the first trace from the HilbertIndex representation to points. -/
+theorem connectionOperatorWithAxis_trace_eq_point
+    (m : ℕ) (θ : ℝ) (ax : ℕ → Axis) :
+    Matrix.trace (connectionOperatorWithAxis m θ ax) =
+      Matrix.trace (pOp m θ ax) := by
+  rw [connOp_eq_submatrix m θ ax]
+  exact (trace_reindex (eqPtC m) (pOp m θ ax)).symm
+
+/-- The concrete first trace is independent of the axis assignment via the generic block theorem. -/
 theorem connectionOperatorWithAxis_first_trace_eq
     (m : ℕ) (θ : ℝ) (ax₁ ax₂ : ℕ → Axis) :
     Matrix.trace (connectionOperatorWithAxis m θ ax₁) =
       Matrix.trace (connectionOperatorWithAxis m θ ax₂) := by
-  classical
-  simp only [Matrix.trace]
-  apply Finset.sum_congr rfl
-  intro u hu
-  simp [connectionOperatorWithAxis]
+  rw [connectionOperatorWithAxis_trace_eq_point m θ ax₁,
+      connectionOperatorWithAxis_trace_eq_point m θ ax₂,
+      pOp_eq_pOpO m θ ax₁, pOp_eq_pOpO m θ ax₂]
+  exact pOpO_first_trace_axis_independent m θ ax₁ ax₂ (levelOrientation m)
 
 /-- First trace defect of the concrete SU(2) gasket operator and its control. -/
 noncomputable def concreteFirstMomentDefect (m : ℕ) (θ : ℝ) : ℂ :=
