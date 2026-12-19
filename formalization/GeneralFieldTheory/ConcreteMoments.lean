@@ -192,6 +192,7 @@ theorem connectionOperatorWithAxis_second_trace_eq
       pOp_eq_pOpO m θ faceAxis,
       pOp_eq_pOpO m θ (fun _ => 2)]
   exact pOpO_trace_square_axis_independent m θ faceAxis (fun _ => 2)
+    (levelOrientation m) (levelOrientationDecidableRel m) (levelOrientation_anti m)
 
 /-- Transfer of the first trace from the HilbertIndex representation to points. -/
 theorem connectionOperatorWithAxis_trace_eq_point
