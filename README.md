@@ -24,6 +24,7 @@ On the Sierpiński-gasket graph of level m, a two-component complex field ψ liv
 
 | File | Content |
 |---|---|
+| [DISSERTATION.md](DISSERTATION.md) | The dissertation: setting, proofs, exact certificates, limitations and open problems |
 | [CHARTER.md](CHARTER.md) | Scope, rules and what counts as a result |
 | [MATHEMATICAL_SETTING.md](MATHEMATICAL_SETTING.md) | Definitions and the first proposition |
 | [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, exact for orders 4 to 12 |
