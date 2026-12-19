@@ -38,14 +38,16 @@ private theorem two_flux_pairs_impossible
     (hqr : IsFluxPair m q r)
     (hpr : EdgeB m p.1 p.2 r.1 r.2 = true)
     (hne : p ≠ r) : False := by
-  rcases isFluxPair_shape hpq with ⟨hpqx, hpqy⟩ | ⟨hpqx, hpqy⟩
-  rcases isFluxPair_shape hqr with ⟨hqrx, hqry⟩ | ⟨hqrx, hqry⟩
-  have hxne : p.1 ≠ r.1 := by
-    intro hx
-    apply hne
-    exact Prod.ext hx (hpqy.trans hqry)
   have hdist := EdgeB_dist hpr
-  omega
+  rcases isFluxPair_shape hpq with ⟨hpqx, hpqy⟩ | ⟨hpqx, hpqy⟩
+  · rcases isFluxPair_shape hqr with ⟨hqrx, hqry⟩ | ⟨hqrx, hqry⟩
+    · omega
+    · apply hne
+      exact Prod.ext (by omega) (hpqy.trans hqry.symm)
+  · rcases isFluxPair_shape hqr with ⟨hqrx, hqry⟩ | ⟨hqrx, hqry⟩
+    · apply hne
+      exact Prod.ext (by omega) (hpqy.symm.trans hqry)
+    · omega
 
 /--
 At most one edge of a triangle in the pinned Sierpiński gasket graph is a
