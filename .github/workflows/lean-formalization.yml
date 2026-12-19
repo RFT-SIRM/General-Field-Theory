@@ -1,0 +1,41 @@
+name: Lean formalization
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "formalization/**/*.lean"
+      - "lakefile.toml"
+      - "lean-toolchain"
+      - "lake-manifest.json"
+      - ".github/workflows/lean-formalization.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "formalization/**/*.lean"
+      - "lakefile.toml"
+      - "lean-toolchain"
+      - "lake-manifest.json"
+      - ".github/workflows/lean-formalization.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Lean toolchain
+        uses: leanprover/lean-action@v1
+        timeout-minutes: 20
+        with:
+          auto-config: false
+          build: false
+          test: false
+          lint: false
+      - name: Restore Mathlib build cache
+        run: lake exe cache get
+      - name: Build the General-Field-Theory library
+        run: lake build GeneralFieldTheory
