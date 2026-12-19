@@ -1,4 +1,5 @@
 import GeneralFieldTheory.BlockFlattening
+import GeneralFieldTheory.TraceMoments
 
 namespace GeneralFieldTheory
 
