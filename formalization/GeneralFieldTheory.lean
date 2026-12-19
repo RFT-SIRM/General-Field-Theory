@@ -6,3 +6,4 @@ import GeneralFieldTheory.BlockFlattening
 import GeneralFieldTheory.ConcreteMoments
 import GeneralFieldTheory.ThirdMoments
 import GeneralFieldTheory.ConcreteThirdMoment
+import GeneralFieldTheory.MatrixLocality
