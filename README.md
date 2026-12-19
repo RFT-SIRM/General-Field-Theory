@@ -1,6 +1,6 @@
 # General Field Theory
 
-**Status: foundation stage.** This repository defines the objects, rules and first questions of a field theory built on the graphs and operators of the RFT-SIRM programme. Its theorems of its own are Statement T, with the consequence that the defects of orders 1, 2 and 3 vanish at every level, and the level recurrence of the defects of every order (LOW_ORDER_DEFECTS.md). Every statement is marked with its evidence status, and results inherited from other repositories are marked as imported.
+**Status: first results, version 1.0 of the dissertation.** This repository defines the objects, rules and questions of a field theory built on the graphs and operators of the RFT-SIRM programme. Its theorems of its own are Statement T, with the consequence that the defects of orders 1, 2 and 3 vanish at every level (LOW_ORDER_DEFECTS.md), and the level recurrence of the defects of every order, with the existence of the normalized limits and the negativity of the defects for orders up to 20 (LEVEL_RECURRENCE.md); the constants and closed forms are exact finite certificates for orders up to 20. None of it is checked by a proof assistant, and no physical content is claimed. Every statement is marked with its evidence status, and results inherited from other repositories are marked as imported.
 
 ## The RFT-SIRM research programme
 
@@ -12,7 +12,7 @@ Five repositories by Evgeny Zaprudnov form one research programme.
 | [Phi-Genesis](https://github.com/RFT-SIRM/Phi-Genesis) | Spectrum of signed and signless gasket Laplacians | Convergence of the least eigenvalue and the quadratic root-shift law (Lean) | Effective error bound, exceptional set, link to the external operator |
 | [RFT-Cosmology-Genesis](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis) | A scalar spectral invariant and reduced cosmology models | Exact limit of the invariant (Lean); numerically, no radiation-like phase in the radion / Wilson-line zero modes | Physical derivation of the coupling; a radiation sector |
 | [Evgeny-s-Theory-of-Everything](https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything) | Synthesis, dissertation and evidence ledger | Pinned source revisions and a claim-by-claim status record | A proved bridge between the operator families |
-| General-Field-Theory (this repository) | Charged two-component fields on the programme's graphs and their effective action | Elementary identities and numerical checks only | Everything in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) |
+| General-Field-Theory (this repository) | Charged two-component fields on the programme's graphs and their effective action | Written proofs and exact finite certificates for the trace defects of the effective action; not Lean-checked | Everything in [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) |
 
 The operators and models differ: a result in one repository does not carry over to another without a proof. The name “Theory of Everything” denotes the programme, not a completed physical theory.
 
