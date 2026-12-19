@@ -27,7 +27,7 @@ On the Sierpiński-gasket graph of level m, a two-component complex field ψ liv
 | [DISSERTATION.md](DISSERTATION.md) | The dissertation: setting, proofs, exact certificates, limitations and open problems |
 | [CHARTER.md](CHARTER.md) | Scope, rules and what counts as a result |
 | [MATHEMATICAL_SETTING.md](MATHEMATICAL_SETTING.md) | Definitions and the first proposition |
-| [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, exact for orders 4 to 15 |
+| [NORMALIZED_LIMITS.md](NORMALIZED_LIMITS.md) | The limits of the defects per degree of freedom, exact for orders 4 to 20 |
 | [LOW_ORDER_DEFECTS.md](LOW_ORDER_DEFECTS.md) | Proof that the defects of orders 1, 2 and 3 vanish (Statement T), with the reduction of order 3 to triangles |
 | [LEVEL_RECURRENCE.md](LEVEL_RECURRENCE.md) | Proof of the level recurrence Δ_k(m + 1) = 3Δ_k(m) + C_k for every order k, and the existence of the normalized limits |
 | [ROADMAP.md](ROADMAP.md) | Phases with acceptance criteria |
