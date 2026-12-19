@@ -22,7 +22,7 @@ theorem levelOrientation_anti (m : ℕ) :
   · intro hnot
     change ¬ vIdx m q ≤ vIdx m p at hnot
     change vIdx m p ≤ vIdx m q
-    omega
+    exact (Nat.le_of_lt (Nat.lt_of_not_ge hnot))
 
 /-- Reindexing a squared matrix by a finite equivalence preserves its trace. -/
 theorem trace_square_reindex
