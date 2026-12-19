@@ -11,7 +11,7 @@
 
 This dissertation studies a Gaussian field with two complex components on the Sierpiński-gasket graphs SG(m) and its dependence on an SU(2) connection. The quadratic action is given by the operator H = D − A of the repository Evgeny-Theorem, and the object of study is the effective action Γ_m = log det(H + μ) for a mass μ above the norm bound, compared with the effective action of a commuting control. The difference of the two effective actions is a series in the trace defects Δ_k = Tr H^k − Tr H_C^k.
 
-The results are the following. The defects of orders 1 and 2 vanish for any two unitary connections on any simple graph, and the defect of order 3 reduces to holonomy traces of triangles. On the gasket, every triangle contains exactly one flux edge, for every level; hence the defect of order 3 vanishes at every level. For every order k and every angle, the defects satisfy a level recurrence Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) from an explicit level on. As a consequence, the normalized limits I_k = lim Δ_k/N_m exist for every k, and the normalized effective action has a limit for μ above the norm bound. An exact finite computation, with integer arithmetic modulo primes and the Chinese remainder theorem, determines the sharp starting levels, the constants C_k and the closed forms of I_k for k = 4, …, 12.
+The results are the following. The defects of orders 1 and 2 vanish for any two unitary connections on any simple graph, and the defect of order 3 reduces to holonomy traces of triangles. On the gasket, every triangle contains exactly one flux edge, for every level; hence the defect of order 3 vanishes at every level. For every order k and every angle, the defects satisfy a level recurrence Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) from an explicit level on. As a consequence, the normalized limits I_k = lim Δ_k/N_m exist for every k, and the normalized effective action has a limit for μ above the norm bound. An exact finite computation, with integer arithmetic modulo primes and the Chinese remainder theorem, determines the sharp starting levels, the constants C_k and the closed forms of I_k for k = 4, …, 15, and shows that Δ_k is negative for these k.
 
 The proofs are written proofs, accompanied by reproducible checks; none of the results of this repository is checked by a proof assistant. The closed forms are a certificate of values and do not explain the coefficients. No physical content of the field theory is established, and no bridge to the signed-flux operators of Phi-Genesis is claimed.
 
@@ -95,11 +95,11 @@ For 2^m > 2r, the near regions of the three corners are disjoint, and δ_k at a 
 
 The numerical checks of the decomposition are in `computational/check_locality_recurrence.py` and `computational/check_copy_structure.py`.
 
-## 5. Exact closed forms for orders 4 to 12
+## 5. Exact closed forms for orders 4 to 15
 
-For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. Modulo c² + s² = 1 it is a combination of s^j and c·s^j. `computational/exact_defect_polynomials.py` evaluates the traces at rational points (c, s) = (a/n, b/n) of the unit circle, with integer arithmetic modulo several primes p ≡ 1 (mod 4) (so that i is a square root of −1 modulo p) and the Chinese remainder theorem, and solves for the polynomial over the rationals from more points than unknowns, which tests consistency. `computational/certify_closed_forms.py` applies this for the levels m = 1, …, 5 and checks, for k = 4, …, 12, the sharp starting level m₀(k), the constant C_k and the limit I_k. Constancy of the step beyond level 4 is Theorem 4, and Corollary 5 gives the limit.
+For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. Modulo c² + s² = 1 it is a combination of s^j and c·s^j. `computational/exact_defect_polynomials.py` evaluates the traces at rational points (c, s) = (a/n, b/n) of the unit circle, with integer arithmetic modulo several primes p ≡ 1 (mod 4) (so that i is a square root of −1 modulo p) and the Chinese remainder theorem, and solves for the polynomial over the rationals from more points than unknowns, which tests consistency. `computational/certify_closed_forms.py` applies this for the levels m = 1, …, 5 and checks, for k = 4, …, 15, the sharp starting level m₀(k), the constant C_k and the limit I_k. Constancy of the step beyond level 4 is Theorem 4, and Corollary 5 gives the limit.
 
-**Result (EXACT).** The recurrence starts at m₀ = 1 for k = 4, 5, at m₀ = 2 for k = 6, …, 10 and at m₀ = 3 for k = 11, 12, and these levels are sharp: the step at m₀ − 1 is a different polynomial. For k = 4, …, 8,
+**Result (EXACT).** The recurrence starts at m₀ = 1 for k = 4, 5, at m₀ = 2 for k = 6, …, 10 and at m₀ = 3 for k = 11, …, 15, and these levels are sharp: the step at m₀ − 1 is a different polynomial. For k = 4, …, 8,
 
 ```math
 \begin{aligned}
@@ -110,14 +110,20 @@ I_8&=\tfrac{1}{27}\,s^2\,\bigl(-1236736+282240\,c-2016\,c^2+s\,(1792-192\,c)\big
 \end{aligned}
 ```
 
-and the constants and limits for k = 7, …, 12 and the limits I_9, …, I_12 are listed in NORMALIZED_LIMITS.md, Section 2. For k = 4 the value is the upstream theorem Δ₄ = −16(3^(m−1) + 1) s². The forms for k = 5, …, 8 had first been reconstructed from numerical fits; the exact computation confirms them term by term.
+and the constants and limits for k = 7, …, 15 are listed in NORMALIZED_LIMITS.md, Section 2. For k = 4 the value is the upstream theorem Δ₄ = −16(3^(m−1) + 1) s². The forms for k = 5, …, 8 had first been reconstructed from numerical fits; the exact computation confirms them term by term.
 
 Two structural observations belong to the certificate. The defects Δ_k(m) have an odd part in s from k = 5 (for k = 5 it is −20 s³ at every level) which cancels in the limit; the first odd part in I_k appears at k = 7, with the term 56 s³/27. The heuristic explanation through tr(U_x U_y U_z) = 2c³ − 2s³ is not verified.
+
+**Theorem 7 (EXACT, finite certificate).** For k = 4, …, 15, every m ≥ 1 and every θ that is not a multiple of 2π, Δ_k(m) < 0 and I_k(θ) < 0. *Proof.* In each of the polynomials Δ_k(m)/s² for m = 1, …, 5 and I_k/s² the constant term is negative and larger in absolute value than the sum of the absolute values of all other coefficients; since |c|, |s| ≤ 1, each polynomial is negative. For m ≥ 5, Δ_k(m) = Δ_k(5) + (3^(m−5) − 1)(Δ_k(5) + C_k/2) with Δ_k(5) + C_k/2 = 3^6 I_k < 0, so Δ_k(m) ≤ Δ_k(5) < 0. ∎
+
+For large k at a fixed level the sign of Δ_k is that of λ_max(H) − λ_max(H_C). In every computed case (levels 1 to 5, eight angles) the largest eigenvalue of H is smaller than that of the control, by between 10⁻³ and 0.15. This is a numerical observation.
+
+The data for k ≤ 15 fit m₀(k) = ⌈k/5⌉. The law cannot continue linearly: m₀(k) ≤ m₁(k) ≤ 5 for k ≤ 31, so it must change by k = 26. The next value (m₀ = 4 from k = 16) is a prediction that has not been tested, because the test needs level 6.
 
 ## 6. Limitations
 
 - All proofs concern the flux placement and the vertex numbering of the pinned Evgeny-Theorem builder. The vertex numbering enters Lemma 2.
-- The proof of Theorem 4 gives the starting level m₁(k), which is not sharp. The sharp level is known only for k ≤ 12, by the exact computation.
+- The proof of Theorem 4 gives the starting level m₁(k), which is not sharp. The sharp level is known only for k ≤ 15, by the exact computation.
 - The closed forms are certified values, not a derivation. They do not explain the coefficients, and nothing is known for k ≥ 13.
 - Nothing is proved for μ below the norm bound, where the series diverges.
 - The refinement index m is a graph index, not a time. No physical meaning is attached to it, and no continuum limit, gravity or Standard Model content is claimed.
@@ -126,7 +132,7 @@ Two structural observations belong to the certificate. The defects Δ_k(m) have 
 
 ## 7. Open problems
 
-1. The sharp starting level of the recurrence for every k, in particular the next jump after k = 11, and a proof that Δ_k < 0 (numerically true for k = 4, …, 10).
+1. The sharp starting level of the recurrence for every k, in particular whether m₀ = 4 from k = 16 on, and a proof that Δ_k < 0 for every k (proved for k ≤ 15; for large k it would follow from λ_max(H) < λ_max(H_C), which is numerically true).
 2. Closed forms of C_k and I_k for every k, and a derivation of the coefficients, for example from an exact count of cycles by length, flux-edge content and axis sequence.
 3. An explanation of the term odd in sin(θ/2).
 4. The sum of the series, and its dependence on μ.
@@ -159,9 +165,10 @@ python -m unittest discover -s tests
 | Δ₄ = −16(3^(m−1) + 1) sin²(θ/2) | LEAN-CHECKED (imported) |
 | Δ_k(m + 1) = 3Δ_k(m) + C_k(θ) for m ≥ m₁(k), every k and θ | EXACT |
 | The limits I_k exist; the normalized effective action has a limit for μ > 8 | EXACT |
-| Sharp starting levels, C_k and I_k for k = 4, …, 12 | EXACT (finite certificate with Theorem 4) |
-| Δ_k < 0 for k = 5, …, 10 | NUMERICALLY REPRODUCED |
-| Closed forms for k ≥ 13; sharp starting levels for k > 12 | OPEN |
+| Sharp starting levels, C_k and I_k for k = 4, …, 15 | EXACT (finite certificate with Theorem 4) |
+| Δ_k(m) < 0 for k = 4, …, 15, all m ≥ 1, θ not a multiple of 2π; I_k < 0 | EXACT (finite certificate) |
+| λ_max(H) < λ_max(H_C) | NUMERICALLY REPRODUCED |
+| Closed forms for k ≥ 16; sharp starting levels and the sign of Δ_k for k ≥ 16 | OPEN |
 | A field theory with physical content | NOT ESTABLISHED |
 | Link between the SU(2) and signed-flux operators | NOT ESTABLISHED |
 

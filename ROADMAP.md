@@ -10,13 +10,13 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 ## Phase 1 — the effective action at finite level
 
 - Proposition 4.1 and Theorem 3: Δ_1 = Δ_2 = Δ_3 = 0 proved for every level of the gasket (Statement T proved).
-- Level recurrence: proved for every k from the explicit level m₁(k) (LEVEL_RECURRENCE.md, Theorem 4). Odd moments: the defects k = 5 to 10 are numerically nonzero. The constants C_k and the sharp starting levels are exact for k ≤ 12 (`computational/certify_closed_forms.py`). Next: the pattern of the starting levels and of the constants for every k.
+- Level recurrence: proved for every k from the explicit level m₁(k) (LEVEL_RECURRENCE.md, Theorem 4). The constants C_k and the sharp starting levels are exact for k ≤ 15 (`computational/certify_closed_forms.py`), and Δ_k < 0 is proved for k = 4, …, 15 (Theorem 7). Next: the starting levels and the constants for k ≥ 16, and the sign of Δ_k for every k.
 - Acceptance: a written proof or a counterexample for each k, with reproducible computations.
 
 ## Phase 2 — the limit per degree of freedom
 
 - Study the normalized difference Γ_m − Γ_m^C divided by N_m as m grows, at fixed μ above the norm bound.
-- Combine the limits of the moments into the expansion of the limit. The closed forms of I_k are exact for k = 4, …, 12 (NORMALIZED_LIMITS.md); the existence of every limit I_k and of the limit of the series for μ above the norm bound is proved (Corollaries 5 and 6); the closed forms for k ≥ 13 remain.
+- Combine the limits of the moments into the expansion of the limit. The closed forms of I_k are exact for k = 4, …, 15 (NORMALIZED_LIMITS.md); the existence of every limit I_k and of the limit of the series for μ above the norm bound is proved (Corollaries 5 and 6); the closed forms for k ≥ 16 remain.
 - Acceptance: a precise statement of convergence, with the dependence on μ and θ, and its status.
 
 ## Phase 3 — smaller mass

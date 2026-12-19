@@ -23,7 +23,7 @@ UPSTREAM = Path(os.environ.get("ET_PATH", ROOT / "external" / "Evgeny-Theorem"))
 sys.path[:0] = [str(UPSTREAM / "src"), str(UPSTREAM)]
 from graph.sg_graph import sg_tree_graph_with_faces  # noqa: E402
 
-TRIPLES = ((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25))
+TRIPLES = ((3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25), (20, 21, 29))
 S, C = sympy.symbols("s c")
 
 
@@ -163,7 +163,7 @@ def solve_polynomial(k, exact_values, points):
 
 def defect_polynomials(level, kmax, n_triples=None):
     if n_triples is None:
-        n_triples = 3 if kmax <= 8 else 4
+        n_triples = 3 if kmax <= 8 else (4 if kmax <= 12 else 5)
     points = circle_points(n_triples)
     values = defect_values(level, kmax, points)
     return {k: solve_polynomial(k, values, points) for k in range(1, kmax + 1)}
