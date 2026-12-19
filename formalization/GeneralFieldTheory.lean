@@ -9,3 +9,4 @@ import GeneralFieldTheory.ConcreteThirdMoment
 import GeneralFieldTheory.MatrixLocality
 import GeneralFieldTheory.BlockLocality
 import GeneralFieldTheory.GraphDistance
+import GeneralFieldTheory.ConcreteLocalDefect
