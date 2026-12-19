@@ -34,7 +34,6 @@ theorem reverse_products_eq_of_unitary_transports
       exact hadj ((hsymm w v).mp h)
     rw [hUzero v w hadj, hUzero w v hnotrev,
       hWzero v w hadj, hWzero w v hnotrev]
-    simp
 
 /-- The first trace defect of two connections with the same diagonal is zero. -/
 noncomputable def firstMomentDefect
