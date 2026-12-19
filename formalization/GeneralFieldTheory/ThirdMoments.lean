@@ -112,7 +112,6 @@ theorem blockTrace_cube_eq_of_triangleHolonomies
     simp [hvu, huw, hwv, hcycle v u w hvu huw hwv]
   · simp [hpair]
 
-end GeneralFieldTheory
 
 /-- A scalar identity factor at the left of a matrix product factors out of trace. -/
 private theorem trace_scalarOne_left
@@ -282,3 +281,4 @@ theorem blockConnection_thirdMoment_eq_of_reverseProducts_and_triangleHolonomies
   exact blockConnection_cycleTerm_eq_of_reverseProducts_and_triangleHolonomies
     degree U W hreverse htriangle v u w
 
+end GeneralFieldTheory
