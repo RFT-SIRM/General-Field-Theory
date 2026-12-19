@@ -37,7 +37,7 @@ theorem reverse_products_eq_of_unitary_transports
     simp
 
 /-- The first trace defect of two connections with the same diagonal is zero. -/
-def firstMomentDefect
+noncomputable def firstMomentDefect
     (degree : V → ℂ)
     (U W : V → V → Matrix S S ℂ) : ℂ :=
   blockTrace (blockConnection degree U) -
@@ -48,11 +48,10 @@ theorem firstMomentDefect_eq_zero
     (U W : V → V → Matrix S S ℂ) :
     firstMomentDefect degree U W = 0 := by
   unfold firstMomentDefect
-  rw [blockConnection_firstMoment_eq]
-  simp
+  exact sub_eq_zero.mpr (blockConnection_firstMoment_eq degree U W)
 
 /-- The second trace defect for two block connections. -/
-def secondMomentDefect
+noncomputable def secondMomentDefect
     (degree : V → ℂ)
     (U W : V → V → Matrix S S ℂ) : ℂ :=
   blockTrace (blockConnection degree U * blockConnection degree U) -
@@ -66,8 +65,7 @@ theorem secondMomentDefect_eq_zero
       U v w * U w v = W v w * W w v) :
     secondMomentDefect degree U W = 0 := by
   unfold secondMomentDefect
-  rw [blockConnection_secondMoment_eq degree U W hreverse]
-  simp
+  exact sub_eq_zero.mpr (blockConnection_secondMoment_eq degree U W hreverse)
 
 /--
 The first two trace defects vanish for any two unitary connections on the
