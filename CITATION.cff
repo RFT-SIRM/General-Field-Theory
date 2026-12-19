@@ -1,6 +1,8 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it using the metadata below."
 title: "General Field Theory"
+version: "1.0.0"
+date-released: "2026-12-19"
 type: software
 authors:
   - family-names: "Zaprudnov"
@@ -11,10 +13,12 @@ url: "https://github.com/RFT-SIRM/General-Field-Theory"
 repository-code: "https://github.com/RFT-SIRM/General-Field-Theory"
 license: Apache-2.0
 abstract: >-
-  Foundation of a field theory on the Sierpiński-type graphs of the RFT-SIRM
-  programme: definitions, rules, a first proposition on the effective action
-  of a charged two-component field, and open problems. No physical claim is
-  made.
+  A field theory on the Sierpiński-type graphs of the RFT-SIRM programme:
+  definitions, the effective action of a charged two-component field, written
+  proofs of the vanishing of the low-order trace defects and of a level
+  recurrence for the defects of every order, exact finite certificates of the
+  constants and normalized limits for orders up to 20, and open problems. No
+  proof assistant has checked these results and no physical claim is made.
 keywords:
   - "lattice field theory"
   - "effective action"
