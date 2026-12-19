@@ -28,9 +28,9 @@ theorem isFluxPair_shape {m : ℕ} {p q : Point}
 
 /--
 Two flux edges cannot occur in a triangle of the pinned gasket graph.
-The reason is local: both flux edges would be horizontal unit edges, while
-the third graph edge bounds the horizontal separation of their endpoints
-by one. Three distinct collinear vertices cannot satisfy those conditions.
+Both are horizontal unit edges. The remaining graph edge bounds the
+horizontal separation of their endpoints by one, which is incompatible
+with three distinct collinear vertices.
 -/
 private theorem two_flux_pairs_impossible
     {m : ℕ} {p q r : Point}
@@ -43,7 +43,7 @@ private theorem two_flux_pairs_impossible
   have hxne : p.1 ≠ r.1 := by
     intro hx
     apply hne
-    exact Prod.ext hx.symm (hpqy.trans hqry).symm
+    exact Prod.ext hx (hpqy.trans hqry)
   have hdist := EdgeB_dist hpr
   omega
 
