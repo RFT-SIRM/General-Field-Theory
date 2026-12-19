@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 REQUIRED = [
-    "README.md", "CHARTER.md", "MATHEMATICAL_SETTING.md", "ROADMAP.md",
+    "README.md", "DISSERTATION.md", "CHARTER.md", "MATHEMATICAL_SETTING.md", "ROADMAP.md",
     "OPEN_PROBLEMS.md", "CLAIMS_AND_EVIDENCE.md", "references/SOURCE_REPOSITORIES.md",
     "LICENSE", "NOTICE", "CITATION.cff", "computational/check_effective_action.py",
     "computational/check_level_recurrence.py", "NORMALIZED_LIMITS.md", "computational/check_limit_formulas.py",
