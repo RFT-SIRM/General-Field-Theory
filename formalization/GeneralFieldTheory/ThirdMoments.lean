@@ -218,7 +218,7 @@ theorem blockConnection_cycleTerm_eq_of_reverseProducts_and_triangleHolonomies
                 trace_scalarOne_middle, Matrix.mul_assoc]
     · by_cases hwv : w = v
       · subst v
-        have hwu : w ≠ u := Ne.symm hvu
+        have hwu : w ≠ u := hvu
         calc
           Matrix.trace
               (blockConnection degree U w u *
