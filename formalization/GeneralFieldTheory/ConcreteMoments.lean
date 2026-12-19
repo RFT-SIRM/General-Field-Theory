@@ -12,6 +12,13 @@ open EvgenyTheorem
 def levelOrientation (m : ℕ) : Point → Point → Prop :=
   fun p q => vIdx m p ≤ vIdx m q
 
+/-- The vertex-index orientation is decidable because its comparison is on naturals. -/
+instance levelOrientationDecidableRel (m : ℕ) :
+    DecidableRel (levelOrientation m) := by
+  intro p q
+  unfold levelOrientation
+  infer_instance
+
 /-- The canonical vertex-index orientation is antisymmetric on SG(m). -/
 theorem levelOrientation_anti (m : ℕ) :
     OAnti m (levelOrientation m) := by
