@@ -36,9 +36,6 @@ theorem blockTrace_cube_eq_blockThreeCycleSum
   rw [Matrix.mul_apply]
   rw [Finset.sum_mul]
   rw [Matrix.trace_sum]
-  apply Finset.sum_congr rfl
-  intro u hu
-  rfl
 
 /--
 The triangle-cycle sum restricts the closed-walk sum to triples of
