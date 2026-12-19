@@ -80,7 +80,7 @@ theorem pOpO_eq_flattenBlocks_blockConnection
       pHeO_spinBlock, pHeO_diag, Matrix.smul_apply, Matrix.one_apply]
   · have hcoord : p.1 ≠ q.1 := fun h => hpq (Subtype.ext h)
     simp [pOpO, flattenBlocks, blockConnection, pointBlockDegree,
-      pointBlockTransport, pHeO_spinBlock, pHeO, hcoord]
+      pointBlockTransport, pHeO_spinBlock, pHeO, hpq, hcoord]
 
 /--
 For every pair of distinct gasket points, the product of a transport block
@@ -112,7 +112,14 @@ theorem pointBlockTransport_reverse_products_eq
       intro i j
       exact pHeO_edge_mul m θ ax₂ o hcoord hanti' hE i j
     ext i j
-    simp only [Matrix.mul_apply, pointBlockTransport, pHeO_spinBlock, neg_mul_neg]
+    change
+      (∑ k : C2,
+        (-pHeO m θ ax₁ o p.1 q.1 i k) *
+          (-pHeO m θ ax₁ o q.1 p.1 k j)) =
+      (∑ k : C2,
+        (-pHeO m θ ax₂ o p.1 q.1 i k) *
+          (-pHeO m θ ax₂ o q.1 p.1 k j))
+    simp only [neg_mul_neg]
     rw [h₁ i j, h₂ i j]
   · have hE' : EdgeB m q.1.1 q.1.2 p.1.1 p.1.2 ≠ true := by
       rw [EdgeB_symm m]
@@ -192,7 +199,7 @@ theorem connectionOperatorWithAxis_second_trace_eq
       pOp_eq_pOpO m θ faceAxis,
       pOp_eq_pOpO m θ (fun _ => 2)]
   exact pOpO_trace_square_axis_independent m θ faceAxis (fun _ => 2)
-    (levelOrientation m) (levelOrientationDecidableRel m) (levelOrientation_anti m)
+    (levelOrientation m) (levelOrientation_anti m)
 
 /-- Transfer of the first trace from the HilbertIndex representation to points. -/
 theorem connectionOperatorWithAxis_trace_eq_point
