@@ -38,3 +38,31 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 - Only after Phases 1 to 3: a derivation, or a rejection, of a coupling to the cosmological models of RFT-Cosmology-Genesis.
 - Acceptance: a derivation from an action; otherwise the coupling remains an ansatz.
 - Status: not started; the coupling remains an ansatz.
+
+
+## Lean formalization track
+
+### F0 — first and second trace moments (completed)
+
+- Generic finite-block theorems for connection-independent first and second traces.
+- A flattening equivalence between block matrices and ordinary matrices on the product index, preserving multiplication, powers and trace.
+- Concrete first- and second-trace equality for the pinned non-commuting SU(2) gasket operator and its commuting control.
+- Acceptance: the complete `GeneralFieldTheory` Lean target builds with Lean 4.33.1 and pinned dependencies. This stage is complete at the current code commit; both CI workflows passed there.
+
+### F1 — third moment (completed for the Lean graph model)
+
+- Done: the graph-independent reduction of the third trace defect to triangle holonomies (`ThirdMoments.lean`).
+- Done: no triangle of the pinned Lean gasket graph contains two flux edges (`GasketTriangleGeometry.lean`), and the third defect of the concrete operators vanishes for every level and angle (`ConcreteThirdMoment.lean`).
+- Still open inside F1: the existence part of Statement T (exactly one flux edge per triangle), which Δ_3 = 0 does not need, and the formal correspondence between the Lean graph model and the Python builder. Keep this correspondence explicit; finite tests are not a proof for all levels.
+
+### F2 — level recurrence (open)
+
+- Formalize the locality decomposition, the three-copy structure, corner-ball stabilization and the resulting recurrence `Δ_k(m + 1) = 3 Δ_k(m) + C_k(θ)` under the stated threshold.
+- Separate the theorem for all orders from finite-level computations of the constants and sharp starting levels.
+
+### F3 — finite certificates and higher orders (open)
+
+- Give the exact certificates for orders 4 through 20 a machine-checkable representation, or provide a proof-producing certificate checker with an explicit soundness theorem.
+- Extend beyond order 20 only when the representation and verification method are justified; numerical agreement alone is not a proof.
+
+**Acceptance rule for every formalization stage:** state the exact assumptions, cite exact upstream revisions and declaration names, build the complete Lean target, and record which links to the geometric/Python model are proved in Lean versus checked only by tests. No result is promoted from written-proof or numerical status merely because adjacent lemmas compile.
