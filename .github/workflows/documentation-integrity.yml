@@ -40,7 +40,7 @@ jobs:
         run: python computational/check_locality_recurrence.py
       - name: Level behaviour of the defects (numerical)
         run: python computational/check_level_recurrence.py
-      - name: Exact closed forms of the constants and limits (k = 4 to 12)
+      - name: Exact closed forms, starting levels and negativity (k = 4 to 20)
         run: python computational/certify_closed_forms.py
       - name: Closed forms of the normalized limits (numerical)
         run: python computational/check_limit_formulas.py

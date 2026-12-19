@@ -20,7 +20,7 @@ The recurrence is proved for every k from the level m₁(k) = min{m : 2^m > 2⌊
 
 ## 2. Closed forms
 
-For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. `computational/exact_defect_polynomials.py` computes it exactly for m ≤ 5: the traces are evaluated at rational points of the unit circle with integer arithmetic modulo several primes, reconstructed by the Chinese remainder theorem, and the polynomial is solved for over the rationals from more points than unknowns. `computational/certify_closed_forms.py` then checks, for k = 4, …, 15, the sharp starting level m₀(k), the constant C_k and the limit I_k. Constancy of Δ_k(m + 1) − 3Δ_k(m) for m ≥ 4 is Theorem 4 of LEVEL_RECURRENCE.md (m₁(k) ≤ 4 for k ≤ 15, which is why the range ends at 15), and Lemma 1 gives the limit.
+For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, divisible by s², because the entries of H are linear in s and c. `computational/exact_defect_polynomials.py` computes it exactly: the traces are evaluated at rational points of the unit circle with integer arithmetic modulo several primes, reconstructed by the Chinese remainder theorem, and the polynomial is solved for over the rationals from more points than unknowns, which tests consistency. The polynomials for the levels 1 to 6 and k = 4, …, 20 are stored in `computational/data/exact_defect_polynomials.json`. `computational/certify_closed_forms.py` recomputes those with k ≤ 15 and levels ≤ 5 from scratch, compares all of them with eigenvalue traces, and checks, for k = 4, …, 20, the sharp starting level m₀(k), the constant C_k, the limit I_k and the negativity of the defects. Constancy of Δ_k(m + 1) − 3Δ_k(m) for m ≥ 5 is Theorem 4 of LEVEL_RECURRENCE.md (m₁(k) ≤ 5 for k ≤ 31); the range ends at 20 because the level 6 computation was carried out for k ≤ 20 only.
 
 ```math
 \begin{aligned}
@@ -66,6 +66,8 @@ k   I_k(theta)
 15  20 s^2 (-680cs^6 + 359296cs^5 + 7875172cs^4 - 74798192cs^3 - 3550281152c s^2 - 2388683504cs + 116443093385c + 976s^7 + 378560s^6 - 8064752s^5 - 234856608s^4 - 41800560s^3 + 26226010272 s^2 + 3686294947s - 174767737336) / 27
 ```
 
+The tables stop at k = 15 for length. The constants and limits for k = 16, …, 20 (starting level 3 for k = 16, 17, 18 and 4 for k = 19, 20) come from the same certificate: they are stored as polynomials in `computational/data/exact_defect_polynomials.json` and as closed forms in the table EXPECTED of `computational/certify_closed_forms.py`. The sharp starting levels jump at k = 6, 11 and 19.
+
 The forms for k = 4, …, 8 were first reconstructed from numerical fits; the exact computation confirms them term by term. The level behaviour is Δ_k(m) = A_k·3^m − C_k/2 for m ≥ m₀(k), with I_k = A_k/3.
 
 **Status of each line.**
@@ -73,7 +75,7 @@ The forms for k = 4, …, 8 were first reconstructed from numerical fits; the ex
 | k | Status |
 |---|---|
 | 4 | Imported theorem (Lean-checked upstream); also confirmed by the exact computation. |
-| 5, …, 15 | Exact: finite exact computation together with Theorem 4 and Lemma 1. The recurrences of k = 6, 8, 10, 12 are also results of the upstream repositories within the ranges stated there. |
+| 5, …, 20 | Exact: finite exact computation together with Theorem 4 and Lemma 1. The recurrences of k = 6, 8, 10, 12 are also results of the upstream repositories within the ranges stated there. |
 
 The exact computation is a finite certificate, not a derivation: it does not explain why the coefficients are what they are.
 
@@ -92,7 +94,7 @@ For μ above the norm bound, the series of Proposition 4.1 converges uniformly i
 =\sum_{k\ge4}\frac{(-1)^{k+1}}{k\,\mu^{k}}\,I_k(\theta),
 ```
 
-provided each I_k exists. With the closed forms above, the first twelve terms (k = 4, …, 15) are known exactly. All higher terms are open.
+provided each I_k exists. With the closed forms above, the first seventeen terms (k = 4, …, 20) are known exactly. All higher terms are open.
 
 ## 5. What remains
 

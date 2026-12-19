@@ -146,18 +146,22 @@ def defect_values(level, kmax, points):
 
 
 def solve_polynomial(k, exact_values, points):
-    monomials = [(0, j) for j in range(k + 1)] + [(1, j) for j in range(k)]
+    """Delta_k = s^2 Q with Q in the span of s^j (j <= k - 2) and c s^j (j <= k - 3): solve for Q."""
+    monomials = [(0, j) for j in range(0, k - 1)] + [(1, j) for j in range(0, k - 2)]
+    if not monomials:
+        assert all(exact_values[pt][k] == 0 for pt in points), "a defect of order 1 is not zero"
+        return sympy.Integer(0)
     rows, rhs = [], []
     for pt in points:
         a, b, n = pt
         cval, sval = Fraction(a, n), Fraction(b, n)
         rows.append([sympy.Rational((cval ** e * sval ** j).numerator, (cval ** e * sval ** j).denominator)
                      for e, j in monomials])
-        rhs.append(sympy.Rational(exact_values[pt][k], n ** k))
+        rhs.append(sympy.Rational(exact_values[pt][k], n ** k) / sympy.Rational(sval.numerator, sval.denominator) ** 2)
     matrix = sympy.Matrix(rows)
     solution, params = matrix.gauss_jordan_solve(sympy.Matrix(rhs))
     assert params.shape[0] == 0, "polynomial is not determined by the points"
-    poly = sum(coef * C ** e * S ** j for coef, (e, j) in zip(solution, monomials))
+    poly = S ** 2 * sum(coef * C ** e * S ** j for coef, (e, j) in zip(solution, monomials))
     return sympy.expand(poly)
 
 
