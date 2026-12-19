@@ -67,7 +67,6 @@ theorem fourthMomentDefect_eq
   unfold fourthMomentDefect fourthMomentClosedForm
   rw [EvgenyTheorem.traceDefect_closed θ m hm]
   push_cast
-  simp only [Complex.ofReal_re]
   ring
 
 /-- Exact coefficient of μ^(-4) in the effective-action difference. -/
