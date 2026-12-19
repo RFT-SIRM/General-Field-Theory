@@ -14,14 +14,14 @@ theorem trace_axisRotation (a : Axis) (θ : ℝ) :
       2 * Complex.ofReal (Real.cos (θ / 2)) := by
   fin_cases a <;>
     simp [axisRotation, axisPauli, su2Rotation, Matrix.trace_fin_two,
-      pauliX, pauliY, pauliZ]
+      pauliX, pauliY, pauliZ] <;> ring
 
 /-- Taking the adjoint does not change the trace of an axis rotation. -/
 theorem trace_axisRotation_conjTranspose (a : Axis) (θ : ℝ) :
     Matrix.trace ((axisRotation a θ)ᴴ) =
       2 * Complex.ofReal (Real.cos (θ / 2)) := by
   rw [Matrix.trace_conjTranspose, trace_axisRotation]
-  simp
+  simp [Complex.star_def, Complex.conj_ofReal] <;> ring
 
 /-- Lexicographically ordered edge used by the upstream point operator. -/
 def sortedPointEdge (p q : Point) : Point × Point :=
@@ -34,12 +34,14 @@ theorem sortedPointEdge_mem_of_fluxPair
     sortedPointEdge p q ∈ fluxEdges m := by
   rcases hflux with hpqFlux | hqpFlux
   · have hle := fluxEdges_le hpqFlux
-    simp [sortedPointEdge, hle]
+    change p ≤ q at hle
+    simpa [sortedPointEdge, hle] using hpqFlux
   · have hle := fluxEdges_le hqpFlux
+    change q ≤ p at hle
     have hnot : ¬ p ≤ q := by
       intro h
       exact hpq (le_antisymm h hle)
-    simp [sortedPointEdge, hnot]
+    simpa [sortedPointEdge, hnot] using hqpFlux
 
 /-- If the unordered pair is a flux edge, its sorted representative is one of the stored edges. -/
 theorem sortedPointEdge_not_mem_of_not_fluxPair
@@ -86,9 +88,19 @@ theorem pointBlockTransport_eq_one_of_not_fluxPair
   have hsorted :
       sortedPointEdge p.1 q.1 ∉ fluxEdges m :=
     sortedPointEdge_not_mem_of_not_fluxPair hflux
+  have hsorted' :
+      (if p.1 ≤ q.1 then (p.1, q.1) else (q.1, p.1)) ∉ fluxEdges m := by
+    simpa [sortedPointEdge] using hsorted
   rw [pointBlockTransport_edge_rep m θ ax o p q hpq hE]
-  by_cases horient : o p.1 q.1 <;>
-    simp [edgeUnitaryWithAxis, sortedPointEdge, hsorted, horient]
+  by_cases horient : o p.1 q.1
+  · rw [if_pos horient]
+    unfold edgeUnitaryWithAxis
+    rw [if_neg hsorted']
+    simp
+  · rw [if_neg horient]
+    unfold edgeUnitaryWithAxis
+    rw [if_neg hsorted']
+    simp
 
 /-- An off-graph pair has zero transport block. -/
 theorem pointBlockTransport_eq_zero_of_not_edge
@@ -116,13 +128,20 @@ theorem pointBlockTransport_trace_eq_of_fluxPair
     Matrix.trace (pointBlockTransport m θ ax₁ o p q) =
       Matrix.trace (pointBlockTransport m θ ax₂ o p q) := by
   have hsorted := sortedPointEdge_mem_of_fluxPair hpq hflux
+  have hsorted' :
+      (if p.1 ≤ q.1 then (p.1, q.1) else (q.1, p.1)) ∈ fluxEdges m := by
+    simpa [sortedPointEdge] using hsorted
   rw [pointBlockTransport_edge_rep m θ ax₁ o p q hpq hE,
       pointBlockTransport_edge_rep m θ ax₂ o p q hpq hE]
   by_cases horient : o p.1 q.1
-  · simp [horient, edgeUnitaryWithAxis, sortedPointEdge, hsorted,
-      trace_axisRotation]
-  · simp [horient, edgeUnitaryWithAxis, sortedPointEdge, hsorted,
-      Matrix.trace_conjTranspose, trace_axisRotation]
+  · rw [if_pos horient]
+    unfold edgeUnitaryWithAxis
+    rw [if_pos hsorted']
+    simp [trace_axisRotation]
+  · rw [if_neg horient]
+    unfold edgeUnitaryWithAxis
+    rw [if_pos hsorted']
+    simp [trace_axisRotation_conjTranspose]
 
 /--
 The holonomy trace around any triangle of the pinned gasket graph is
@@ -205,25 +224,24 @@ theorem pointBlockTransport_triangle_trace_eq
           m θ ax₁ ax₂ o r p hrp hE_rp hrpFlux
       · have hpqIdentity :=
           pointBlockTransport_eq_one_of_not_fluxPair
-            m θ ax₁ o p q hpq hE_pq hpqNoFlux
+            m θ ax₁ o p q hpq hE_pq hpqFlux
         have hqrIdentity :=
           pointBlockTransport_eq_one_of_not_fluxPair
-            m θ ax₁ o q r hqr hE_qr hqrNoFlux
+            m θ ax₁ o q r hqr hE_qr hqrFlux
         have hrpIdentity :=
           pointBlockTransport_eq_one_of_not_fluxPair
-            m θ ax₁ o r p hrp hE_rp hrpNoFlux
+            m θ ax₁ o r p hrp hE_rp hrpFlux
         have hpqIdentity' :=
           pointBlockTransport_eq_one_of_not_fluxPair
-            m θ ax₂ o p q hpq hE_pq hpqNoFlux
+            m θ ax₂ o p q hpq hE_pq hpqFlux
         have hqrIdentity' :=
           pointBlockTransport_eq_one_of_not_fluxPair
-            m θ ax₂ o q r hqr hE_qr hqrNoFlux
+            m θ ax₂ o q r hqr hE_qr hqrFlux
         have hrpIdentity' :=
           pointBlockTransport_eq_one_of_not_fluxPair
-            m θ ax₂ o r p hrp hE_rp hrpNoFlux
+            m θ ax₂ o r p hrp hE_rp hrpFlux
         rw [hpqIdentity, hqrIdentity, hrpIdentity,
             hpqIdentity', hqrIdentity', hrpIdentity']
-        simp
 
 /-- The cube of a block matrix flattens to the cube of its flattened matrix. -/
 theorem flattenBlocks_cube
