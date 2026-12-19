@@ -20,7 +20,7 @@ The recurrence is proved for every k from the level m₁(k) = min{m : 2^m > 2⌊
 
 ## 2. Closed forms
 
-For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. `computational/exact_defect_polynomials.py` computes it exactly for m ≤ 5: the traces are evaluated at rational points of the unit circle with integer arithmetic modulo several primes, reconstructed by the Chinese remainder theorem, and the polynomial is solved for over the rationals from more points than unknowns. `computational/certify_closed_forms.py` then checks, for k = 4, …, 12, the sharp starting level m₀(k), the constant C_k and the limit I_k. Constancy of Δ_k(m + 1) − 3Δ_k(m) for m ≥ 4 is Theorem 4 of LEVEL_RECURRENCE.md (m₁(k) ≤ 4 for k ≤ 15), and Lemma 1 gives the limit.
+For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. `computational/exact_defect_polynomials.py` computes it exactly for m ≤ 5: the traces are evaluated at rational points of the unit circle with integer arithmetic modulo several primes, reconstructed by the Chinese remainder theorem, and the polynomial is solved for over the rationals from more points than unknowns. `computational/certify_closed_forms.py` then checks, for k = 4, …, 15, the sharp starting level m₀(k), the constant C_k and the limit I_k. Constancy of Δ_k(m + 1) − 3Δ_k(m) for m ≥ 4 is Theorem 4 of LEVEL_RECURRENCE.md (m₁(k) ≤ 4 for k ≤ 15, which is why the range ends at 15), and Lemma 1 gives the limit.
 
 ```math
 \begin{aligned}
@@ -47,6 +47,9 @@ k   m0   C_k(theta)
 10  2    80 s^2 (4cs^3 + 24cs^2 - 3274cs + 137960c + 8s^4 - 40s^3 + 4137s^2 + 61592s - 9353)
 11  3    88 s^2 (-4cs^4 + 112cs^3 - 424cs^2 - 38536cs + 1331860c + 8s^5 + 288s^4 - 358s^3 + 73376s^2 + 377955s - 713180)
 12  3    64 s^2 (-6cs^5 - 240cs^4 + 2478cs^3 - 32658cs^2 - 573726cs + 18545742c + 6s^6 + 456s^5 + 8840s^4 - 294s^3 + 1594803s^2 + 3259506s - 14770716)
+13  3    208 s^2 (-80cs^5 - 1890cs^4 + 7536cs^3 - 255148c s^2 - 1681850cs + 55846019c + 96s^6 + 3260s^5 + 44176s^4 + 26018s^3 + 6764368 s^2 + 5789609s - 52603255)
+14  3    112 s^2 (-3688cs^5 - 67616cs^4 + 49208cs^3 - 8996664c s^2 - 26913700cs + 988888628c + 4928s^6 + 102976s^5 + 1053016s^4 + 1123248s^3 + 157408853 s^2 + 55132196s - 1009148330)
+15  3    -80 s^2 (48cs^6 + 95184cs^5 + 1493892cs^4 + 1909704cs^3 + 202012203c s^2 + 297835476cs - 12929410047c + 244s^7 - 136512s^6 - 1978746s^5 - 15108600s^4 - 25111821s^3 - 2575008288 s^2 - 312998199s + 13702540320)
 
 k   I_k(theta)
 4   -16 s^2 / 9
@@ -58,6 +61,9 @@ k   I_k(theta)
 10  -80 s^2 (5cs^3 + 756cs^2 + 1818cs - 417888c + 8s^4 - 36s^3 - 19150s^2 - 6222s + 1184372) / 27
 11  -44 s^2 (-4cs^4 + 400cs^3 + 32458cs^2 + 53280cs - 7541825c + 8s^5 + 640s^4 - 1320s^3 - 564320s^2 - 142270s + 18014272) / 27
 12  32 s^2 (6cs^5 + 264cs^4 - 13488cs^3 - 811668cs^2 - 1003467cs + 98845890c + 6s^6 - 528s^5 - 23772s^4 + 23760s^3 + 10705366s^2 + 2223804s - 204009288) / 27
+13  104 s^2 (288cs^5 + 7914cs^4 - 225024cs^3 - 11596472c s^2 - 11366928cs + 842966682c + 288s^6 - 13320s^5 - 465216s^4 + 182200s^3 + 122309664 s^2 + 21753601s - 1536316800) / 81
+14  56 s^2 (16400cs^5 + 383760cs^4 - 6207874cs^3 - 298227904c s^2 - 239401906cs + 14112702864c + 16744s^6 - 506688s^5 - 15635532s^4 + 498368s^3 + 2600940620 s^2 + 407007848s - 23147940617) / 81
+15  20 s^2 (-680cs^6 + 359296cs^5 + 7875172cs^4 - 74798192cs^3 - 3550281152c s^2 - 2388683504cs + 116443093385c + 976s^7 + 378560s^6 - 8064752s^5 - 234856608s^4 - 41800560s^3 + 26226010272 s^2 + 3686294947s - 174767737336) / 27
 ```
 
 The forms for k = 4, …, 8 were first reconstructed from numerical fits; the exact computation confirms them term by term. The level behaviour is Δ_k(m) = A_k·3^m − C_k/2 for m ≥ m₀(k), with I_k = A_k/3.
@@ -67,7 +73,7 @@ The forms for k = 4, …, 8 were first reconstructed from numerical fits; the ex
 | k | Status |
 |---|---|
 | 4 | Imported theorem (Lean-checked upstream); also confirmed by the exact computation. |
-| 5, …, 12 | Exact: finite exact computation together with Theorem 4 and Lemma 1. The recurrences of k = 6, 8, 10, 12 are also results of the upstream repositories within the ranges stated there. |
+| 5, …, 15 | Exact: finite exact computation together with Theorem 4 and Lemma 1. The recurrences of k = 6, 8, 10, 12 are also results of the upstream repositories within the ranges stated there. |
 
 The exact computation is a finite certificate, not a derivation: it does not explain why the coefficients are what they are.
 
@@ -86,7 +92,7 @@ For μ above the norm bound, the series of Proposition 4.1 converges uniformly i
 =\sum_{k\ge4}\frac{(-1)^{k+1}}{k\,\mu^{k}}\,I_k(\theta),
 ```
 
-provided each I_k exists. With the closed forms above, the first nine terms (k = 4, …, 12) are known exactly. All higher terms are open.
+provided each I_k exists. With the closed forms above, the first twelve terms (k = 4, …, 15) are known exactly. All higher terms are open.
 
 ## 5. What remains
 
