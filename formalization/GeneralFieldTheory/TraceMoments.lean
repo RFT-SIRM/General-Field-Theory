@@ -1,5 +1,8 @@
 import Mathlib.Data.Matrix.Basic
+import Mathlib.Data.Complex.Basic
 import Mathlib.LinearAlgebra.Matrix.Trace
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Data.Fintype.Basic
 
 namespace GeneralFieldTheory
 
@@ -74,7 +77,8 @@ theorem blockConnection_secondMoment_eq
     by_cases hvw : v = w
     · subst w
       simp [blockConnection]
-    · simp [blockConnection, hvw, hvw.symm, hreverse v w hvw]
+    · simp only [blockConnection, if_neg hvw, if_neg (Ne.symm hvw), neg_mul_neg]
+      exact hreverse v w hvw
   unfold blockTrace
   apply Finset.sum_congr rfl
   intro v hv
