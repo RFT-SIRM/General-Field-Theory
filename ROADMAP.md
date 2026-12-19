@@ -49,11 +49,11 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 - Concrete first- and second-trace equality for the pinned non-commuting SU(2) gasket operator and its commuting control.
 - Acceptance: the complete `GeneralFieldTheory` Lean target builds with Lean 4.33.1 and pinned dependencies. This stage is complete at the current code commit; both CI workflows passed there.
 
-### F1 — third moment and Statement T (open)
+### F1 — third moment (completed for the Lean graph model)
 
-- Formalize the graph-independent reduction of the third trace defect to triangle holonomies.
-- Formalize the gasket triangle/flux-placement statement for the exact pinned graph builder and derive the vanishing of the third defect.
-- Keep the geometric graph model and the Python-builder correspondence explicit; do not treat finite tests as a proof for all levels.
+- Done: the graph-independent reduction of the third trace defect to triangle holonomies (`ThirdMoments.lean`).
+- Done: no triangle of the pinned Lean gasket graph contains two flux edges (`GasketTriangleGeometry.lean`), and the third defect of the concrete operators vanishes for every level and angle (`ConcreteThirdMoment.lean`).
+- Still open inside F1: the existence part of Statement T (exactly one flux edge per triangle), which Δ_3 = 0 does not need, and the formal correspondence between the Lean graph model and the Python builder. Keep this correspondence explicit; finite tests are not a proof for all levels.
 
 ### F2 — level recurrence (open)
 

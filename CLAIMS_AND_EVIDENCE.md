@@ -19,7 +19,9 @@
 | H is positive semidefinite | EXACT | Unitary edge matrices, degree matrix as D |
 | Δ_1 = Δ_2 = 0 for finite block connections with common diagonal and unitary reverse-edge transports | LEAN-CHECKED (local) | `UnitaryMoments.first_two_moment_defects_eq_zero`; symmetric adjacency, reverse transports are adjoints, off-edge blocks vanish, and edge transports are unitary |
 | First and second trace defects of the concrete `HC` and `HCprime` operators vanish for every level and angle | LEAN-CHECKED (local) | `ConcreteMoments.connectionOperatorWithAxis_first_trace_eq` and `connectionOperatorWithAxis_second_trace_eq`; graph/operator definitions are imported from pinned Evgeny-Theorem sources |
-| Δ_3 reduces to the holonomy traces of triangles | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b) |
+| Δ_3 reduces to the holonomy traces of triangles | EXACT | LOW_ORDER_DEFECTS.md, Theorem 1(b); the block-matrix version is LEAN-CHECKED (local) in `ThirdMoments.blockConnection_thirdMoment_eq_of_reverseProducts_and_triangleHolonomies` |
+| No triangle of the gasket graph contains two flux edges | LEAN-CHECKED (local) | `GasketTriangleGeometry.no_two_flux_pairs_in_triangle`; graph and flux edges (`EdgeB`, `fluxEdges`) from the pinned Evgeny-Theorem Lean sources; weaker than Statement T, which also asserts that one flux edge exists |
+| The third trace defect of the concrete `HC` and `HCprime` operators vanishes for every level and angle | LEAN-CHECKED (local) | `ConcreteThirdMoment.concreteThirdMomentDefect_eq_zero`; same Lean graph model; the identification of this model with the Python builder `sg_graph.py` is checked by tests (m ≤ 6), not proved in Lean |
 | Statement T: every triangle of the gasket graph contains exactly one flux edge | EXACT | LOW_ORDER_DEFECTS.md, Theorem 3; flux placement as in sg_graph.py of the pinned Evgeny-Theorem; also checked for m ≤ 6 |
 | Δ_3 = 0 on the gasket for every level | EXACT | Theorem 1(b), Corollary 2 and Theorem 3; same flux placement |
 | Large-μ expansion of the effective action difference | EXACT | Standard series; convergence for μ above the norm |
