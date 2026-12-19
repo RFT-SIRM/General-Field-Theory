@@ -8,17 +8,17 @@ open Matrix
 /-!
 # Connection-independent first and second block moments
 
-The statements in this file are for a finite graph with a fixed internal
-finite-dimensional space. The diagonal degree blocks are common to both
-connections. The only connection-dependent data are the off-diagonal
-transport blocks.
+The statements in this file concern a finite graph with a fixed
+finite-dimensional internal space. Both operators have the same diagonal
+degree blocks. The connection enters only through off-diagonal transport
+blocks.
 
-The second-moment theorem isolates the exact local identity needed in the
-gasket model: for each pair of distinct vertices, the product of the
-forward and reverse transport blocks is independent of the connection.
-For SU(2) edge transports this product is the identity on an edge and zero
-off the graph. The geometric specialization to the pinned gasket is a
-separate theorem and is not assumed here.
+The second-moment theorem isolates the local identity needed in the gasket
+model: for each pair of distinct vertices, the product of the forward and
+reverse transport blocks is independent of the connection. For unitary
+SU(2) edge transports, this product is the identity on an edge and zero
+off the graph. The geometric specialization to the pinned gasket remains
+a separate result.
 -/
 
 variable {V S : Type*}
@@ -37,16 +37,14 @@ def blockConnection
       - transport v w
 
 /--
-Trace over the graph vertices and the internal indices.
-This is the ordinary trace of the corresponding flattened operator on
-V × S; equivalently, it is the outer sum of the traces of the diagonal
-internal blocks.
+Trace over the graph vertices and internal indices. This is the sum of
+the traces of the diagonal internal blocks.
 -/
 noncomputable def blockTrace
     (M : Matrix V V (Matrix S S ℂ)) : ℂ :=
   ∑ v : V, Matrix.trace (M v v)
 
-/-- First block moment: the trace depends only on the common diagonal blocks. -/
+/-- The first block moment depends only on the common diagonal blocks. -/
 theorem blockConnection_firstMoment_eq
     (degree : V → ℂ)
     (U W : V → V → Matrix S S ℂ) :
@@ -58,8 +56,9 @@ theorem blockConnection_firstMoment_eq
   simp [blockConnection]
 
 /--
-Second block moment is independent of the connection whenever every
-forward/reverse block product agrees. Diagonal blocks are held fixed.
+The second block moment is independent of the connection whenever all
+forward/reverse block products agree. The diagonal blocks are already
+common by definition.
 -/
 theorem blockConnection_secondMoment_eq
     (degree : V → ℂ)
@@ -91,18 +90,16 @@ theorem blockConnection_secondMoment_eq
   exact hblock v w
 
 /--
-A convenient sufficient condition for the reverse-block hypothesis:
-both connections have the same edge relation, and the product of a
-transport with its reverse is the identity precisely on edges.
+If both connections have identical reverse-edge products, their second
+moments agree. In a graph connection the reverse-edge product is the
+identity for adjacent vertices and zero for non-edges.
 -/
-theorem blockConnection_secondMoment_eq_of_adjacency
+theorem blockConnection_secondMoment_eq_of_common_edge_products
     (degree : V → ℂ)
-    (adj : V → V → Prop)
     (U W : V → V → Matrix S S ℂ)
-    (hU : ∀ v w, v ≠ w →
-      U v w * U w v = if adj v w then 1 else 0)
-    (hW : ∀ v w, v ≠ w →
-      W v w * W w v = if adj v w then 1 else 0) :
+    (edgeProduct : V → V → Matrix S S ℂ)
+    (hU : ∀ v w, v ≠ w → U v w * U w v = edgeProduct v w)
+    (hW : ∀ v w, v ≠ w → W v w * W w v = edgeProduct v w) :
     blockTrace (blockConnection degree U * blockConnection degree U) =
       blockTrace (blockConnection degree W * blockConnection degree W) := by
   apply blockConnection_secondMoment_eq
