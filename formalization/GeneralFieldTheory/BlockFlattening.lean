@@ -22,11 +22,9 @@ theorem flattenBlocks_mul
     (A B : Matrix V V (Matrix S S ℂ)) :
     flattenBlocks (A * B) = flattenBlocks A * flattenBlocks B := by
   classical
-  ext a b
-  rcases a with ⟨v, i⟩
-  rcases b with ⟨w, j⟩
-  simp [flattenBlocks, Matrix.mul_apply, Fintype.sum_prod_type,
-    Finset.sum_comm, Finset.sum_left_comm, Finset.sum_assoc]
+  ext ⟨v, i⟩ ⟨w, j⟩
+  simp only [flattenBlocks, Matrix.mul_apply, Matrix.sum_apply,
+    Finset.sum_apply, Fintype.sum_prod_type]
 
 /-- The ordinary trace of the flattened matrix is the block trace. -/
 theorem trace_flattenBlocks_eq_blockTrace
@@ -44,10 +42,11 @@ theorem flattenBlocks_pow
     flattenBlocks (M ^ n) = (flattenBlocks M) ^ n := by
   induction n with
   | zero =>
-      ext a b
-      rcases a with ⟨v, i⟩
-      rcases b with ⟨w, j⟩
-      simp [flattenBlocks, Matrix.one_apply, Prod.ext_iff]
+      ext ⟨v, i⟩ ⟨w, j⟩
+      by_cases hvw : v = w
+      · subst w
+        simp [flattenBlocks, Matrix.one_apply]
+      · simp [flattenBlocks, Matrix.one_apply, hvw]
   | succ n ih =>
       rw [pow_succ, flattenBlocks_mul, ih, pow_succ]
 
@@ -70,6 +69,6 @@ theorem flattened_secondMoment_eq
       Matrix.trace ((flattenBlocks (blockConnection degree W)) ^ 2) := by
   rw [← flattenBlocks_pow, ← flattenBlocks_pow]
   rw [trace_flattenBlocks_eq_blockTrace, trace_flattenBlocks_eq_blockTrace]
-  exact blockConnection_secondMoment_eq degree U W hreverse
+  simpa only [pow_two] using blockConnection_secondMoment_eq degree U W hreverse
 
 end GeneralFieldTheory
