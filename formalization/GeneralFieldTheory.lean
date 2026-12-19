@@ -8,3 +8,4 @@ import GeneralFieldTheory.ThirdMoments
 import GeneralFieldTheory.ConcreteThirdMoment
 import GeneralFieldTheory.MatrixLocality
 import GeneralFieldTheory.BlockLocality
+import GeneralFieldTheory.GraphDistance
