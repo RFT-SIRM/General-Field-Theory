@@ -69,7 +69,7 @@ theorem connectionOperatorWithAxis_trace_square_eq_point
         (connectionOperatorWithAxis m θ ax * connectionOperatorWithAxis m θ ax) =
       Matrix.trace (pOp m θ ax * pOp m θ ax) := by
   rw [connOp_eq_submatrix m θ ax]
-  exact trace_square_reindex (eqPtC m) (pOp m θ ax)
+  exact (trace_square_reindex (eqPtC m) (pOp m θ ax)).symm
 
 /-- The concrete non-commuting and commuting operators have equal second traces. -/
 theorem connectionOperatorWithAxis_second_trace_eq
