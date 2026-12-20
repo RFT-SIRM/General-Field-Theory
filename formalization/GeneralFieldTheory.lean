@@ -17,3 +17,6 @@ import GeneralFieldTheory.CopyABall
 import GeneralFieldTheory.CopyB
 import GeneralFieldTheory.CopyC
 import GeneralFieldTheory.LevelRecurrence
+import GeneralFieldTheory.CornerDistance
+import GeneralFieldTheory.NearCorners
+import GeneralFieldTheory.CopyBExt
