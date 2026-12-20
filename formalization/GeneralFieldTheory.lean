@@ -22,3 +22,4 @@ import GeneralFieldTheory.NearCorners
 import GeneralFieldTheory.CopyBExt
 import GeneralFieldTheory.RecurrenceReduction
 import GeneralFieldTheory.GlueSplit
+import GeneralFieldTheory.ClosureLocality
