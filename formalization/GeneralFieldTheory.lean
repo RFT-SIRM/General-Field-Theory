@@ -25,3 +25,4 @@ import GeneralFieldTheory.GlueSplit
 import GeneralFieldTheory.ClosureLocality
 import GeneralFieldTheory.GlueAB
 import GeneralFieldTheory.GlueABClosure
+import GeneralFieldTheory.GlueABEntries
