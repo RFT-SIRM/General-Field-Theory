@@ -55,9 +55,10 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 - Done: no triangle of the pinned Lean gasket graph contains two flux edges (`GasketTriangleGeometry.lean`), and the third defect of the concrete operators vanishes for every level and angle (`ConcreteThirdMoment.lean`).
 - Still open inside F1: the existence part of Statement T (exactly one flux edge per triangle), which Δ_3 = 0 does not need, and the formal correspondence between the Lean graph model and the Python builder. Keep this correspondence explicit; finite tests are not a proof for all levels.
 
-### F2 — level recurrence (open)
+### F2 — level recurrence (step 1 completed, step 2 open)
 
-- Formalize the locality decomposition, the three-copy structure, corner-ball stabilization and the resulting recurrence `Δ_k(m + 1) = 3 Δ_k(m) + C_k(θ)` under the stated threshold.
+- Done: locality of diagonal blocks of matrix powers (`MatrixLocality`, `BlockLocality`, `TransferLocality`, `BallReach`), the decomposition of the concrete defect into local vertex contributions (`ConcreteLocalDefect`), the comparison with the three copies away from the glue points (`CopyA`, `CopyABall`, `CopyB`, `CopyC`) and the far/near identity for `Δ_k(m + 1) − 3 Δ_k(m)` (`LevelRecurrence`).
+- Open: stabilization of the near-corner sums for `m ≥ m₁(k)`, which yields `Δ_k(m + 1) = 3 Δ_k(m) + C_k(θ)` under the stated threshold.
 - Separate the theorem for all orders from finite-level computations of the constants and sharp starting levels.
 
 ### F3 — finite certificates and higher orders (open)
