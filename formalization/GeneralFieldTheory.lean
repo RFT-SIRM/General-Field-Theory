@@ -6,3 +6,14 @@ import GeneralFieldTheory.BlockFlattening
 import GeneralFieldTheory.ConcreteMoments
 import GeneralFieldTheory.ThirdMoments
 import GeneralFieldTheory.ConcreteThirdMoment
+import GeneralFieldTheory.MatrixLocality
+import GeneralFieldTheory.BlockLocality
+import GeneralFieldTheory.GraphDistance
+import GeneralFieldTheory.ConcreteLocalDefect
+import GeneralFieldTheory.TransferLocality
+import GeneralFieldTheory.BallReach
+import GeneralFieldTheory.CopyA
+import GeneralFieldTheory.CopyABall
+import GeneralFieldTheory.CopyB
+import GeneralFieldTheory.CopyC
+import GeneralFieldTheory.LevelRecurrence
