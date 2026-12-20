@@ -12,3 +12,4 @@ import GeneralFieldTheory.GraphDistance
 import GeneralFieldTheory.ConcreteLocalDefect
 import GeneralFieldTheory.TransferLocality
 import GeneralFieldTheory.BallReach
+import GeneralFieldTheory.CopyA
