@@ -87,15 +87,15 @@ theorem pow_row_eq_of_embedding
       rw [pow_succ, pow_succ, Matrix.mul_apply, Matrix.mul_apply]
       apply sum_eq_of_ball_embedding dV dW φ r hinj hsurj
       · intro w hw
-        show (M ^ a) x w * M w v = 0
+        change (M ^ a) x w * M w v = 0
         have hz := pow_row_eq_zero_of_lt dV x hxV hM a w (by omega)
         simp [hz]
       · intro w hw
-        show (N ^ a) (φ x) w * N w (φ v) = 0
+        change (N ^ a) (φ x) w * N w (φ v) = 0
         have hz := pow_row_eq_zero_of_lt dW (φ x) hxW hN a w (by omega)
         simp [hz]
       · intro w hw
-        show (M ^ a) x w * M w v =
+        change (M ^ a) x w * M w v =
           (N ^ a) (φ x) (φ w) * N (φ w) (φ v)
         rw [ih (by omega) w hw, hagree w v hw hv]
 
@@ -126,15 +126,15 @@ theorem pow_col_eq_of_embedding
       rw [pow_succ', pow_succ', Matrix.mul_apply, Matrix.mul_apply]
       apply sum_eq_of_ball_embedding dV dW φ r hinj hsurj
       · intro u hu
-        show M w u * (M ^ b) u x = 0
+        change M w u * (M ^ b) u x = 0
         have hz := pow_col_eq_zero_of_lt dV x hxV hM b u (by omega)
         simp [hz]
       · intro u hu
-        show N (φ w) u * (N ^ b) u (φ x) = 0
+        change N (φ w) u * (N ^ b) u (φ x) = 0
         have hz := pow_col_eq_zero_of_lt dW (φ x) hxW hN b u (by omega)
         simp [hz]
       · intro u hu
-        show M w u * (M ^ b) u x =
+        change M w u * (M ^ b) u x =
           N (φ w) (φ u) * (N ^ b) (φ u) (φ x)
         rw [hagree w u hw hu, ih (by omega) u hu]
 
@@ -164,15 +164,15 @@ theorem pow_diag_eq_of_embedding
   rw [hmulM, hmulN]
   apply sum_eq_of_ball_embedding dV dW φ r hinj hsurj
   · intro v hv
-    show (M ^ (k / 2)) x v * (M ^ (k - k / 2)) v x = 0
+    change (M ^ (k / 2)) x v * (M ^ (k - k / 2)) v x = 0
     have hz := pow_row_eq_zero_of_lt dV x hxV hM (k / 2) v (by omega)
     simp [hz]
   · intro w hw
-    show (N ^ (k / 2)) (φ x) w * (N ^ (k - k / 2)) w (φ x) = 0
+    change (N ^ (k / 2)) (φ x) w * (N ^ (k - k / 2)) w (φ x) = 0
     have hz := pow_row_eq_zero_of_lt dW (φ x) hxW hN (k / 2) w (by omega)
     simp [hz]
   · intro v hv
-    show (M ^ (k / 2)) x v * (M ^ (k - k / 2)) v x =
+    change (M ^ (k / 2)) x v * (M ^ (k - k / 2)) v x =
       (N ^ (k / 2)) (φ x) (φ v) * (N ^ (k - k / 2)) (φ v) (φ x)
     rw [pow_row_eq_of_embedding dV dW φ x hxV hxW hM hN r hinj hsurj hagree
         (k / 2) ha v hv,

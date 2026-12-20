@@ -11,3 +11,4 @@ import GeneralFieldTheory.BlockLocality
 import GeneralFieldTheory.GraphDistance
 import GeneralFieldTheory.ConcreteLocalDefect
 import GeneralFieldTheory.TransferLocality
+import GeneralFieldTheory.BallReach
