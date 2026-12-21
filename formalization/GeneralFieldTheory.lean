@@ -31,3 +31,5 @@ import GeneralFieldTheory.CopyCExt
 import GeneralFieldTheory.GlueAC
 import GeneralFieldTheory.GlueACClosure
 import GeneralFieldTheory.GlueACLocal
+import GeneralFieldTheory.FlipCompat
+import GeneralFieldTheory.GlueBC
