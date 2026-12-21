@@ -33,3 +33,5 @@ import GeneralFieldTheory.GlueACClosure
 import GeneralFieldTheory.GlueACLocal
 import GeneralFieldTheory.FlipCompat
 import GeneralFieldTheory.GlueBC
+import GeneralFieldTheory.GlueBCClosure
+import GeneralFieldTheory.GlueBCLocal
