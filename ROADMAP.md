@@ -53,7 +53,8 @@ Each phase has acceptance criteria. A phase is finished when all of them are met
 
 - Done: the graph-independent reduction of the third trace defect to triangle holonomies (`ThirdMoments.lean`).
 - Done: no triangle of the pinned Lean gasket graph contains two flux edges (`GasketTriangleGeometry.lean`), and the third defect of the concrete operators vanishes for every level and angle (`ConcreteThirdMoment.lean`).
-- Still open inside F1: the existence part of Statement T (exactly one flux edge per triangle), which Δ_3 = 0 does not need, and the formal correspondence between the Lean graph model and the Python builder. Keep this correspondence explicit; finite tests are not a proof for all levels.
+- Done: Statement T for the Lean graph model, every triangle contains exactly one flux edge (`StatementT.lean`).
+- Still open inside F1: the formal correspondence between the Lean graph model and the Python builder; it is cross-checked by exported data for the levels 1 to 5 (`computational/check_lean_model.py`) but not proved. Keep this correspondence explicit; finite tests are not a proof for all levels.
 
 ### F2 — level recurrence (completed for the Lean graph model)
 
