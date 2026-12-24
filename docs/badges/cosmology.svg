@@ -1,14 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="168" height="34" viewBox="0 0 168 34" role="img" aria-label="RFT: COSMOLOGY">
-  <defs>
-    <clipPath id="badge"><rect x="0.5" y="0.5" width="167" height="33" rx="4"/></clipPath>
-  </defs>
-  <g clip-path="url(#badge)">
-    <rect width="168" height="34" fill="#65549B"/>
-    <rect width="42" height="34" fill="#13213B"/>
-    <path d="M42 0V34" stroke="#FFFFFF" stroke-opacity=".17" stroke-width="1"/>
-    <path d="M0 1H168" stroke="#FFFFFF" stroke-opacity=".10" stroke-width="1"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="168" height="28" viewBox="0 0 168 28" role="img" aria-label="RFT: COSMOLOGY">
+  <g shape-rendering="crispEdges">
+    <rect width="53" height="28" fill="#13213B"/>
+    <rect x="53" width="115" height="28" fill="#65549B"/>
   </g>
-  <rect x=".5" y=".5" width="167" height="33" rx="4" fill="none" stroke="#65549B" stroke-opacity=".9" stroke-width="1"/>
-  <text x="21" y="21.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="8.2" font-weight="700" letter-spacing=".65" fill="#D8E4F3">RFT</text>
-  <text x="51" y="21.6" font-family="Arial,Helvetica,sans-serif" font-size="10.2" font-weight="700" letter-spacing=".25" fill="#FFFFFF">COSMOLOGY</text>
+  <g fill="#FFFFFF" text-anchor="middle" font-family="DejaVu Sans,Verdana,Geneva,sans-serif" font-size="10">
+    <text x="26.5" y="17.5" letter-spacing=".3">RFT</text>
+    <text x="110.5" y="17.5" font-size="10.2" font-weight="700" letter-spacing=".1">COSMOLOGY</text>
+  </g>
 </svg>
