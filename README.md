@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="docs/badges/lean-status.svg" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="docs/badges/audit-status.svg" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="docs/badges/arithion-status.svg" width="168" height="34" alt="ARITHION certificate verification status"></a>
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/lean-status.svg" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/audit-status.svg" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/arithion-status.svg" width="168" height="34" alt="ARITHION certificate verification status"></a>
 </p>
 
 <p align="center">
@@ -151,7 +151,6 @@ Citation metadata for the repository version is maintained in [CITATION.cff](CIT
 | Work | General Field Theory, dissertation version 1.1, software release [v1.1.0](https://github.com/RFT-SIRM/General-Field-Theory/releases/tag/v1.1.0) |
 | Programme | RFT-SIRM |
 | ORCID | [0009-0007-8052-390X](https://orcid.org/0009-0007-8052-390X) |
-| Repository | [RFT-SIRM/General-Field-Theory](https://github.com/RFT-SIRM/General-Field-Theory) |
 | Verification | Lean 4.33.1 (local statements, see the claim ledger); ARITHION v0.2.1 (certificates) |
 | License | Apache-2.0 |
 | Citation | [CITATION.cff](CITATION.cff) |
