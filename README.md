@@ -119,7 +119,7 @@ Citation metadata for the repository version is maintained in [CITATION.cff](CIT
 | Work | General Field Theory, dissertation version 1.1, software release [v1.1.0](https://github.com/RFT-SIRM/General-Field-Theory/releases/tag/v1.1.0) |
 | Programme | RFT-SIRM |
 | ORCID | [0009-0007-8052-390X](https://orcid.org/0009-0007-8052-390X) |
-| Repository | https://github.com/RFT-SIRM/General-Field-Theory |
+| Repository | [RFT-SIRM/General-Field-Theory](https://github.com/RFT-SIRM/General-Field-Theory) |
 | Verification | Lean 4.33.1 (local statements, see the claim ledger); ARITHION v0.2.1 (certificates) |
 | License | Apache-2.0 |
 | Citation | [CITATION.cff](CITATION.cff) |
