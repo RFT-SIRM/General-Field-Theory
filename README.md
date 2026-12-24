@@ -2,7 +2,9 @@
 
 ![Sierpinski gasket with one rotating edge in every small triangle](docs/gasket.svg)
 
-**[Open the interactive page](https://rft-sirm.github.io/General-Field-Theory/)**: change the level and the angle and watch the defects.
+**Interactive explorer:** [page source](docs/index.html) and [build script](scripts/build_site.py). The public GitHub Pages deployment is not enabled yet.
+
+**[Version 1.1.0 release notes](https://github.com/RFT-SIRM/General-Field-Theory/releases/tag/v1.1.0)** — complete mathematical description, rendered formulas, verification boundaries and reproduction commands.
 
 ## In plain words
 
@@ -114,7 +116,7 @@ Citation metadata for the repository version is maintained in [CITATION.cff](CIT
 
 | | |
 |---|---|
-| Work | General Field Theory, dissertation version 1.1, release 1.1.1 |
+| Work | General Field Theory, dissertation version 1.1, software release [v1.1.0](https://github.com/RFT-SIRM/General-Field-Theory/releases/tag/v1.1.0) |
 | Programme | RFT-SIRM |
 | ORCID | [0009-0007-8052-390X](https://orcid.org/0009-0007-8052-390X) |
 | Repository | https://github.com/RFT-SIRM/General-Field-Theory |
