@@ -1,5 +1,19 @@
 # General Field Theory
 
+[![Latest release](https://img.shields.io/github/v/release/RFT-SIRM/General-Field-Theory?display_name=tag&style=flat-square&color=315a7d)](https://github.com/RFT-SIRM/General-Field-Theory/releases/latest)
+[![Concept DOI](https://img.shields.io/badge/Concept%20DOI-10.5281%2Fzenodo.25588996-2a7185?style=flat-square)](https://doi.org/10.5281/zenodo.25588996)
+[![Apache-2.0 license](https://img.shields.io/github/license/RFT-SIRM/General-Field-Theory?style=flat-square&color=477a56)](https://github.com/RFT-SIRM/General-Field-Theory/blob/main/LICENSE)
+
+[![Lean formalization](https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml/badge.svg?branch=main&label=Lean%20formalization)](https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml)
+[![Documentation and numerical audit](https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml/badge.svg?branch=main&label=Docs%20%26%20numerical%20audit)](https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml)
+[![ARITHION certificate verification](https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml/badge.svg?branch=main&label=ARITHION%20verification)](https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml)
+
+[![H4 theorem · Evgeny-Theorem](https://img.shields.io/badge/H4%20THEOREM-Evgeny--Theorem-315a7d?style=flat-square)](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/main/THEOREM.md)
+[![Spectral limit · Phi-Genesis](https://img.shields.io/badge/SPECTRAL%20LIMIT-Phi--Genesis-207a78?style=flat-square)](https://github.com/RFT-SIRM/Phi-Genesis/blob/main/docs/spectral-limit.md)
+[![Cosmology · RFT-Cosmology-Genesis](https://img.shields.io/badge/COSMOLOGY-RFT--Cosmology--Genesis-6555a5?style=flat-square)](https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/main/RESEARCH_STATUS.md)
+[![Typed language · ARITHION](https://img.shields.io/badge/TYPED%20LANGUAGE-ARITHION-a45d2a?style=flat-square)](https://github.com/RFT-SIRM/ARITHION)
+[![Research synthesis · Evidence ledger](https://img.shields.io/badge/RESEARCH%20SYNTHESIS-Evidence%20ledger-526170?style=flat-square)](https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything/blob/main/CURRENT_EVIDENCE.md)
+
 ![Sierpinski gasket with one rotating edge in every small triangle](docs/gasket.svg)
 
 **Interactive explorer:** [page source](docs/index.html) and [build script](scripts/build_site.py). The public GitHub Pages deployment is not enabled yet.
