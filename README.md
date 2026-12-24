@@ -1,29 +1,16 @@
 <h1 align="center">General Field Theory</h1>
 
 <p align="center">
-  <sub>RFT-SIRM / RESEARCH CONSTELLATION / EVIDENCE · THEORY · COMPUTATION</sub>
+  <sub>RFT-SIRM / FINITE-GRAPH FIELD MODEL / THEORY · COMPUTATION · VERIFICATION</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/Evgeny-Theorem/blob/main/THEOREM.md"><img src="docs/badges/theorem.svg" width="151" height="31" alt="Evgeny Theorem: origin invariant"></a>
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/DISSERTATION.md"><img src="docs/badges/general-field-theory.svg" width="168" height="34" alt="General Field Theory central finite-graph model"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/Phi-Genesis/blob/main/docs/spectral-limit.md"><img src="docs/badges/phi-genesis.svg" width="151" height="31" alt="Phi-Genesis spectral limit"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/main/RESEARCH_STATUS.md"><img src="docs/badges/cosmology.svg" width="151" height="31" alt="RFT Cosmology Genesis research status"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"><img src="docs/badges/qpu-sierpinski.svg" width="151" height="31" alt="RFT QPU Sierpinski architecture"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything"><img src="docs/badges/synthesis.svg" width="151" height="31" alt="Evgeny's Theory of Everything research synthesis"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/RFT-Riemann-Hypothesis"><img src="docs/badges/riemann-research.svg" width="151" height="31" alt="RFT-SIRM Riemann Hypothesis research"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/DISSERTATION.md"><img src="docs/badges/general-field-theory.svg" width="151" height="31" alt="General Field Theory dissertation and model"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/SIRM-Financial-Infrastructure"><img src="docs/badges/sirm-financial.svg" width="151" height="31" alt="SIRM financial infrastructure formal state model"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/ARITHION"><img src="docs/badges/arithion.svg" width="151" height="31" alt="ARITHION typed language and exact computing core"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/UltraCore-RFT"><img src="docs/badges/ultracore.svg" width="151" height="31" alt="UltraCore RFT research and evidence portal"></a>
+  <a href="https://github.com/RFT-SIRM/Evgeny-Theorem/blob/7763e6101351876400d062036f69cc4bc56f0a07/THEOREM.md"><img src="docs/badges/theorem.svg" width="168" height="34" alt="Imported exact fourth-moment theorem"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/ARITHION/tree/57f6454d4caecd32f795beae703561c881d8bdf8"><img src="docs/badges/arithion.svg" width="168" height="34" alt="Pinned ARITHION exact-certificate verification tool"></a>
 </p>
 
 <p align="center">
