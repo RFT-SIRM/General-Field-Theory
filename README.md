@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://img.shields.io/github/actions/workflow/status/RFT-SIRM/General-Field-Theory/lean-formalization.yml?branch=main&amp;label=LEAN&amp;style=for-the-badge&amp;color=28648F&amp;labelColor=13213B" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://img.shields.io/github/actions/workflow/status/RFT-SIRM/General-Field-Theory/documentation-integrity.yml?branch=main&amp;label=AUDIT&amp;style=for-the-badge&amp;color=247B73&amp;labelColor=13213B" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://img.shields.io/github/actions/workflow/status/RFT-SIRM/General-Field-Theory/arithion-verification.yml?branch=main&amp;label=ARITH&amp;style=for-the-badge&amp;color=65519A&amp;labelColor=13213B" width="168" height="34" alt="ARITHION certificate verification status"></a>
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="docs/badges/lean-status.svg" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="docs/badges/audit-status.svg" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="docs/badges/arithion-status.svg" width="168" height="34" alt="ARITHION certificate verification status"></a>
 </p>
 
 <p align="center">
