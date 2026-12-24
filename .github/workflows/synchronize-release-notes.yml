@@ -6,6 +6,7 @@ on:
       - main
     paths:
       - "docs/releases/*.md"
+      - ".github/workflows/synchronize-release-notes.yml"
 
 permissions:
   contents: write
@@ -18,27 +19,21 @@ jobs:
       - name: Update each matching GitHub Release
         shell: bash
         env:
-          GH_TOKEN: \${{ github.token }}
-          GH_REPO: \${{ github.repository }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
           shopt -s nullglob
           files=(docs/releases/*.md)
-          if (("\${#files[@]}" == 0)); then
+          if (( ${#files[@]} == 0 )); then
             echo "No versioned release notes found."
             exit 0
           fi
 
-          for file in "\${files[@]}"; do
-            tag="\${file##*/}"
-            tag="\${tag%.md}"
-            if gh release view "$tag" --repo "$GH_REPO" >/dev/null 2>&1; then
-              gh release edit "$tag" \\
-                --repo "$GH_REPO" \\
-                --title "General Field Theory $tag" \\
-                --notes-file "$file"
-              echo "Synchronized $file to release $tag."
-            else
-              echo "No published release for $tag; skipped."
-            fi
+          for file in "${files[@]}"; do
+            tag="${file##*/}"
+            tag="${tag%.md}"
+            gh release view "$tag" --repo "$GH_REPO" >/dev/null
+            gh release edit "$tag" --repo "$GH_REPO" --title "General Field Theory $tag" --notes-file "$file"
+            echo "Synchronized $file to release $tag."
           done
