@@ -1,31 +1,38 @@
 <h1 align="center">General Field Theory</h1>
 
-<div align="center">
-
-<p>
-  <a href="https://github.com/RFT-SIRM/ARITHION"><img src="docs/badges/arithion.svg" width="220" height="44" alt="ARITHION typed language and exact computing core"></a>
+<p align="center">
+  <sub>RFT-SIRM / RESEARCH CONSTELLATION / EVIDENCE · THEORY · COMPUTATION</sub>
 </p>
 
-<p>
-  <a href="https://doi.org/10.5281/zenodo.25588996"><img src="docs/badges/concept-doi.svg" width="168" height="34" alt="Concept DOI"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/LICENSE"><img src="docs/badges/license.svg" width="168" height="34" alt="Apache 2.0 license"></a>
-</p>
-
-<p>
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml/badge.svg?branch=main&amp;label=LEAN" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml/badge.svg?branch=main&amp;label=AUDIT" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml/badge.svg?branch=main&amp;label=ARITH" width="168" height="34" alt="ARITHION certificate verification status"></a>
-</p>
-
-<p>
-  <a href="https://github.com/RFT-SIRM/Evgeny-Theorem/blob/main/THEOREM.md"><img src="docs/badges/theorem.svg" width="168" height="34" alt="Evgeny's H4 theorem"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/Phi-Genesis/blob/main/docs/spectral-limit.md"><img src="docs/badges/phi-genesis.svg" width="168" height="34" alt="Phi-Genesis spectral limit"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/main/RESEARCH_STATUS.md"><img src="docs/badges/cosmology.svg" width="168" height="34" alt="RFT Cosmology Genesis research status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"><img src="docs/badges/qpu-sierpinski.svg" width="168" height="34" alt="RFT QPU Sierpinski qubit and spinor network project"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything/blob/main/CURRENT_EVIDENCE.md"><img src="docs/badges/synthesis.svg" width="168" height="34" alt="RFT-SIRM research evidence ledger"></a>
-</p>
-
-</div>
+<table align="center" border="0" cellpadding="4" cellspacing="10">
+  <tbody>
+    <tr>
+      <td>&nbsp;</td>
+      <td align="center" bgcolor="#FFB45E"><a href="https://github.com/RFT-SIRM/ARITHION"><img src="docs/badges/arithion.svg" width="168" height="34" alt="ARITHION typed language and exact computing core"></a></td>
+      <td>&nbsp;</td>
+    </tr>
+    <tr>
+      <td align="center" bgcolor="#51D5E8"><a href="https://doi.org/10.5281/zenodo.25588996"><img src="docs/badges/concept-doi.svg" width="168" height="34" alt="Concept DOI"></a></td>
+      <td>&nbsp;</td>
+      <td align="center" bgcolor="#8DD68F"><a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/LICENSE"><img src="docs/badges/license.svg" width="168" height="34" alt="Apache 2.0 license"></a></td>
+    </tr>
+    <tr>
+      <td align="center" bgcolor="#68B7FF"><a href="https://github.com/RFT-SIRM/Evgeny-Theorem/blob/main/THEOREM.md"><img src="docs/badges/theorem.svg" width="168" height="34" alt="Evgeny's H4 theorem"></a></td>
+      <td align="center" bgcolor="#4ED7C6"><a href="https://github.com/RFT-SIRM/Phi-Genesis/blob/main/docs/spectral-limit.md"><img src="docs/badges/phi-genesis.svg" width="168" height="34" alt="Phi-Genesis spectral limit"></a></td>
+      <td align="center" bgcolor="#B89CFF"><a href="https://github.com/RFT-SIRM/RFT-Cosmology-Genesis/blob/main/RESEARCH_STATUS.md"><img src="docs/badges/cosmology.svg" width="168" height="34" alt="RFT Cosmology Genesis research status"></a></td>
+    </tr>
+    <tr>
+      <td align="center" bgcolor="#37BE9B"><a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml/badge.svg?branch=main&amp;label=LEAN" width="168" height="34" alt="Lean formalization status"></a></td>
+      <td align="center" bgcolor="#4A9FDE"><a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml/badge.svg?branch=main&amp;label=AUDIT" width="168" height="34" alt="Documentation and numerical audit status"></a></td>
+      <td align="center" bgcolor="#A97EE7"><a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml/badge.svg?branch=main&amp;label=ARITH" width="168" height="34" alt="ARITHION certificate verification status"></a></td>
+    </tr>
+    <tr>
+      <td align="center" bgcolor="#C476DC"><a href="https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"><img src="docs/badges/qpu-sierpinski.svg" width="168" height="34" alt="RFT QPU Sierpinski qubit and spinor network project"></a></td>
+      <td>&nbsp;</td>
+      <td align="center" bgcolor="#8097B5"><a href="https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything/blob/main/CURRENT_EVIDENCE.md"><img src="docs/badges/synthesis.svg" width="168" height="34" alt="RFT-SIRM research evidence ledger"></a></td>
+    </tr>
+  </tbody>
+</table>
 
 <p align="center">
   <img src="docs/gasket.svg" width="620" alt="Sierpinski gasket with one rotating edge in every small triangle">
