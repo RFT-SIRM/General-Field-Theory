@@ -4,8 +4,8 @@
 
 **Author:** Evgeny Zaprudnov  
 **Research group:** RFT-SIRM  
-**Version:** 1.0  
-**Date:** 19 December 2026
+**Version:** 1.1  
+**Date:** 24 December 2026
 
 ## Abstract
 
@@ -129,7 +129,7 @@ The sharp starting levels jump at k = 6, 11 and 19. A pattern m₀(k) = ⌈k/5�
 - Nothing is proved for μ below the norm bound, where the series diverges.
 - The refinement index m is a graph index, not a time. No physical meaning is attached to it, and no continuum limit, gravity or Standard Model content is claimed.
 - No bridge between the SU(2) operators and the signed-flux operators of Phi-Genesis is claimed.
-- Local Lean coverage is limited to the generic first-, second- and third-block trace moments and their concrete specialization, including Statement T (exactly one flux edge in every triangle), and to the level recurrence for the Lean graph model (locality, the three-copy comparison, the glue neighbourhoods, and the existence of a starting level and a constant for every k and θ). The correspondence between the Lean graph model and the Python builder, the sharp starting levels and the values of the constants, and the finite certificates for orders 4 through 20 remain outside the Lean kernel in this repository.
+- Local Lean coverage is limited to the generic first-, second- and third-block trace moments and their concrete specialization, including Statement T (exactly one flux edge in every triangle), and to the level recurrence for the Lean graph model (locality, the three-copy comparison, the glue neighbourhoods, and the recurrence from the starting level m₁(k) of Theorem 4 for every k ≥ 2 and θ). The correspondence between the Lean graph model and the Python builder, the sharp starting levels and the values of the constants, and the finite certificates for orders 4 through 20 remain outside the Lean kernel in this repository.
 
 ## 7. Open problems
 

@@ -1,6 +1,6 @@
 # The level recurrence of the defects
 
-This note proves that the defects Δ_k(m) = Tr H^k − Tr H_C^k of the gasket satisfy an affine recurrence in the level m, for every order k and every angle θ, and gives an explicit sufficient starting level. It does not determine the constants or the sharp starting level.
+This note proves that the defects Δ_k(m) = Tr H^k − Tr H_C^k of the gasket satisfy an affine recurrence in the level m, for every order k and every angle θ, and gives an explicit sufficient starting level. It does not determine the constants or the sharp starting level. For the Lean graph model the recurrence from m₁(k), k ≥ 2, is also checked in Lean (`RemainderSum.levelDefect_recurrence_log`).
 
 ## 1. Setting and statement
 
