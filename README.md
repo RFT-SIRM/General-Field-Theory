@@ -27,7 +27,8 @@
 
 <p align="center">
   <a href="https://github.com/RFT-SIRM/RFT-QPU-Sierpinski"><img src="docs/badges/qpu-sierpinski.svg" width="168" height="34" alt="RFT QPU Sierpinski qubit and spinor network project"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything/blob/main/CURRENT_EVIDENCE.md"><img src="docs/badges/synthesis.svg" width="168" height="34" alt="RFT-SIRM research evidence ledger"></a>
+  <a href="https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything/blob/main/CURRENT_EVIDENCE.md"><img src="docs/badges/synthesis.svg" width="168" height="34" alt="RFT-SIRM research evidence ledger"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/SIRM-Financial-Infrastructure"><img src="docs/badges/sirm-financial.svg" width="168" height="34" alt="SIRM financial infrastructure and Lean 4 specification"></a>
 </p>
 
 <p align="center">
