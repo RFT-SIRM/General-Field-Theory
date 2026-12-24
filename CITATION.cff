@@ -17,8 +17,11 @@ abstract: >-
   definitions, the effective action of a charged two-component field, written
   proofs of the vanishing of the low-order trace defects and of a level
   recurrence for the defects of every order, exact finite certificates of the
-  constants and normalized limits for orders up to 20, and open problems. No
-  proof assistant has checked these results and no physical claim is made.
+  constants and normalized limits for orders up to 20, and open problems. Lean 4
+  checks Statement T, the vanishing of the first three defects and the existence
+  of the level recurrence for a graph model of the pinned sources; the sharp
+  starting levels and the finite certificates are not checked in Lean. No
+  physical claim is made.
 keywords:
   - "lattice field theory"
   - "effective action"

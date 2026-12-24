@@ -51,6 +51,10 @@ git clone https://github.com/RFT-SIRM/Evgeny-Theorem external/Evgeny-Theorem
 git -C external/Evgeny-Theorem checkout 7763e6101351876400d062036f69cc4bc56f0a07
 pip install numpy sympy
 python computational/check_effective_action.py
+git clone https://github.com/RFT-SIRM/ARITHION external/ARITHION
+git -C external/ARITHION checkout 57f6454d4caecd32f795beae703561c881d8bdf8
+pip install ./external/ARITHION
+python computational/arithion_verify.py   # second verification of the certificates, a few minutes
 python scripts/check_docs.py
 python -m unittest discover -s tests
 ```
@@ -62,3 +66,20 @@ No physical field theory, no continuum limit, no gravity, no Standard Model cont
 ## License and citation
 
 Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Citation metadata is in [CITATION.cff](CITATION.cff).
+
+---
+
+## Authorship and research passport
+
+**Evgeny Zaprudnov**  
+*Research author · RFT-SIRM Research*
+
+| | |
+|---|---|
+| Work | General Field Theory, dissertation version 1.0 |
+| Programme | RFT-SIRM |
+| ORCID | [0009-0007-8052-390X](https://orcid.org/0009-0007-8052-390X) |
+| Repository | https://github.com/RFT-SIRM/General-Field-Theory |
+| Verification | Lean 4.33.1 (local statements, see the claim ledger); ARITHION v0.2.1 (certificates) |
+| License | Apache-2.0 |
+| Citation | [CITATION.cff](CITATION.cff) |

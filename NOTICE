@@ -16,6 +16,9 @@ separate upstream projects:
 - https://github.com/RFT-SIRM/RFT-Cosmology-Genesis
 - https://github.com/RFT-SIRM/Evgeny-s-Theory-of-Everything
 
+`computational/arithion_verify.py` uses ARITHION (https://github.com/RFT-SIRM/ARITHION,
+release v0.2.1, Apache-2.0) as an external dependency; no ARITHION source is copied here.
+
 Those repositories are separate works with their own licenses and notices.
 A scientific claim inherited from an upstream project is identified as such;
 citation or linkage does not mean this repository proves it independently.
