@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1 — 24 December 2026
+
+Presentation only: a figure, a plain-language introduction, an interactive page and Zenodo metadata. No mathematical statement changed.
+
 ## 1.1.0 — 24 December 2026
 
 ### Added

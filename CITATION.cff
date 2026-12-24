@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it using the metadata below."
 title: "General Field Theory"
-version: "1.1.0"
+version: "1.1.1"
 date-released: "2026-12-24"
 type: software
 authors:

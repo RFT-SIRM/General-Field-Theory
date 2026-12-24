@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Field Theory on Sierpiński gaskets</title>
+<style>
+body{margin:0;background:#132547;color:#e8eefc;font:18px/1.6 Georgia,serif}
+main{max-width:46rem;margin:auto;padding:2rem 1rem}
+h1{font-size:2rem;line-height:1.2}h2{margin-top:2.5rem}
+svg{width:100%;height:auto}a{color:#5cd0f2}
+button,select{font:inherit;background:#1e3763;color:inherit;border:1px solid #587099;border-radius:6px;padding:.2rem .8rem;cursor:pointer}
+button[aria-pressed=true]{background:#e8eefc;color:#132547}
+input[type=range]{width:100%}output{display:block;font-size:2rem;color:#ffd166;overflow-wrap:anywhere}
+</style></head><body><main>
+<h1>What does a twist on the edges of a fractal leave behind?</h1>
+<p>Take a Sierpiński gasket. In every smallest triangle, one edge rotates a two-component field. In one version the rotation axis cycles x, y, z; in the control version it is always z. We ask how the two versions differ.</p>
+<p id="levels">Level: </p>
+<svg id="g" viewBox="-20 -20 1040 910" role="img" aria-label="Gasket graph with coloured flux edges"></svg>
+<p>Coloured edges are the rotating ones: red x, yellow y, blue z.</p>
+<h2>Measure the difference</h2>
+<p>Δ<sub>k</sub> = Tr H<sup>k</sup> − Tr H<sub>C</sub><sup>k</sup> compares closed walks of length k. Up to k = 3 it is exactly zero.</p>
+<p><label>Order k <select id="k"></select></label> <label>Level m <select id="m"></select></label></p>
+<p><label>Rotation angle θ = <span id="tv"></span><input id="t" type="range" min="0" max="6.2832" step="0.01" value="3.14"></label></p>
+<output id="o" aria-live="polite"></output>
+<p>The value comes from the stored exact polynomial, rounded to floating point for display.</p>
+<h2>What is established</h2>
+<ul>
+<li>Lean: Δ₁ = Δ₂ = Δ₃ = 0 at every level, and exactly one rotating edge in every triangle (for the Lean graph model).</li>
+<li>Lean: Δ<sub>k</sub>(m+1) = 3Δ<sub>k</sub>(m) + C from the level of Theorem 4, for k ≥ 2.</li>
+<li>Exact computation, checked twice: the polynomials for k = 4…20 and levels 1…6.</li>
+<li>Open: orders from 21 on, the sign for every order, and any physical meaning. None is claimed.</li>
+</ul>
+<p><a href="https://github.com/RFT-SIRM/General-Field-Theory">Source, proofs and dissertation</a>. Evgeny Zaprudnov, RFT-SIRM, ORCID 0009-0007-8052-390X. Apache-2.0.</p>
+</main><script>
+const L=/*LEVELS*/null, P=/*POLYS*/null, C=["#ff7a6b","#ffd166","#5cd0f2"], $=id=>document.getElementById(id);
+const line=(q,c,w)=>`<line x1="${q[0]}" y1="${q[1]}" x2="${q[2]}" y2="${q[3]}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
+function draw(m){
+  $("g").innerHTML=L[m].e.map(q=>line(q,"#587099",2)).join("")+L[m].f.map((q,i)=>line(q,C[i%3],m>4?5:8)).join("");
+  for(const b of $("levels").querySelectorAll("button")) b.setAttribute("aria-pressed",b.textContent==m);
+}
+for(const m in L){const b=document.createElement("button");b.textContent=m;b.onclick=()=>draw(m);$("levels").append(b," ");}
+for(let k=4;k<=20;k++) $("k").add(new Option(k));
+for(const m in P) $("m").add(new Option(m));
+function value(){
+  const t=+$("t").value, f=Function("c","s","return "+P[$("m").value][$("k").value].replace(/\^/g,"**"));
+  $("tv").textContent=t.toFixed(2);
+  $("o").textContent="Δ = "+f(Math.cos(t/2),Math.sin(t/2)).toLocaleString("en",{maximumSignificantDigits:8});
+}
+for(const id of ["k","m","t"]) $(id).oninput=value;
+draw(4);value();
+</script></body></html>
