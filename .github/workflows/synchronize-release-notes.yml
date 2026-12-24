@@ -16,6 +16,9 @@ jobs:
     name: Publish versioned release notes
     runs-on: ubuntu-latest
     steps:
+      - name: Check out release-note files
+        uses: actions/checkout@v4
+
       - name: Update each matching GitHub Release
         shell: bash
         env:
@@ -35,5 +38,10 @@ jobs:
             tag="${tag%.md}"
             gh release view "$tag" --repo "$GH_REPO" >/dev/null
             gh release edit "$tag" --repo "$GH_REPO" --title "General Field Theory $tag" --notes-file "$file"
-            echo "Synchronized $file to release $tag."
+            body="$(gh api "repos/$GH_REPO/releases/tags/$tag" --jq .body)"
+            if [[ -z "$body" ]]; then
+              echo "Release body is still empty after editing $tag." >&2
+              exit 1
+            fi
+            echo "Synchronized $file to release $tag ($(printf '%s' "$body" | wc -c) characters)."
           done
