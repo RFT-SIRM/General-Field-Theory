@@ -1,16 +1,14 @@
 <h1 align="center">General Field Theory</h1>
-
 <p align="center">
   <sub>RFT-SIRM / FINITE-GRAPH FIELD MODEL / THEORY · COMPUTATION · VERIFICATION</sub>
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/DISSERTATION.md"><img src="docs/badges/general-field-theory.svg" width="168" height="34" alt="General Field Theory central finite-graph model"></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/RFT-SIRM/Evgeny-Theorem/blob/7763e6101351876400d062036f69cc4bc56f0a07/THEOREM.md"><img src="docs/badges/theorem.svg" width="168" height="34" alt="Imported exact fourth-moment theorem"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/ARITHION/tree/57f6454d4caecd32f795beae703561c881d8bdf8"><img src="docs/badges/arithion.svg" width="168" height="34" alt="Pinned ARITHION exact-certificate verification tool"></a>
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/DISSERTATION.md"><img src="docs/badges/general-field-theory.svg" width="151" height="31" alt="General Field Theory central finite-graph model"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/Evgeny-Theorem/blob/7763e6101351876400d062036f69cc4bc56f0a07/THEOREM.md"><img src="docs/badges/theorem.svg" width="151" height="31" alt="Imported exact fourth-moment theorem"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/ARITHION/tree/57f6454d4caecd32f795beae703561c881d8bdf8"><img src="docs/badges/arithion.svg" width="151" height="31" alt="Pinned ARITHION exact-certificate verification tool"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/releases/tag/v1.1.0"><img src="docs/badges/release.svg" width="151" height="31" alt="Latest published software release v1.1.0"></a>&nbsp;&nbsp;
+  <a href="https://doi.org/10.5281/zenodo.25588996"><img src="docs/badges/concept-doi.svg" width="151" height="31" alt="General Field Theory archive concept DOI 10.5281/zenodo.25588996"></a>
 </p>
 
 <p align="center">
