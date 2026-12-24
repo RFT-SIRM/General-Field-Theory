@@ -10,15 +10,26 @@
       "orcid": "0009-0007-8052-390X"
     }
   ],
-  "description": "A finite-graph field model with SU(2) connections on Sierpiński gaskets: written proofs, local Lean 4 checks for a graph model, exact finite certificates for orders 4 to 20 and a second verification with ARITHION. No physical content is claimed; the work has not been externally peer reviewed.",
+  "description": "A finite-graph Gaussian-field model with SU(2) connections on Sierpiński-gasket graphs. The repository contains written proofs, local Lean 4 checks for the pinned Lean graph model (first-, second- and third-trace identities and the all-order level recurrence), an imported Lean-checked fourth-moment theorem from Evgeny-Theorem, exact finite certificates for constants, sharp starting levels, normalized limits and negativity for orders 4 to 20, and an independent ARITHION verification of the stored polynomial certificates. The correspondence between the Lean graph model and the Python builder is cross-checked for levels 1 to 5, not proved for all levels. No physical field realization, continuum limit or empirical field test is claimed; the work has not been externally peer reviewed.",
   "keywords": [
     "Sierpiński gasket",
+    "Gaussian field",
     "SU(2) connections",
     "spectral graph theory",
     "effective action",
-    "Lean 4"
+    "trace moments",
+    "Lean 4",
+    "formal verification",
+    "exact computation",
+    "Chinese remainder theorem"
   ],
   "related_identifiers": [
+    {
+      "identifier": "https://github.com/RFT-SIRM/General-Field-Theory/tree/v1.1.1",
+      "relation": "isSupplementTo",
+      "resource_type": "software",
+      "scheme": "url"
+    },
     {
       "identifier": "10.5281/zenodo.25311407",
       "relation": "references",
@@ -26,6 +37,11 @@
     },
     {
       "identifier": "10.5281/zenodo.25558139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25330302",
       "relation": "references",
       "scheme": "doi"
     }

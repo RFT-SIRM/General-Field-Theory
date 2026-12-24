@@ -2,7 +2,7 @@
 
 ## 1.1.1 — 24 December 2026
 
-Presentation only: a figure, a plain-language introduction, an interactive page and Zenodo metadata. No mathematical statement changed.
+Presentation and archival preparation only: a research-trajectory overview, a figure, a plain-language introduction, an interactive page and complete Zenodo source metadata. No mathematical statement changed.
 
 ## 1.1.0 — 24 December 2026
 

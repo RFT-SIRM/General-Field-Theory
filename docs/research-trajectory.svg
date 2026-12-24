@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" role="img" aria-labelledby="title desc">
+<title id="title">From the fourth-moment invariant to General Field Theory</title>
+<desc id="desc">A research trajectory from the normalized minus eight ninths fourth-moment invariant, through the finite-graph Gaussian field and all-order recurrence, to normalized effective-action limits. The lower panels distinguish checked computational evidence from open research questions and state that no physical field measurement is claimed.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101d35"/><stop offset="1" stop-color="#172c4e"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8b85c"/><stop offset="1" stop-color="#ffe0a0"/></linearGradient>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="7" refY="3" orient="auto"><path d="M0,0 L0,6 L8,3 z" fill="#8198bd"/></marker>
+  <style>
+    .sans{font-family:Inter,Arial,sans-serif}
+    .eyebrow{font:700 13px Inter,Arial,sans-serif;letter-spacing:2px;fill:#94a9ca}
+    .heading{font:700 30px Inter,Arial,sans-serif;fill:#f2f6ff}
+    .subheading{font:600 19px Inter,Arial,sans-serif;fill:#eaf0fc}
+    .body{font:16px Inter,Arial,sans-serif;fill:#c6d2e7}
+    .small{font:14px Inter,Arial,sans-serif;fill:#aebed7}
+    .panel{fill:#1b3155;stroke:#3a5278;stroke-width:1.4}
+    .stage{fill:#192d4d;stroke:#405a82;stroke-width:1.5}
+  </style>
+</defs>
+<rect width="1440" height="860" rx="30" fill="url(#bg)"/>
+<text x="58" y="58" class="eyebrow">RFT-SIRM · GENERAL FIELD THEORY</text>
+<text x="58" y="105" class="heading">From one exact invariant to an all-order field model</text>
+<text x="58" y="137" class="body">A mathematical progression across graph refinement, moment order and the effective action</text>
+
+<!-- Research stages -->
+<rect x="48" y="174" width="310" height="270" rx="18" class="stage"/>
+<rect x="48" y="174" width="310" height="7" rx="3" fill="#e8b85c"/>
+<text x="72" y="214" class="eyebrow">01 · STARTING RESULT</text>
+<text x="72" y="278" class="sans" font-size="52" font-weight="700" fill="url(#gold)">−8/9</text>
+<text x="72" y="316" class="subheading">Normalized fourth-moment limit</text>
+<text x="72" y="346" class="body">Reference angle θ = π/2</text>
+<text x="72" y="388" class="small">Evgeny-Theorem · all-level, all-angle</text>
+<text x="72" y="410" class="small">Lean-checked for the specified operator</text>
+
+<path d="M366 308 H390" stroke="#8198bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+<rect x="402" y="174" width="310" height="270" rx="18" class="stage"/>
+<rect x="402" y="174" width="310" height="7" rx="3" fill="#62c7c2"/>
+<text x="426" y="214" class="eyebrow">02 · FIELD MODEL</text>
+<text x="426" y="264" class="subheading">Two-component Gaussian field</text>
+<text x="426" y="300" class="body">Finite Sierpiński-gasket graphs</text>
+<text x="426" y="328" class="body">Non-commuting SU(2) edge transport</text>
+<text x="426" y="356" class="body">Compared with a commuting control</text>
+<text x="426" y="404" class="small">Effective action: log det(H + μ)</text>
+
+<path d="M720 308 H744" stroke="#8198bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+<rect x="756" y="174" width="310" height="270" rx="18" class="stage"/>
+<rect x="756" y="174" width="310" height="7" rx="3" fill="#7ca8f8"/>
+<text x="780" y="214" class="eyebrow">03 · ALL-ORDER STRUCTURE</text>
+<text x="780" y="264" class="subheading">Recurrence for every order</text>
+<text x="780" y="300" class="body">Lean checks the recurrence for k ≥ 2</text>
+<text x="780" y="328" class="body">on the pinned Lean graph model</text>
+<text x="780" y="370" class="body">Normalized limits exist for all k</text>
+<text x="780" y="410" class="small">Graph refinement: each step joins 3 copies</text>
+
+<path d="M1074 308 H1098" stroke="#8198bd" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+<rect x="1110" y="174" width="282" height="270" rx="18" class="stage"/>
+<rect x="1110" y="174" width="282" height="7" rx="3" fill="#b69af4"/>
+<text x="1134" y="214" class="eyebrow">04 · EFFECTIVE ACTION</text>
+<text x="1134" y="275" class="sans" font-size="38" font-weight="700" fill="#c8b4ff">μ &gt; 8</text>
+<text x="1134" y="314" class="subheading">Normalized limit exists</text>
+<text x="1134" y="352" class="body">Exact finite certificates</text>
+<text x="1134" y="381" class="body">for orders k = 4…20</text>
+<text x="1134" y="415" class="small">Higher orders remain open</text>
+
+<!-- Scale panel -->
+<rect x="48" y="474" width="650" height="286" rx="18" class="panel"/>
+<text x="76" y="516" class="eyebrow">THE TWO SCALING DIRECTIONS</text>
+<line x1="374" y1="540" x2="374" y2="724" stroke="#405a82" stroke-width="1.2"/>
+<text x="76" y="568" class="subheading">Graph refinement m</text>
+<text x="76" y="600" class="body">Every level is assembled from three</text>
+<text x="76" y="625" class="body">copies of the previous gasket.</text>
+<text x="76" y="666" class="body">The graph and Hilbert-space dimension</text>
+<text x="76" y="691" class="body">grow with the refinement level.</text>
+<text x="404" y="568" class="subheading">Moment order k</text>
+<text x="404" y="600" class="body">The recurrence covers every order.</text>
+<text x="404" y="642" class="body">Exact finite constants, sharp starting</text>
+<text x="404" y="667" class="body">levels and signs are certified through</text>
+<text x="404" y="692" class="body">order 20; k ≥ 21 remains open.</text>
+
+<!-- Evidence panel -->
+<rect x="722" y="474" width="670" height="286" rx="18" class="panel"/>
+<text x="750" y="516" class="eyebrow">EVIDENCE BOUNDARY</text>
+<text x="750" y="565" class="subheading" fill="#82d6bd">CHECKED</text>
+<text x="750" y="596" class="body">Lean 4.33.1 · local statements and recurrence</text>
+<text x="750" y="624" class="body">Python · exact modular/CRT certificates</text>
+<text x="750" y="652" class="body">ARITHION · second certificate verification</text>
+<text x="750" y="680" class="body">Lean/Python graph cross-check · levels 1–5</text>
+<line x1="1054" y1="548" x2="1054" y2="722" stroke="#405a82" stroke-width="1.2"/>
+<text x="1080" y="565" class="subheading" fill="#f0c77b">OPEN</text>
+<text x="1080" y="596" class="body">k ≥ 21 · closed forms and signs</text>
+<text x="1080" y="624" class="body">All-level Lean ↔ Python model identity</text>
+<text x="1080" y="652" class="body">Small-μ regime and continuum questions</text>
+<text x="1080" y="680" class="body">Physical interpretation and validation</text>
+
+<rect x="48" y="786" width="1344" height="44" rx="12" fill="#293d5d" stroke="#536b91"/>
+<text x="720" y="814" text-anchor="middle" class="small">SCOPE: finite-graph mathematics and reproducible software checks · no laboratory field measurement or physical continuum limit is claimed</text>
+</svg>

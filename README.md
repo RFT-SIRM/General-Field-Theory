@@ -20,6 +20,22 @@ Put a two-component field on a fractal graph. On one edge of every smallest tria
 
 **Status: first results, version 1.1 of the dissertation.** This repository defines a finite-graph field model, its SU(2) connection operators and the associated effective-action trace defects within the RFT-SIRM programme. Its evidence is deliberately separated: the generic first-, second- and third-trace identities and their concrete specialization to the non-commuting gasket operator and its commuting control are checked locally in Lean 4.33.1 (the third moment through Statement T for the pinned Lean graph model: every triangle contains exactly one flux edge); the level recurrence is checked there as well, for the Lean graph model: locality of diagonal blocks of matrix powers, the comparison of local defects between SG(m) and the three copies in SG(m+1), the level independence of the neighbourhoods of the corners and of the three glue vertices, and the resulting recurrence Δ_k(m+1) = 3Δ_k(m) + C for every order k ≥ 2 and angle θ from the starting level m₁(k) of Theorem 4; the fourth-moment identity is imported from Evgeny-Theorem; and the link between the Lean graph model and the Python builder (cross-checked by exported data for the levels 1 to 5), the sharp starting levels and the values of the constants, and the exact finite certificates through order 20 are supported by written proofs and reproducible computations, but are not yet formalized in Lean here. No physical content is claimed. Every statement is marked with its evidence status, and results inherited from other repositories are marked as imported.
 
+## From the first invariant to the general field model
+
+The starting point is the normalized fourth-moment invariant in [Evgeny-Theorem](https://github.com/RFT-SIRM/Evgeny-Theorem/blob/7763e6101351876400d062036f69cc4bc56f0a07/README.md): at the reference angle \(\theta=\pi/2\), its limit is \(-8/9\). This is an exact invariant of a specified Sierpiński-gasket graph operator, not a measured physical constant.
+
+General Field Theory extends that single result in three directions:
+
+- **Graph refinement.** Each new gasket level is assembled from three lower-level copies. The Hilbert-space dimension grows with the graph refinement; the level index is a graph index, not physical time.
+- **Moment order.** The level recurrence is established for every order. The normalized moment limits exist for all orders, while exact finite certificates for the constants, sharp starting levels and signs currently cover orders 4 through 20.
+- **Effective action.** For mass parameter \(\mu>8\), the normalized effective-action difference has a limit. The finite closed forms through order 20 give a reproducible exact window into that limiting series.
+
+The verification chain has separate roles: Lean 4.33.1 checks the first three trace-moment identities and the all-order recurrence for the pinned Lean graph model; the fourth-moment theorem is imported from Evgeny-Theorem; exact Python certificates use modular arithmetic and the Chinese remainder theorem; ARITHION independently checks the stored polynomial certificates. The correspondence between the Lean graph model and the Python graph builder is cross-checked for levels 1 to 5, not proved for every level.
+
+This is computational and mathematical validation of a finite-graph model, not a laboratory field test. No physical continuum limit, gravity, Standard Model content or measured field realization is claimed.
+
+![Research trajectory from the normalized fourth-moment invariant to the all-order field model, exact certificates and effective-action limit](docs/research-trajectory.svg)
+
 ## The RFT-SIRM research programme
 
 Five repositories by Evgeny Zaprudnov form one research programme.
