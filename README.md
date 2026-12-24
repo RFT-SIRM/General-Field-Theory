@@ -20,9 +20,9 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml/badge.svg?branch=main&amp;label=LEAN" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml/badge.svg?branch=main&amp;label=AUDIT" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml/badge.svg?branch=main&amp;label=ARITH" width="168" height="34" alt="ARITHION certificate verification status"></a>
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://img.shields.io/github/actions/workflow/status/RFT-SIRM/General-Field-Theory/lean-formalization.yml?branch=main&amp;label=LEAN&amp;style=for-the-badge&amp;color=48B8E8&amp;labelColor=13213B" width="168" height="34" alt="Lean formalization status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://img.shields.io/github/actions/workflow/status/RFT-SIRM/General-Field-Theory/documentation-integrity.yml?branch=main&amp;label=AUDIT&amp;style=for-the-badge&amp;color=43C6B4&amp;labelColor=13213B" width="168" height="34" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://img.shields.io/github/actions/workflow/status/RFT-SIRM/General-Field-Theory/arithion-verification.yml?branch=main&amp;label=ARITH&amp;style=for-the-badge&amp;color=A98AEF&amp;labelColor=13213B" width="168" height="34" alt="ARITHION certificate verification status"></a>
 </p>
 
 <p align="center">
