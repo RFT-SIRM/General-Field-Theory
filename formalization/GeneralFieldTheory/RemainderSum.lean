@@ -124,4 +124,15 @@ theorem levelDefect_recurrence (θ : ℝ) (k : ℕ) :
   intro m hm
   exact levelDefect_succ_eq (k + 3) (by omega) θ k k hk (by omega) m hm
 
+/--
+Logarithmic starting level: the radius `k / 2` suffices, so the recurrence holds
+from every level `m₁ ≥ 2` with `4 * (k / 2) < 2 ^ m₁`.
+-/
+theorem levelDefect_recurrence_log (θ : ℝ) (k m₁ : ℕ) (hm₁ : 2 ≤ m₁)
+    (h : 4 * (k / 2) < 2 ^ m₁) :
+    ∃ C : ℂ, ∀ m, m₁ ≤ m →
+      levelDefect (m + 1) θ k = 3 * levelDefect m θ k + C :=
+  ⟨levelDefect (m₁ + 1) θ k - 3 * levelDefect m₁ θ k, fun m hm =>
+    levelDefect_succ_eq m₁ hm₁ θ k (k / 2) h (by omega) m hm⟩
+
 end GeneralFieldTheory
