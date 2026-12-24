@@ -1,0 +1,33 @@
+{
+  "title": "General Field Theory on Sierpiński-Gasket Graphs",
+  "version": "1.1.1",
+  "upload_type": "software",
+  "license": "apache2.0",
+  "creators": [
+    {
+      "name": "Zaprudnov, Evgeny",
+      "affiliation": "RFT-SIRM",
+      "orcid": "0009-0007-8052-390X"
+    }
+  ],
+  "description": "A finite-graph field model with SU(2) connections on Sierpiński gaskets: written proofs, local Lean 4 checks for a graph model, exact finite certificates for orders 4 to 20 and a second verification with ARITHION. No physical content is claimed; the work has not been externally peer reviewed.",
+  "keywords": [
+    "Sierpiński gasket",
+    "SU(2) connections",
+    "spectral graph theory",
+    "effective action",
+    "Lean 4"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25311407",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.5281/zenodo.25558139",
+      "relation": "references",
+      "scheme": "doi"
+    }
+  ]
+}

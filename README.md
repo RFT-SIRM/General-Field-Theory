@@ -1,5 +1,23 @@
 # General Field Theory
 
+![Sierpinski gasket with one rotating edge in every small triangle](docs/gasket.svg)
+
+**[Open the interactive page](https://rft-sirm.github.io/General-Field-Theory/)**: change the level and the angle and watch the defects.
+
+## In plain words
+
+Put a two-component field on a fractal graph. On one edge of every smallest triangle the field is rotated, about an axis that either cycles x, y, z or stays fixed. Counting closed walks of length k shows the difference between the two. It vanishes for k = 1, 2, 3, first appears at k = 4, and from a known level on it follows the rule Δ_k(m+1) = 3Δ_k(m) + C.
+
+## How it is checked
+
+| Layer | What it checks |
+|---|---|
+| Lean 4 | Statements about a graph model of the pinned sources, listed in the [claim ledger](CLAIMS_AND_EVIDENCE.md) |
+| Exact Python certificates | Constants, starting levels and signs for k = 4 to 20 |
+| [ARITHION](https://github.com/RFT-SIRM/ARITHION) | A second, independent verification of the stored polynomials. ARITHION is the programme's experimental typed language and exact computing core; here it checks and does not derive |
+
+---
+
 **Status: first results, version 1.1 of the dissertation.** This repository defines a finite-graph field model, its SU(2) connection operators and the associated effective-action trace defects within the RFT-SIRM programme. Its evidence is deliberately separated: the generic first-, second- and third-trace identities and their concrete specialization to the non-commuting gasket operator and its commuting control are checked locally in Lean 4.33.1 (the third moment through Statement T for the pinned Lean graph model: every triangle contains exactly one flux edge); the level recurrence is checked there as well, for the Lean graph model: locality of diagonal blocks of matrix powers, the comparison of local defects between SG(m) and the three copies in SG(m+1), the level independence of the neighbourhoods of the corners and of the three glue vertices, and the resulting recurrence Δ_k(m+1) = 3Δ_k(m) + C for every order k ≥ 2 and angle θ from the starting level m₁(k) of Theorem 4; the fourth-moment identity is imported from Evgeny-Theorem; and the link between the Lean graph model and the Python builder (cross-checked by exported data for the levels 1 to 5), the sharp starting levels and the values of the constants, and the exact finite certificates through order 20 are supported by written proofs and reproducible computations, but are not yet formalized in Lean here. No physical content is claimed. Every statement is marked with its evidence status, and results inherited from other repositories are marked as imported.
 
 ## The RFT-SIRM research programme
@@ -76,7 +94,7 @@ Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Citation metadata is in
 
 | | |
 |---|---|
-| Work | General Field Theory, dissertation version 1.1 |
+| Work | General Field Theory, dissertation version 1.1, release 1.1.1 |
 | Programme | RFT-SIRM |
 | ORCID | [0009-0007-8052-390X](https://orcid.org/0009-0007-8052-390X) |
 | Repository | https://github.com/RFT-SIRM/General-Field-Theory |
