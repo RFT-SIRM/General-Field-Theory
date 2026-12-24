@@ -17,6 +17,16 @@ class RepositoryChecks(unittest.TestCase):
             text = (ROOT / name).read_text(encoding="utf-8")
             self.assertNotIn("$$", text, name)
 
+    def test_no_build_artifacts_are_tracked(self):
+        result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--stage"],
+                                capture_output=True, text=True, check=True)
+        for line in result.stdout.splitlines():
+            meta, path = line.split("\t", 1)
+            self.assertFalse(meta.startswith("160000"), f"embedded repository tracked: {path}")
+            parts = path.split("/")
+            self.assertNotIn(".lake", parts, path)
+            self.assertNotEqual(parts[-1], ".DS_Store", path)
+
 
 if __name__ == "__main__":
     unittest.main()

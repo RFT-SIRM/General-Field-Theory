@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 external/
+.lake/
+.DS_Store
+/General-Field-Theory/
