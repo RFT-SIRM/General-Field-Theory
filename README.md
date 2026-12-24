@@ -99,7 +99,11 @@ No physical field theory, no continuum limit, no gravity, no Standard Model cont
 
 ## License and citation
 
-Apache-2.0, see [LICENSE](LICENSE) and [NOTICE](NOTICE). Citation metadata is in [CITATION.cff](CITATION.cff).
+The source code, documentation and configuration in this repository are licensed under Apache-2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE). Upstream projects remain separate works with their own licenses and notices.
+
+**Zenodo archive:** [Concept DOI 10.5281/zenodo.25588996](https://doi.org/10.5281/zenodo.25588996). The archived **v1.1.0** source snapshot has the version-specific DOI [10.5281/zenodo.25588997](https://doi.org/10.5281/zenodo.25588997). Use a version-specific DOI when citing one exact archive, and the concept DOI when referring to the software across versions.
+
+Citation metadata for the repository version is maintained in [CITATION.cff](CITATION.cff).
 
 ---
 

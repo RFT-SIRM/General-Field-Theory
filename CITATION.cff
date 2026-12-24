@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this repository, please cite it using the metadata below."
-title: "General Field Theory"
+title: "General Field Theory on Sierpiński-Gasket Graphs"
 version: "1.1.1"
 date-released: "2026-12-24"
 type: software
@@ -9,22 +9,38 @@ authors:
     given-names: "Evgeny"
     affiliation: "RFT-SIRM"
     orcid: "https://orcid.org/0009-0007-8052-390X"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25588996"
 url: "https://github.com/RFT-SIRM/General-Field-Theory"
 repository-code: "https://github.com/RFT-SIRM/General-Field-Theory"
 license: Apache-2.0
 abstract: >-
-  A field theory on the Sierpiński-type graphs of the RFT-SIRM programme:
-  definitions, the effective action of a charged two-component field, written
-  proofs of the vanishing of the low-order trace defects and of a level
-  recurrence for the defects of every order, exact finite certificates of the
-  constants and normalized limits for orders up to 20, and open problems. Lean 4
-  checks Statement T, the vanishing of the first three defects and the existence
-  of the level recurrence for a graph model of the pinned sources; the sharp
-  starting levels and the finite certificates are not checked in Lean. No
-  physical claim is made.
+  A finite-graph Gaussian-field model with two complex components and SU(2)
+  edge connections on Sierpiński-gasket graphs. For the pinned Lean graph
+  model, Lean 4.33.1 checks the first-, second- and third-trace identities,
+  Statement T, and the all-order level recurrence for k greater than or equal
+  to 2 from its sufficient starting level. The fourth-moment identity is
+  imported from Evgeny-Theorem. Written proofs establish the recurrence for
+  every order and the existence of all normalized moment limits; the
+  normalized effective-action limit follows for mass parameter mu greater
+  than 8. Exact finite certificates determine recurrence constants, sharp
+  starting levels, normalized limits and negativity for orders 4 through 20.
+  ARITHION independently verifies the stored polynomial certificates. The
+  correspondence between the Lean graph model and the Python graph builder
+  is cross-checked for levels 1 through 5, not proved for all levels. No
+  empirical field realization, physical continuum limit or phenomenological
+  validation is claimed.
 keywords:
   - "lattice field theory"
+  - "Gaussian field"
   - "effective action"
   - "Sierpiński gasket"
   - "SU(2) connections"
   - "spectral graph theory"
+  - "trace moments"
+  - "Lean 4"
+  - "formal verification"
+  - "exact computation"
+  - "Chinese remainder theorem"
+  - "Sturm sequences"
