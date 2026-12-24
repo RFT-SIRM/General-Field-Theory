@@ -13,6 +13,7 @@ REQUIRED = [
     "LOW_ORDER_DEFECTS.md", "computational/check_triangles.py", "LEVEL_RECURRENCE.md",
     "computational/check_copy_structure.py", "computational/check_locality_recurrence.py",
     "computational/exact_defect_polynomials.py", "computational/certify_closed_forms.py", "computational/data/exact_defect_polynomials.json",
+    "computational/arithion_verify.py", "computational/data/arithion_certificate.json",
 ]
 
 
@@ -29,8 +30,8 @@ def main() -> int:
         if label not in ledger:
             errors.append(f"Claim ledger lacks the label: {label}")
     sources = (ROOT / "references/SOURCE_REPOSITORIES.md").read_text(encoding="utf-8")
-    if len(set(re.findall(r"commit/([0-9a-f]{40})", sources))) != 4:
-        errors.append("The source table must pin four distinct 40-character commits.")
+    if len(set(re.findall(r"commit/([0-9a-f]{40})", sources))) != 5:
+        errors.append("The source table must pin five distinct 40-character commits.")
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     if "What is not claimed" not in readme:
         errors.append("README lacks the section on what is not claimed.")

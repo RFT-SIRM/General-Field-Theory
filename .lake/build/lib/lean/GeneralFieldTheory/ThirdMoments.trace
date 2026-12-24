@@ -1,0 +1,109 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["d218571dd82e0158.olean"],
+  "m": false,
+  "i": "17effb51fdfd7d28.ilean",
+  "c": "bfdd149df6218b2e.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/Cli/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/batteries/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/Qq/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/aesop/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/importGraph/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/plausible/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/mathlib/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/EvgenyTheorem/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/build/lib/lean /Users/evgeniji/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/evgeniji/Downloads/General-Field-Theory/formalization/GeneralFieldTheory/ThirdMoments.lean -o /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/lib/lean/GeneralFieldTheory/ThirdMoments.olean -i /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/lib/lean/GeneralFieldTheory/ThirdMoments.ilean -c /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/ir/GeneralFieldTheory/ThirdMoments.c --setup /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/ir/GeneralFieldTheory/ThirdMoments.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:26:0: automatically included section variable(s) unused in theorem `GeneralFieldTheory.blockTrace_cube_eq_blockThreeCycleSum`:\n  [DecidableEq V]\n  [DecidableEq S]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] [DecidableEq S] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:22:0: `blockTrace_cube_eq_blockThreeCycleSum` does not use the following hypotheses in its type:\n  • [DecidableEq V] (#4)\n  • [DecidableEq S] (#6)\n\nConsider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).\n\nNote: This linter can be disabled with `set_option linter.unusedDecidableInType false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:53:0: `blockThreeCycleSum_eq_blockTriangleCycleSum` does not use the following hypothesis in its type:\n  • [DecidableEq S] (#6)\n\nConsider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).\n\nNote: This linter can be disabled with `set_option linter.unusedDecidableInType false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:77:0: `blockTrace_cube_eq_blockTriangleCycleSum` does not use the following hypothesis in its type:\n  • [DecidableEq S] (#6)\n\nConsider removing this hypothesis and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).\n\nNote: This linter can be disabled with `set_option linter.unusedDecidableInType false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:89:0: `blockTrace_cube_eq_of_triangleHolonomies` does not use the following hypotheses in its type:\n  • [DecidableEq V] (#4)\n  • [DecidableEq S] (#6)\n\nConsider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).\n\nNote: This linter can be disabled with `set_option linter.unusedDecidableInType false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:126:16: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [smul_mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:126:34: This simp argument is unused:\n  smul_mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:140:10: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:153:10: try 'simp' instead of 'simpa'\n\nNote: This linter can be disabled with `set_option linter.unnecessarySimpa false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:163:0: automatically included section variable(s) unused in theorem `GeneralFieldTheory.blockConnection_cycleTerm_eq_of_reverseProducts_and_triangleHolonomies`:\n  [Fintype V]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [Fintype V] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:193:47: This simp argument is unused:\n  trace_scalarOne_left\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvw, hwv, Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:193:69: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvw, hwv, trace_scalarOne_left]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:200:47: This simp argument is unused:\n  trace_scalarOne_left\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvw, hwv, Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:200:69: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvw, hwv, trace_scalarOne_left]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:210:16: This simp argument is unused:\n  trace_scalarOne_middle\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvu, Ne.symm hvu, Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:210:40: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvu, Ne.symm hvu, trace_scalarOne_middle]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:218:16: This simp argument is unused:\n  trace_scalarOne_middle\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvu, Ne.symm hvu, Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:218:40: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hvu, Ne.symm hvu, trace_scalarOne_middle]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:229:18: This simp argument is unused:\n  trace_scalarOne_right\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hwu, Ne.symm hwu, Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:229:41: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hwu, Ne.symm hwu, trace_scalarOne_right]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:237:18: This simp argument is unused:\n  trace_scalarOne_right\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hwu, Ne.symm hwu, Matrix.mul_assoc]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:237:41: This simp argument is unused:\n  Matrix.mul_assoc\n\nHint: Omit it from the simp argument list.\n  [apply] simp [blockConnection, hwu, Ne.symm hwu, trace_scalarOne_right]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/ThirdMoments.lean:157:0: `blockConnection_cycleTerm_eq_of_reverseProducts_and_triangleHolonomies` does not use the following hypothesis in its type:\n  • [Fintype V] (#3)\n\nConsider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.\n\nNote: This linter can be disabled with `set_option linter.unusedFintypeInType false`",
+   "level": "warning"}],
+ "inputs":
+ [["deps",
+   [["GeneralFieldTheory/GeneralFieldTheory:extraDep",
+     [["@GeneralFieldTheory:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["GeneralFieldTheory.BlockFlattening transitive imports (legacy)",
+       "82dc1e56350ede9a"],
+      ["GeneralFieldTheory.BlockFlattening:importAllArts", "f26de603ee0131d9"],
+      ["GeneralFieldTheory.TraceMoments transitive imports (legacy)",
+       "50317c5c0f59bf45"],
+      ["GeneralFieldTheory.TraceMoments:importAllArts", "e0e2cc00e894e50c"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "0051240b7c23c453"],
+  ["/Users/evgeniji/Downloads/General-Field-Theory/formalization/GeneralFieldTheory/ThirdMoments.lean",
+   "c86834ffd81cf3ce"],
+  ["options",
+   [["-Dweak.linter.mathlibStandardSet=true", "8a155799906f2b42"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: GeneralFieldTheory.ThirdMoments", "65f94da5a95190a0"],
+  ["Package.id?: (some GeneralFieldTheory)", "270cc5ba8099c035"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "e68f9426e1be745d"}

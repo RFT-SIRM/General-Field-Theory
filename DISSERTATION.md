@@ -98,7 +98,7 @@ The numerical checks of the decomposition are in `computational/check_locality_r
 
 ## 5. Exact closed forms for orders 4 to 20
 
-For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. Modulo c² + s² = 1 it is a combination of s^j and c·s^j. `computational/exact_defect_polynomials.py` evaluates the traces at rational points (c, s) = (a/n, b/n) of the unit circle, with integer arithmetic modulo several primes p ≡ 1 (mod 4) (so that i is a square root of −1 modulo p) and the Chinese remainder theorem, and solves for the polynomial over the rationals from more points than unknowns, which tests consistency. The polynomials for the levels m = 1, …, 6 and k = 4, …, 20 are stored in `computational/data/exact_defect_polynomials.json`. `computational/certify_closed_forms.py` recomputes those with k ≤ 15 and levels ≤ 5 from scratch, compares all of them with eigenvalue traces, and checks, for k = 4, …, 20, the sharp starting level m₀(k), the constant C_k, the limit I_k and the negativity of the defects. Constancy of the step from level 5 on is Theorem 4 (m₁(k) ≤ 5 for k ≤ 31), and Corollary 5 gives the limit.
+For each level m, Δ_k(m) is a polynomial of degree at most k in s = sin(θ/2) and c = cos(θ/2) with integer coefficients, because the entries of H are linear in s and c. Modulo c² + s² = 1 it is a combination of s^j and c·s^j. `computational/exact_defect_polynomials.py` evaluates the traces at rational points (c, s) = (a/n, b/n) of the unit circle, with integer arithmetic modulo several primes p ≡ 1 (mod 4) (so that i is a square root of −1 modulo p) and the Chinese remainder theorem, and solves for the polynomial over the rationals from more points than unknowns, which tests consistency. The polynomials for the levels m = 1, …, 6 and k = 4, …, 20 are stored in `computational/data/exact_defect_polynomials.json`. `computational/certify_closed_forms.py` recomputes those with k ≤ 15 and levels ≤ 5 from scratch, compares all of them with eigenvalue traces, and checks, for k = 4, …, 20, the sharp starting level m₀(k), the constant C_k, the limit I_k and the negativity of the defects. A second program, `computational/arithion_verify.py`, confirms the stored polynomials without primes, the Chinese remainder theorem, numpy or sympy: it computes the traces in integers, with link matrices validated as ARITHION `SU2Element` over ℚ(i), at 41 rational points of the unit circle. Two trigonometric polynomials in θ/2 of degree at most 20 that agree at 41 distinct points are equal. Each comparison is also recorded as an ARITHION proof object; that kernel checks the evaluation of the polynomial, not the trace computation. Constancy of the step from level 5 on is Theorem 4 (m₁(k) ≤ 5 for k ≤ 31), and Corollary 5 gives the limit.
 
 **Result (EXACT).** The recurrence starts at m₀ = 1 for k = 4, 5, at m₀ = 2 for k = 6, …, 10 and at m₀ = 3 for k = 11, …, 18 and at m₀ = 4 for k = 19, 20 (jumps at k = 6, 11 and 19), and these levels are sharp: the step at m₀ − 1 is a different polynomial. For k = 4, …, 8,
 
@@ -162,6 +162,10 @@ python computational/check_copy_structure.py
 python computational/check_locality_recurrence.py
 python computational/check_level_recurrence.py
 python computational/certify_closed_forms.py
+git clone https://github.com/RFT-SIRM/ARITHION external/ARITHION
+git -C external/ARITHION checkout 57f6454d4caecd32f795beae703561c881d8bdf8
+pip install ./external/ARITHION
+python computational/arithion_verify.py
 python -m unittest discover -s tests
 ```
 

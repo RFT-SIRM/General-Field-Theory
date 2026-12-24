@@ -1,0 +1,56 @@
+{"synthetic": false,
+ "schemaVersion": "2025-09-10",
+ "outputs":
+ {"o": ["4feac72d99a52ddf.olean"],
+  "m": false,
+  "i": "33e7c14f04461b40.ilean",
+  "c": "abeb007b0c3fe5ad.c"},
+ "log":
+ [{"message":
+   ".> LEAN_PATH=/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/Cli/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/batteries/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/Qq/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/aesop/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/importGraph/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/plausible/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/mathlib/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/packages/EvgenyTheorem/.lake/build/lib/lean:/Users/evgeniji/Downloads/General-Field-Theory/.lake/build/lib/lean /Users/evgeniji/.elan/toolchains/leanprover--lean4---v4.33.1/bin/lean /Users/evgeniji/Downloads/General-Field-Theory/formalization/GeneralFieldTheory/BlockFlattening.lean -o /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/lib/lean/GeneralFieldTheory/BlockFlattening.olean -i /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/lib/lean/GeneralFieldTheory/BlockFlattening.ilean -c /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/ir/GeneralFieldTheory/BlockFlattening.c --setup /Users/evgeniji/Downloads/General-Field-Theory/.lake/build/ir/GeneralFieldTheory/BlockFlattening.setup.json --json",
+   "level": "trace"},
+  {"message":
+   "formalization/GeneralFieldTheory/BlockFlattening.lean:21:0: automatically included section variable(s) unused in theorem `GeneralFieldTheory.flattenBlocks_mul`:\n  [DecidableEq V]\n  [DecidableEq S]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] [DecidableEq S] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/BlockFlattening.lean:27:4: This simp argument is unused:\n  Finset.sum_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp only [flattenBlocks, Matrix.mul_apply, Matrix.sum_apply, Fintype.sum_prod_type]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/BlockFlattening.lean:20:0: `flattenBlocks_mul` does not use the following hypotheses in its type:\n  • [DecidableEq V] (#4)\n  • [DecidableEq S] (#6)\n\nConsider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).\n\nNote: This linter can be disabled with `set_option linter.unusedDecidableInType false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/BlockFlattening.lean:30:0: automatically included section variable(s) unused in theorem `GeneralFieldTheory.trace_flattenBlocks_eq_blockTrace`:\n  [DecidableEq V]\n  [DecidableEq S]\nconsider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:\n  omit [DecidableEq V] [DecidableEq S] in theorem ...\n\nNote: This linter can be disabled with `set_option linter.unusedSectionVars false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/BlockFlattening.lean:29:0: `trace_flattenBlocks_eq_blockTrace` does not use the following hypotheses in its type:\n  • [DecidableEq V] (#4)\n  • [DecidableEq S] (#6)\n\nConsider removing these hypotheses and using `classical` in the proof instead. For terms, consider using `open scoped Classical in` at the term level (not the command level).\n\nNote: This linter can be disabled with `set_option linter.unusedDecidableInType false`",
+   "level": "warning"},
+  {"message":
+   "formalization/GeneralFieldTheory/BlockFlattening.lean:49:29: This simp argument is unused:\n  Matrix.one_apply\n\nHint: Omit it from the simp argument list.\n  [apply] simp [flattenBlocks, hvw]\n\nNote: This linter can be disabled with `set_option linter.unusedSimpArgs false`",
+   "level": "warning"}],
+ "inputs":
+ [["deps",
+   [["GeneralFieldTheory/GeneralFieldTheory:extraDep",
+     [["@GeneralFieldTheory:extraDep", "00000000000006bb"]]],
+    ["imports",
+     [["GeneralFieldTheory.UnitaryMoments transitive imports (legacy)",
+       "82e53398ce96ad11"],
+      ["GeneralFieldTheory.UnitaryMoments:importAllArts",
+       "f17815b61eee89f2"]]]]],
+  ["libs",
+   [["import dynlibs", "00000000000006bb"],
+    ["package external libraries", "00000000000006bb"],
+    ["module dynlibs", "00000000000006bb"],
+    ["module plugins", "00000000000006bb"]]],
+  ["Lean 4.33.1, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6",
+   "0051240b7c23c453"],
+  ["/Users/evgeniji/Downloads/General-Field-Theory/formalization/GeneralFieldTheory/BlockFlattening.lean",
+   "829ac19a40802338"],
+  ["options",
+   [["-Dweak.linter.mathlibStandardSet=true", "8a155799906f2b42"],
+    ["-DrelaxedAutoImplicit=false", "74a2b5546b55be80"],
+    ["-Dpp.unicode.fun=true", "9b94070140457fab"]]],
+  ["isModule: false", "feefd2a0d3a1847e"],
+  ["Module.name: GeneralFieldTheory.BlockFlattening", "d3b7f3328f3c038c"],
+  ["Package.id?: (some GeneralFieldTheory)", "270cc5ba8099c035"],
+  ["Module.leanArgs: #[]", "00000000000006bb"]],
+ "depHash": "b4bf5fe1c6d7be30"}
