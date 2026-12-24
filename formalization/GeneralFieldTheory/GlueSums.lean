@@ -7,7 +7,7 @@ open EvgenyTheorem
 
 /-- The sums of local defects over the balls around the glue vertex A-B agree. -/
 theorem glueSum_AB (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
-    (hr : 4 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
+    (hr : 2 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
     ∑ y ∈ nearCorner (m + 1 + 1) r (gAB (m + 1)).1,
         localDefect (m + 1 + 1) θ k y =
       ∑ y ∈ nearCorner (m + 1) r (gAB m).1, localDefect (m + 1) θ k y := by
@@ -19,7 +19,7 @@ theorem glueSum_AB (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
     (cornerO m) (gAB m) rfl (gAB_eq_copyB m).symm
     (fun a b h => (ptAdj_copyA_iff m a b).2 h)
     (fun a b h => (ptAdj_copyB_iff m a b).2 h)
-    (fun i hi v hv => reach_glueAB_split m hm r hr2 i hi v hv)
+    (fun i hi v hv => reach_glueAB_split m hm r (by omega) i hi v hv)
     (copyA_injective m) (copyB_injective m) (overlap_AB m)
     (localDefect (m + 1) θ k)
   have hS2 := sum_nearCorner_decomposition (m + 1) r (copyA (m + 1))
@@ -27,7 +27,7 @@ theorem glueSum_AB (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
     (gAB_eq_copyB (m + 1)).symm
     (fun a b h => (ptAdj_copyA_iff (m + 1) a b).2 h)
     (fun a b h => (ptAdj_copyB_iff (m + 1) a b).2 h)
-    (fun i hi v hv => reach_glueAB_split (m + 1) (by omega) r hr3 i hi v hv)
+    (fun i hi v hv => reach_glueAB_split (m + 1) (by omega) r (by omega) i hi v hv)
     (copyA_injective (m + 1)) (copyB_injective (m + 1)) (overlap_AB (m + 1))
     (localDefect (m + 1 + 1) θ k)
   rw [hS1, hS2]
@@ -74,7 +74,7 @@ theorem glueSum_AB (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
 
 /-- The sums of local defects over the balls around the glue vertex A-C agree. -/
 theorem glueSum_AC (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
-    (hr : 4 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
+    (hr : 2 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
     ∑ y ∈ nearCorner (m + 1 + 1) r (gAC (m + 1)).1,
         localDefect (m + 1 + 1) θ k y =
       ∑ y ∈ nearCorner (m + 1) r (gAC m).1, localDefect (m + 1) θ k y := by
@@ -86,7 +86,7 @@ theorem glueSum_AC (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
     (cornerO m) (gAC m) rfl (gAC_eq_copyC m).symm
     (fun a b h => (ptAdj_copyA_iff m a b).2 h)
     (fun a b h => (ptAdj_copyC_iff m a b).2 h)
-    (fun i hi v hv => reach_glueAC_split m hm r hr2 i hi v hv)
+    (fun i hi v hv => reach_glueAC_split m hm r (by omega) i hi v hv)
     (copyA_injective m) (copyC_injective m) (overlap_AC m)
     (localDefect (m + 1) θ k)
   have hS2 := sum_nearCorner_decomposition (m + 1) r (copyA (m + 1))
@@ -94,7 +94,7 @@ theorem glueSum_AC (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
     (gAC_eq_copyC (m + 1)).symm
     (fun a b h => (ptAdj_copyA_iff (m + 1) a b).2 h)
     (fun a b h => (ptAdj_copyC_iff (m + 1) a b).2 h)
-    (fun i hi v hv => reach_glueAC_split (m + 1) (by omega) r hr3 i hi v hv)
+    (fun i hi v hv => reach_glueAC_split (m + 1) (by omega) r (by omega) i hi v hv)
     (copyA_injective (m + 1)) (copyC_injective (m + 1)) (overlap_AC (m + 1))
     (localDefect (m + 1 + 1) θ k)
   rw [hS1, hS2]
@@ -141,7 +141,7 @@ theorem glueSum_AC (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ)
 
 /-- The sums of local defects over the balls around the glue vertex B-C agree. -/
 theorem glueSum_BC (m : ℕ) (hm : 2 ≤ m) (θ : ℝ) (k r : ℕ)
-    (hr : 4 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
+    (hr : 2 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
     ∑ y ∈ nearCorner (m + 1 + 1) r (gBC (m + 1)).1,
         localDefect (m + 1 + 1) θ k y =
       ∑ y ∈ nearCorner (m + 1) r (gBC m).1, localDefect (m + 1) θ k y := by
@@ -153,7 +153,7 @@ theorem glueSum_BC (m : ℕ) (hm : 2 ≤ m) (θ : ℝ) (k r : ℕ)
     (cornerX m) (gBC m) rfl (gBC_eq_copyC m).symm
     (fun a b h => (ptAdj_copyB_iff m a b).2 h)
     (fun a b h => (ptAdj_copyC_iff m a b).2 h)
-    (fun i hi v hv => reach_glueBC_split m hm r hr2 i hi v hv)
+    (fun i hi v hv => reach_glueBC_split m hm r (by omega) i hi v hv)
     (copyB_injective m) (copyC_injective m) (overlap_BC m)
     (localDefect (m + 1) θ k)
   have hS2 := sum_nearCorner_decomposition (m + 1) r (copyB (m + 1))
@@ -161,7 +161,7 @@ theorem glueSum_BC (m : ℕ) (hm : 2 ≤ m) (θ : ℝ) (k r : ℕ)
     (gBC_eq_copyC (m + 1)).symm
     (fun a b h => (ptAdj_copyB_iff (m + 1) a b).2 h)
     (fun a b h => (ptAdj_copyC_iff (m + 1) a b).2 h)
-    (fun i hi v hv => reach_glueBC_split (m + 1) (by omega) r hr3 i hi v hv)
+    (fun i hi v hv => reach_glueBC_split (m + 1) (by omega) r (by omega) i hi v hv)
     (copyB_injective (m + 1)) (copyC_injective (m + 1)) (overlap_BC (m + 1))
     (localDefect (m + 1 + 1) θ k)
   rw [hS1, hS2]

@@ -77,7 +77,7 @@ theorem remainderSum_eq (n : ℕ) (θ : ℝ) (k r : ℕ) (hr : 2 * r < 2 ^ n) :
 
 /-- Stability of the remainder sum between consecutive levels. -/
 theorem remainderSum_succ_eq (m : ℕ) (hm : 2 ≤ m) (θ : ℝ) (k r : ℕ)
-    (hr : 4 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
+    (hr : 2 * r < 2 ^ m) (hk : k ≤ 2 * r + 1) :
     remainderSum (m + 1) θ k r = remainderSum m θ k r := by
   have hr1 : 2 * r < 2 ^ m := by omega
   have hr2 : 2 * r < 2 ^ (m + 1) := by
@@ -90,13 +90,13 @@ theorem remainderSum_succ_eq (m : ℕ) (hm : 2 ≤ m) (θ : ℝ) (k r : ℕ)
 
 /-- The recurrence for the level defect from level `m₁` on, with an explicit constant. -/
 theorem levelDefect_succ_eq (m₁ : ℕ) (hm₁ : 2 ≤ m₁) (θ : ℝ) (k r : ℕ)
-    (hr : 4 * r < 2 ^ m₁) (hk : k ≤ 2 * r + 1) (m : ℕ) (hm : m₁ ≤ m) :
+    (hr : 2 * r < 2 ^ m₁) (hk : k ≤ 2 * r + 1) (m : ℕ) (hm : m₁ ≤ m) :
     levelDefect (m + 1) θ k =
       3 * levelDefect m θ k +
         (levelDefect (m₁ + 1) θ k - 3 * levelDefect m₁ θ k) := by
   refine levelDefect_succ_eq_of_stable m₁ (by omega) θ k r (by omega) hk ?_ m hm
   intro m' hm'
-  have hr' : 4 * r < 2 ^ m' :=
+  have hr' : 2 * r < 2 ^ m' :=
     lt_of_lt_of_le hr (Nat.pow_le_pow_right (by norm_num) hm')
   exact remainderSum_succ_eq m' (by omega) θ k r hr' hk
 
@@ -122,14 +122,15 @@ theorem levelDefect_recurrence (θ : ℝ) (k : ℕ) :
   refine ⟨k + 3, by omega,
     levelDefect (k + 3 + 1) θ k - 3 * levelDefect (k + 3) θ k, ?_⟩
   intro m hm
-  exact levelDefect_succ_eq (k + 3) (by omega) θ k k hk (by omega) m hm
+  exact levelDefect_succ_eq (k + 3) (by omega) θ k k (by omega) (by omega) m hm
 
 /--
-Logarithmic starting level: the radius `k / 2` suffices, so the recurrence holds
-from every level `m₁ ≥ 2` with `4 * (k / 2) < 2 ^ m₁`.
+The starting level of Theorem 4 of LEVEL_RECURRENCE.md: the radius `k / 2`
+suffices, so the recurrence holds from every level `m₁ ≥ 2` with
+`2 * (k / 2) < 2 ^ m₁`.
 -/
 theorem levelDefect_recurrence_log (θ : ℝ) (k m₁ : ℕ) (hm₁ : 2 ≤ m₁)
-    (h : 4 * (k / 2) < 2 ^ m₁) :
+    (h : 2 * (k / 2) < 2 ^ m₁) :
     ∃ C : ℂ, ∀ m, m₁ ≤ m →
       levelDefect (m + 1) θ k = 3 * levelDefect m θ k + C :=
   ⟨levelDefect (m₁ + 1) θ k - 3 * levelDefect m₁ θ k, fun m hm =>

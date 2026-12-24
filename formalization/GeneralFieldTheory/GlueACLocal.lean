@@ -158,11 +158,11 @@ theorem ball_to_glueAC (m r : ℕ) (y a : Pt (m + 1))
   obtain ⟨n, hn, hna⟩ := ha
   exact ⟨j + n, by omega, reachIn_add (ptAdj (m + 1)) hjy hna⟩
 
-theorem rep3_glueAC (m : ℕ) (hm : 1 ≤ m) (r : ℕ) (hr : 4 * r < 2 ^ m)
+theorem rep3_glueAC (m : ℕ) (hm : 1 ≤ m) (r : ℕ) (hr : 2 * r < 2 ^ m)
     (a : Pt (m + 1))
     (ha : ∃ n ≤ 2 * r, ReachIn (ptAdj (m + 1)) (gAC m) n a) : Rep3AC m a := by
   obtain ⟨n, hn, hreach⟩ := ha
-  have hN : 2 * (2 * r) < 2 ^ m := by omega
+  have hN : 2 * r < 2 ^ m := by omega
   rcases reach_glueAC_split m hm (2 * r) hN n hn a hreach with
     ⟨j, hj, x, hxa, hxr⟩ | ⟨j, hj, x, hxa, hxr⟩
   · have hb := reachIn_coord_bound m (cornerY m) j x hxr
@@ -230,7 +230,7 @@ theorem blockConnection_pow_diag_glueAC
     (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (ax : ℕ → Axis)
     (hax1 : ∀ k, ax (2 * 3 ^ m + k) = ax k)
     (hax2 : ∀ k, ax (2 * 3 ^ (m + 1) + k) = ax k)
-    (r : ℕ) (hr : 4 * r < 2 ^ m) (y : Pt (m + 1))
+    (r : ℕ) (hr : 2 * r < 2 ^ m) (y : Pt (m + 1))
     (hy : ∃ j ≤ r, ReachIn (ptAdj (m + 1)) (gAC m) j y)
     (k : ℕ) (hk : k ≤ 2 * r + 1) :
     (blockConnection (pointBlockDegree (m + 1))
@@ -307,7 +307,7 @@ theorem blockConnection_pow_diag_glueAC
 
 /-- Local defects near the glue vertex of copies A and C agree at consecutive levels. -/
 theorem localDefect_glueAC
-    (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ) (hr : 4 * r < 2 ^ m)
+    (m : ℕ) (hm : 1 ≤ m) (θ : ℝ) (k r : ℕ) (hr : 2 * r < 2 ^ m)
     (hk : k ≤ 2 * r + 1) (y : Pt (m + 1))
     (hy : ∃ j ≤ r, ReachIn (ptAdj (m + 1)) (gAC m) j y) :
     localDefect (m + 1 + 1) θ k (psiAC m y) = localDefect (m + 1) θ k y := by

@@ -45,7 +45,7 @@ Walks of length at most `N` from the glue vertex `gAC` stay inside copy A or
 copy C, and the last part of the walk lifts to a walk from the corresponding
 corner of `SG(m)`.
 -/
-theorem reach_glueAC_split (m : ℕ) (hm : 1 ≤ m) (N : ℕ) (hN : 2 * N < 2 ^ m) :
+theorem reach_glueAC_split (m : ℕ) (hm : 1 ≤ m) (N : ℕ) (hN : N < 2 ^ m) :
     ∀ n ≤ N, ∀ v : Pt (m + 1), ReachIn (ptAdj (m + 1)) (gAC m) n v →
       (∃ j ≤ n, ∃ x : Pt m, copyA m x = v ∧
           ReachIn (ptAdj m) (cornerY m) j x) ∨
