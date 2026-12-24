@@ -33,7 +33,7 @@ jobs:
             const { owner, repo } = context.repo;
             const definitions = [
               { workflow: "lean-formalization.yml", path: "docs/badges/lean-status.svg", label: "LEAN FORMALIZATION", accent: "#68B7FF" },
-              { workflow: "documentation-integrity.yml", path: "docs/badges/audit-status.svg", label: "DOC & NUMERICS", accent: "#4ED7C6" },
+              { workflow: "documentation-integrity.yml", path: "docs/badges/audit-status.svg", label: "DOC AUDIT", accent: "#4ED7C6" },
               { workflow: "arithion-verification.yml", path: "docs/badges/arithion-status.svg", label: "ARITHION CHECK", accent: "#B89CFF" }
             ];
 
