@@ -1,9 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="168" height="34" viewBox="0 0 168 34" role="img" aria-label="PUBLICATION: v1.1.0">
-  <rect x="0.75" y="0.75" width="166.5" height="32.5" rx="7.5" fill="#132547" stroke="#68B5F7" stroke-opacity="0.62" stroke-width="1.5"/>
-  <rect x="1.5" y="7" width="3" height="20" rx="1.5" fill="#68B5F7"/>
-  <circle cx="14" cy="17" r="5" fill="#68B5F7" opacity="0.16"/>
-  <circle cx="14" cy="17" r="2" fill="#68B5F7"/>
-  <text x="25" y="13" font-family="Arial, Helvetica, sans-serif" font-size="6.7" font-weight="700" letter-spacing="0.9" fill="#68B5F7">PUBLICATION</text>
-  <text x="25" y="26" font-family="Arial, Helvetica, sans-serif" font-size="10.2" font-weight="600" fill="#F3F6FC">v1.1.0</text>
-  <path d="M153 12.5h5v5m0-5-7 7" fill="none" stroke="#68B5F7" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>
+<defs>
+  <linearGradient id="badge-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE8A8"/><stop offset="1" stop-color="#FFD06B"/></linearGradient>
+  <linearGradient id="badge-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A66D10"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#A66D10"/></linearGradient>
+</defs>
+<rect x="1.2" y="1.2" width="165.6" height="31.6" rx="8" fill="none" stroke="#A66D10" stroke-opacity=".18" stroke-width="3"/>
+<rect x="1.2" y="1.2" width="165.6" height="31.6" rx="8" fill="url(#badge-bg)" stroke="url(#badge-rim)" stroke-width="1.35"/>
+<path d="M9 3.1H159" stroke="#FFFFFF" stroke-opacity=".88" stroke-width=".9" stroke-linecap="round"/>
+<circle cx="17" cy="17" r="10.1" fill="#FFFFFF" fill-opacity=".78" stroke="#A66D10" stroke-width="1"/>
+<circle cx="17" cy="17" r="7.6" fill="none" stroke="#A66D10" stroke-opacity=".32" stroke-width=".75"/>
+<g fill="none" stroke="#A66D10" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d='M17 9.5l2.1 4.2 4.6.7-3.35 3.25.8 4.6-4.15-2.2-4.15 2.2.8-4.6-3.35-3.25 4.6-.7z'/></g>
+<text x="31" y="13" font-family="Arial,Helvetica,sans-serif" font-size="6.0" font-weight="700" letter-spacing=".55" fill="#A66D10">PUBLICATION</text>
+<text x="31" y="25.8" font-family="Arial,Helvetica,sans-serif" font-size="9.6" font-weight="700" letter-spacing=".02" fill="#563E12">v1.1.0</text>
+<circle cx="155.5" cy="17" r="4.5" fill="#FFD06B" stroke="#A66D10" stroke-width=".9"/>
+<circle cx="155.5" cy="17" r="1.35" fill="#A66D10"/>
 </svg>
