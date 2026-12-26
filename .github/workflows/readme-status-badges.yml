@@ -44,7 +44,7 @@ jobs:
             function stateFor(run, accent) {
               if (!run) return { text: "PENDING", color: "#63768A", icon: "M16 13v8" };
               if (run.status === "in_progress") return { text: "RUNNING", color: "#A66D10", icon: "M11 18l3-6 3 9 3-5" };
-              if (["queued", "waiting", "requested"].includes(run.status)) return { text: "QUEUED", color: "#AFC3DD", icon: "M13 13h6v8h-6z M16 13v3" };
+              if (["queued", "waiting", "requested"].includes(run.status)) return { text: "QUEUED", color: "#63768A", icon: "M13 13h6v8h-6z M16 13v3" };
               switch (run.conclusion) {
                 case "success": return { text: "PASS", color: accent, icon: "M12 17l3 3 6-8" };
                 case "failure":
@@ -53,7 +53,7 @@ jobs:
                 case "startup_failure": return { text: "FAIL", color: "#B42318", icon: "M13 14l6 6m0-6-6 6" };
                 case "cancelled": return { text: "CANCELLED", color: "#7957B5", icon: "M13 17h6" };
                 case "skipped":
-                case "neutral": return { text: "SKIPPED", color: "#AFC3DD", icon: "M13 17h6" };
+                case "neutral": return { text: "SKIPPED", color: "#63768A", icon: "M13 17h6" };
                 default: return { text: "UNKNOWN", color: "#8A5A00", icon: "M16 13v8" };
               }
             }
