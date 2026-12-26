@@ -12,10 +12,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/lean-status.svg" width="151" height="31" alt="Lean formalization status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/lean-formalization.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/lean-status.svg?v=20261226-light" width="151" height="31" alt="Lean formalization status"></a>&nbsp;&nbsp;
   <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/NORMALIZED_LIMITS.md"><img src="docs/badges/exact-certificates.svg" width="151" height="31" alt="Exact finite certificates for orders 4 to 20"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/audit-status.svg" width="151" height="31" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
-  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/arithion-status.svg" width="151" height="31" alt="ARITHION certificate verification status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/documentation-integrity.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/audit-status.svg?v=20261226-light" width="151" height="31" alt="Documentation and numerical audit status"></a>&nbsp;&nbsp;
+  <a href="https://github.com/RFT-SIRM/General-Field-Theory/actions/workflows/arithion-verification.yml"><img src="https://raw.githubusercontent.com/RFT-SIRM/General-Field-Theory/readme-status/docs/badges/arithion-status.svg?v=20261226-light" width="151" height="31" alt="ARITHION certificate verification status"></a>&nbsp;&nbsp;
   <a href="https://github.com/RFT-SIRM/General-Field-Theory/blob/main/LICENSE"><img src="docs/badges/license.svg" width="151" height="31" alt="Apache 2.0 license"></a>
 </p>
 
